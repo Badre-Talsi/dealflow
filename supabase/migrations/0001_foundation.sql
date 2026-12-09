@@ -17,8 +17,9 @@
 --     served by the backend after validating `deal_room_access` grants.
 -- =============================================================================
 
-create extension if not exists pgcrypto;
-create extension if not exists citext;
+-- Supabase keeps extensions in the `extensions` schema (not `public`).
+create schema if not exists extensions;
+create extension if not exists citext with schema extensions;
 
 create schema if not exists app;          -- internal helpers (not exposed via API)
 
@@ -82,7 +83,7 @@ insert into public.plans values
 create table public.organizations (
   id               uuid primary key default gen_random_uuid(),
   name             text not null check (length(name) between 2 and 120),
-  slug             citext unique not null check (slug ~ '^[a-z0-9][a-z0-9-]{1,62}$'),
+  slug             extensions.citext unique not null check (slug ~ '^[a-z0-9][a-z0-9-]{1,62}$'),
   country_code     char(2) not null default 'ES',
   default_currency char(3) not null default 'EUR',
   default_locale   text    not null default 'es',
@@ -308,7 +309,7 @@ create table public.investors (
   country_code        char(2),
   website             text,
   contact_person      text,
-  email               citext,
+  email               extensions.citext,
   phone_e164          text check (phone_e164 is null or phone_e164 ~ '^\+[1-9][0-9]{6,14}$'),
   relationship_status public.relationship_status not null default 'prospect',
   source              text,
@@ -517,7 +518,7 @@ create table public.deal_room_access (
   org_id        uuid not null,
   room_id       uuid not null,
   investor_id   uuid,
-  grantee_email citext not null,
+  grantee_email extensions.citext not null,
   max_level     public.disclosure_level not null default 'L1_public_teaser',
   can_download  boolean not null default false,
   token_hash    text not null unique,          -- sha256 of magic-link token; raw token never stored
