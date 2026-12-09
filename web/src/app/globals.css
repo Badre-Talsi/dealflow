@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DEALFLOW design tokens — "Private Ledger" direction
+   Navy ink + paper white + a single brass accent used sparingly.
+   Motif: the redaction bar (confidential until authorised).
+   ========================================================================== */
+@theme {
+  --color-ink-950: #060e1a;
+  --color-ink-900: #0a1628;
+  --color-ink-800: #12233b;
+  --color-ink-700: #1c3352;
+  --color-ink-600: #2d4a70;
+  --color-paper: #fafaf7;
+  --color-mist: #f1f2f4;
+  --color-line: #e3e5e9;
+  --color-line-dark: #22344f;
+  --color-muted: #667085;
+  --color-muted-dark: #94a3b8;
+  --color-brass: #b8925a;
+  --color-brass-soft: #efe5d4;
+  --color-verified: #2f8f6b;
+  --color-warning: #b7791f;
+  --color-danger: #b4443a;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-ledger: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-brass-soft); color: var(--color-ink-900); }
+
+/* ---------- Redaction bar (brand motif) ---------- */
+.redact {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.redact::after {
+  content: "";
+  position: absolute;
+  inset: 0.12em -0.06em 0.06em;
+  background: var(--color-ink-900);
+  transform-origin: right center;
+  animation: redact-lift 1.1s var(--ease-ledger) 0.9s forwards;
+}
+.redact-on-dark::after { background: var(--color-brass); }
+@keyframes redact-lift { to { transform: scaleX(0); } }
+
+/* ---------- Scroll reveal ---------- */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease-ledger), transform .8s var(--ease-ledger); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Floating UI cards ---------- */
+.float-slow { animation: float 9s ease-in-out infinite; }
+.float-slower { animation: float 12s ease-in-out -3s infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* ---------- Ambient grid ---------- */
+.ledger-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+
+.pipeline-pulse { animation: pulse-bar 3.6s ease-in-out infinite; }
+@keyframes pulse-bar { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .redact::after { animation: none; transform: scaleX(0); }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .float-slow, .float-slower, .pipeline-pulse { animation: none; }
+}
+
+@keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
