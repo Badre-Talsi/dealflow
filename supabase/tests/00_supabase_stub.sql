@@ -12,9 +12,8 @@ create or replace function auth.uid() returns uuid language sql stable as $$
 grant usage on schema auth to anon, authenticated, service_role;
 grant execute on function auth.uid() to anon, authenticated, service_role;
 grant usage on schema public to anon, authenticated, service_role;
-alter default privileges in schema public grant select, insert, update, delete on tables to authenticated, service_role;
-alter default privileges in schema public grant usage, select on sequences to authenticated, service_role;
-alter default privileges in schema public grant select on tables to anon;
+alter default privileges in schema public grant select, insert, update, delete on tables to service_role;  -- strict: like new Supabase projects, no automatic grants to anon/authenticated
+alter default privileges in schema public grant usage, select on sequences to service_role;
 
 -- Minimal emulation of Supabase Storage tables (RLS enabled, as in Supabase).
 create schema if not exists storage;
