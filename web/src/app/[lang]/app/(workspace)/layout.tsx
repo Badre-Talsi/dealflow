@@ -12,12 +12,12 @@ export default async function WorkspaceLayout({ children, params }: LayoutProps<
   const t = getAppDictionary(lang);
   return (
     <div className="flex min-h-screen bg-paper">
-      <Sidebar lang={lang} t={t.nav} />
+      <Suspense fallback={<div className="hidden w-[232px] shrink-0 border-r border-line bg-[#f6f6f2] lg:block" />}><Sidebar lang={lang} t={t.nav} /></Suspense>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-14 items-center border-b border-line bg-white/70 px-5 backdrop-blur sm:px-8">
           <Suspense fallback={<Skeleton className="h-5 w-48" />}><TopBar lang={lang} /></Suspense>
         </header>
-        <MobileNav lang={lang} t={t.nav} />
+        <Suspense fallback={<div className="h-[45px] border-b border-line bg-[#f6f6f2] lg:hidden" />}><MobileNav lang={lang} t={t.nav} /></Suspense>
         <main className="mx-auto w-full max-w-[1120px] flex-1 px-5 py-8 sm:px-8">{children}</main>
       </div>
     </div>

@@ -1,0 +1,14 @@
+/** Display helpers (locale-aware). */
+export function money(v: number | string | null | undefined, lang: string, currency = "EUR") {
+  if (v === null || v === undefined || v === "") return "—";
+  const n = Number(v);
+  if (!Number.isFinite(n)) return "—";
+  const compact = Math.abs(n) >= 1_000_000;
+  return new Intl.NumberFormat(lang === "es" ? "es-ES" : "en-GB", {
+    style: "currency", currency, notation: compact ? "compact" : "standard", maximumFractionDigits: compact ? 1 : 0,
+  }).format(n);
+}
+export const pct = (v: number | string | null | undefined, lang: string) =>
+  v === null || v === undefined || v === "" ? "—" : `${new Intl.NumberFormat(lang === "es" ? "es-ES" : "en-GB", { maximumFractionDigits: 2 }).format(Number(v))} %`;
+export const day = (iso: string | null | undefined, lang: string) =>
+  iso ? new Intl.DateTimeFormat(lang === "es" ? "es-ES" : "en-GB", { day: "numeric", month: "short", year: "numeric" }).format(new Date(iso)) : "—";

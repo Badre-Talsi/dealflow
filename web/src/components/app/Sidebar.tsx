@@ -7,10 +7,10 @@ import { Logo } from "@/components/marketing/Logo";
 type Item = { key: keyof AppDictionary["nav"]; href?: string; icon: string };
 const items: Item[] = [
   { key: "dashboard", href: "", icon: "M3 12h7V3H3zm11 9h7v-9h-7zM3 21h7v-6H3zm11-18v6h7V3z" },
-  { key: "assets", icon: "M4 21V5l8-3 8 3v16M9 21v-5h6v5M8 9h2M14 9h2M8 13h2M14 13h2" },
-  { key: "mandates", icon: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4" },
-  { key: "investors", icon: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6" },
-  { key: "pipeline", icon: "M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v6h-4z" },
+  { key: "assets", href: "assets", icon: "M4 21V5l8-3 8 3v16M9 21v-5h6v5M8 9h2M14 9h2M8 13h2M14 13h2" },
+  { key: "mandates", href: "mandates", icon: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4" },
+  { key: "investors", href: "investors", icon: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6" },
+  { key: "pipeline", href: "pipeline", icon: "M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v6h-4z" },
   { key: "studio", icon: "M4 6h16M4 12h9M4 18h12M17 10l3 2-3 2" },
   { key: "rooms", icon: "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4" },
 ];
@@ -30,7 +30,7 @@ export function Sidebar({ lang, t }: { lang: string; t: AppDictionary["nav"] }) 
       <nav className="grid gap-0.5">
         {items.map((it) =>
           it.href !== undefined ? (
-            <Link key={it.key} href={`${base}${it.href ? "/" + it.href : ""}`} className={link(path === base)}>
+            <Link key={it.key} href={`${base}${it.href ? "/" + it.href : ""}`} className={link(it.href ? path.startsWith(`${base}/${it.href}`) : path === base)}>
               <Icon d={it.icon} />{t[it.key]}
             </Link>
           ) : (
@@ -57,6 +57,7 @@ export function MobileNav({ lang, t }: { lang: string; t: AppDictionary["nav"] }
   const base = `/${lang}/app`;
   const links = [
     { href: base, label: t.dashboard, active: path === base },
+    ...(["assets", "mandates", "investors", "pipeline"] as const).map((k) => ({ href: `${base}/${k}`, label: t[k], active: path.startsWith(`${base}/${k}`) })),
     { href: `${base}/settings/team`, label: t.team, active: path.startsWith(`${base}/settings`) },
   ];
   return (

@@ -90,7 +90,7 @@ async function mailLink(to, tries = 20) {
   check('after confirmation invitee returns to invitation', true);
   await p.click('text=Aceptar invitación');
   await p.waitForURL(`${APP}/es/app`, { timeout: 15000 });
-  check('invitee joins organization', await p.getByText('Ibérica Hotel Advisors').first().isVisible());
+  check('invitee joins organization', await p.getByText('Ibérica Hotel Advisors').first().waitFor({ timeout: 10000 }).then(() => true, () => false));
   await p.screenshot({ path: `${OUT}/05-mobile-dashboard.png` });
   await p.goto(`${APP}/es/app/settings/team`);
   const notice = await p.getByText('Solo los administradores').waitFor({ timeout: 10000 }).then(() => true, () => false);

@@ -3,13 +3,35 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { getAppDictionary } from "@/i18n/app";
+import { getModuleDictionary } from "@/i18n/modules";
+import { money } from "@/lib/format";
 import { daysUntil, requireOrg } from "@/lib/session";
 import { Badge, Card, Skeleton } from "@/components/ui/primitives";
 
 async function Dashboard({ lang }: { lang: Locale }) {
   const t = getAppDictionary(lang);
   const { org, supabase, userId } = await requireOrg(lang);
-  const { data: me } = await supabase.from("profiles").select("full_name").eq("id", userId).maybeSingle();
+  const m = getModuleDictionary(lang);
+  const count = { count: "exact" as const, head: true };
+  const [{ data: me }, assets, investors, { data: alerts }, { data: stages }, { data: deals }] = await Promise.all([
+    supabase.from("profiles").select("full_name").eq("id", userId).maybeSingle(),
+    supabase.from("assets").select("id", count).eq("org_id", org.id).eq("status", "active"),
+    supabase.from("investors").select("id", count).eq("org_id", org.id),
+    supabase.from("mandate_alerts").select("id, reference, end_date, alert, asset_id").eq("org_id", org.id),
+    supabase.from("deal_stages").select("id").eq("org_id", org.id).eq("kind", "open"),
+    supabase.from("deals").select("stage_id, deal_value").eq("org_id", org.id),
+  ]);
+  const openStages = new Set((stages ?? []).map((s) => s.id));
+  const openDeals = (deals ?? []).filter((d) => openStages.has(d.stage_id));
+  const attention = (alerts ?? []).filter((a) => a.alert === "expired" || a.alert === "expiring_30d" || a.alert === "expiring_60d");
+  const kpis: [string, string | number, string][] = [
+    [m.dashboard.kpis.assets, assets.count ?? 0, "assets"],
+    [m.dashboard.kpis.mandates, (alerts ?? []).filter((a) => a.alert !== "expired").length, "mandates"],
+    [m.dashboard.kpis.expiring, attention.length, "mandates"],
+    [m.dashboard.kpis.investors, investors.count ?? 0, "investors"],
+    [m.dashboard.kpis.deals, openDeals.length, "pipeline"],
+    [m.dashboard.kpis.pipeline, money(openDeals.reduce((n, d) => n + Number(d.deal_value ?? 0), 0), lang), "pipeline"],
+  ];
   const daysLeft = org.trial_ends_at ? daysUntil(org.trial_ends_at) : null;
   const firstName = me?.full_name?.split(" ")[0];
 
@@ -27,7 +49,30 @@ async function Dashboard({ lang }: { lang: Locale }) {
         </div>
       </div>
 
-      <Card className="mt-8">
+      <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+        {kpis.map(([label, value, href]) => (
+          <Link key={label} href={`/${lang}/app/${href}`} className="rounded-lg border border-line bg-white p-4 transition hover:border-ink-600">
+            <div className="text-[11px] uppercase leading-tight tracking-[0.06em] text-muted">{label}</div>
+            <div className="mt-2 text-[24px] font-medium leading-none tracking-tight tabular-nums">{value}</div>
+          </Link>
+        ))}
+      </div>
+
+      <Card className="mt-5 p-6">
+        <h2 className="text-[15px] font-medium">{m.dashboard.alertsTitle}</h2>
+        {attention.length === 0 ? <p className="mt-2 text-[13.5px] text-muted">{m.dashboard.noAlerts}</p> : (
+          <ul className="mt-3 divide-y divide-line">
+            {attention.map((a) => (
+              <li key={a.id} className="flex items-center justify-between gap-3 py-2.5 text-[13.5px]">
+                <Link href={`/${lang}/app/assets/${a.asset_id}`} className="font-mono text-[12px] hover:underline">{a.reference}</Link>
+                <Badge tone="warning">{m.alerts[a.alert]}</Badge>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+
+      <Card className="mt-5">
         <div className="border-b border-line px-6 py-4 text-[13px] font-medium uppercase tracking-[0.08em] text-muted">{t.dashboard.nextTitle}</div>
         <ol>
           {t.dashboard.steps.map((s, i) => (
