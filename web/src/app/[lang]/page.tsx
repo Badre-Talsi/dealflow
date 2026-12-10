@@ -5,6 +5,9 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { Logo } from "@/components/marketing/Logo";
 import { Reveal } from "@/components/marketing/Reveal";
 import { HeroProduct } from "@/components/marketing/HeroProduct";
+import { HeroStage, type HeroCards } from "@/components/marketing/HeroStage";
+import { ScrollTilt } from "@/components/marketing/ScrollTilt";
+import { Lifecycle } from "@/components/marketing/Lifecycle";
 import { RedactionDemo } from "@/components/marketing/RedactionDemo";
 import { MatchingDemo } from "@/components/marketing/MatchingDemo";
 import { DemoForm } from "@/components/marketing/DemoForm";
@@ -24,40 +27,62 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <main>
-      {/* ---------------- HERO (dark) ---------------- */}
-      <section className="relative overflow-hidden bg-ink-950 text-paper">
-        <div className="ledger-grid pointer-events-none absolute inset-0" />
-        <div className="pointer-events-none absolute left-1/2 top-[-20%] h-[640px] w-[900px] -translate-x-1/2 rounded-full bg-ink-700/40 blur-[120px]" />
+      {/* ---------------- HERO (dark, 3D stage) ---------------- */}
+      <section className="relative isolate overflow-hidden bg-ink-950 text-paper">
+        <div className="relative">
+        <HeroStage cards={t.hero.cards as HeroCards} />
 
-        <header className="relative z-10 mx-auto flex max-w-[1200px] items-center justify-between px-6 py-5">
+        <header className="relative z-10 mx-auto flex max-w-[1280px] items-center justify-between px-6 py-5">
           <Link href={`/${lang}`} aria-label="Dealflow"><Logo inverted /></Link>
           <nav className="hidden items-center gap-8 text-[14px] text-muted-dark md:flex">
             <a href="#product" className="transition hover:text-paper">{t.nav.product}</a>
+            <a href="#process" className="transition hover:text-paper">{t.nav.process}</a>
             <a href="#security" className="transition hover:text-paper">{t.nav.security}</a>
             <a href="#pricing" className="transition hover:text-paper">{t.nav.pricing}</a>
           </nav>
-          <div className="flex items-center gap-3 text-[14px]">
+          <div className="flex items-center gap-4 text-[14px]">
             <Link href={`/${other}`} className="font-mono text-[12px] uppercase text-muted-dark transition hover:text-paper">{other}</Link>
+            <Link href={`/${lang}/login`} className="hidden text-muted-dark transition hover:text-paper sm:inline">{t.nav.signIn}</Link>
             <a href="#demo" className="rounded-md bg-paper px-3.5 py-2 font-medium text-ink-900 transition hover:bg-brass-soft">{t.nav.demo}</a>
           </div>
         </header>
 
-        <div className="relative z-10 mx-auto max-w-[1200px] px-6 pb-20 pt-16 text-center sm:pt-24">
-          <div className="flex justify-center"><Eyebrow dark>{t.hero.eyebrow}</Eyebrow></div>
-          <h1 className="mx-auto max-w-[920px] font-display text-[44px] leading-[1.04] tracking-[-0.01em] sm:text-[68px] lg:text-[80px]">
-            {t.hero.titleA}{" "}
-            <span className="redact redact-on-dark italic text-brass-soft">{t.hero.redacted}</span>{" "}
-            {t.hero.titleB}
-          </h1>
-          <p className="mx-auto mt-7 max-w-[680px] text-[17px] leading-7 text-muted-dark sm:text-[18px]">{t.hero.sub}</p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="#demo" className="rounded-md bg-brass px-5 py-3 text-[15px] font-medium text-ink-950 transition hover:bg-brass-soft">{t.hero.ctaPrimary}</a>
-            <a href="#studio" className="rounded-md border border-line-dark px-5 py-3 text-[15px] text-paper transition hover:border-muted-dark">{t.hero.ctaSecondary} →</a>
+        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-76px)] max-w-[1280px] flex-col justify-start px-6 pb-[300px] pt-10 lg:min-h-[780px] lg:justify-center lg:pb-28">
+          <div className="max-w-[640px]">
+            <Eyebrow dark>{t.hero.eyebrow}</Eyebrow>
+            <h1 className="font-display text-[44px] leading-[1.02] tracking-[-0.015em] sm:text-[64px] lg:text-[76px]">
+              {t.hero.titleA}{" "}
+              <span className="redact redact-on-dark italic text-brass-soft">{t.hero.redacted}</span>{" "}
+              {t.hero.titleB}
+            </h1>
+            <p className="mt-7 max-w-[560px] text-[17px] leading-7 text-muted-dark sm:text-[18px]">{t.hero.sub}</p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href="#demo" className="rounded-md bg-brass px-5 py-3 text-center text-[15px] font-medium text-ink-950 transition hover:bg-brass-soft">{t.hero.ctaPrimary}</a>
+              <a href="#process" className="rounded-md border border-line-dark bg-ink-950/40 px-5 py-3 text-center text-[15px] text-paper backdrop-blur transition hover:border-muted-dark">{t.hero.ctaSecondary} →</a>
+            </div>
+            <p className="mt-6 text-[13px] text-muted-dark/80">{t.hero.note}</p>
           </div>
-          <p className="mt-6 text-[13px] text-muted-dark/80">{t.hero.note}</p>
-          <div className="mt-16">
-            <Reveal><HeroProduct /></Reveal>
+        </div>
+        </div>
+
+        {/* Sector lexicon */}
+        <div className="marquee relative z-10 border-y border-line-dark/70 bg-ink-950/60 py-4 backdrop-blur">
+          <div className="marquee-track">
+            {[0, 1].map((n) => (
+              <ul key={n} className="flex shrink-0 items-center" aria-hidden={n === 1}>
+                {t.lexicon.map((x) => (
+                  <li key={x} className="flex items-center whitespace-nowrap px-6 font-mono text-[12px] uppercase tracking-[0.14em] text-muted-dark">
+                    {x}<span className="ml-12 inline-block h-[5px] w-[5px] rotate-45 bg-brass/70" />
+                  </li>
+                ))}
+              </ul>
+            ))}
           </div>
+        </div>
+
+        {/* Product preview, tilting upright on scroll */}
+        <div className="relative z-10 mx-auto max-w-[1200px] px-6 pb-24 pt-20">
+          <ScrollTilt><HeroProduct lang={lang} /></ScrollTilt>
         </div>
       </section>
 
@@ -86,17 +111,35 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <Eyebrow>{t.modules.eyebrow}</Eyebrow>
             <h2 className="font-display text-[36px] leading-[1.08] sm:text-[46px]">{t.modules.title}</h2>
           </Reveal>
-          <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-px rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {t.modules.items.map((m, i) => (
               <Reveal key={m.k} delay={i * 60} className="bg-paper">
-                <div className="h-full p-7 transition hover:bg-white">
-                  <div className="font-mono text-[12px] text-brass">{m.k}</div>
+                <div className="tilt h-full bg-paper p-7 hover:bg-white">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[12px] text-brass">{m.k}</span>
+                    {"soon" in m && m.soon && <span className="rounded border border-line px-1.5 py-0.5 text-[10px] uppercase tracking-[0.08em] text-muted">{t.modules.soon}</span>}
+                  </div>
                   <h3 className="mt-4 text-[18px] font-medium tracking-tight">{m.title}</h3>
                   <p className="mt-2 text-[14.5px] leading-6 text-muted">{m.body}</p>
                 </div>
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ---------------- LIFECYCLE (dark) ---------------- */}
+      <section id="process" className="relative overflow-hidden bg-ink-950 text-paper">
+        <div className="ledger-grid pointer-events-none absolute inset-0 opacity-70" />
+        <div className="relative mx-auto max-w-[1200px] px-6 py-24 lg:py-32">
+          <Reveal className="mb-16 grid gap-6 lg:grid-cols-2 lg:items-end">
+            <div>
+              <Eyebrow dark>{t.lifecycle.eyebrow}</Eyebrow>
+              <h2 className="font-display text-[36px] leading-[1.08] sm:text-[46px]">{t.lifecycle.title}</h2>
+            </div>
+            <p className="text-[16px] leading-7 text-muted-dark">{t.lifecycle.body}</p>
+          </Reveal>
+          <Lifecycle stages={t.lifecycle.stages} soon={t.lifecycle.soon} />
         </div>
       </section>
 
