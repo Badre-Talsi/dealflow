@@ -1,6 +1,9 @@
 "use client";
 import { useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { MATCH_EVENT } from "./MatchingConstellation";
+
+const focus = (i: number | null) => window.dispatchEvent(new CustomEvent(MATCH_EVENT, { detail: i }));
 
 export function MatchingDemo({ t }: { t: Dictionary["matching"] }) {
   const [approved, setApproved] = useState<Record<number, boolean>>({});
@@ -14,7 +17,7 @@ export function MatchingDemo({ t }: { t: Dictionary["matching"] }) {
         {t.rows.map((r, i) => {
           const tone = r.score >= 85 ? "text-verified" : r.score >= 70 ? "text-brass" : "text-muted-dark";
           return (
-            <li key={r.name} className="rounded-lg border border-line-dark bg-ink-800 p-4">
+            <li key={r.name} onPointerEnter={() => focus(i)} onPointerLeave={() => focus(null)} className="rounded-lg border border-line-dark bg-ink-800 p-4 transition-colors hover:border-brass/50">
               <div className="flex flex-wrap items-center gap-3">
                 <span className={`font-mono text-2xl font-medium tabular-nums ${tone}`}>{r.score}</span>
                 <div className="min-w-0 flex-1">

@@ -58,7 +58,9 @@ const NOISE = /* glsl */ `
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 `;
 
-const FOG = new THREE.Color("#060e1a");
+/** Colours given as display values (the renderer outputs them untouched). */
+const lin = (hex: string) => new THREE.Color().setStyle(hex, THREE.LinearSRGBColorSpace);
+const FOG = lin("#060e1a");
 
 export function createCityScene(canvas: HTMLCanvasElement, opts: CityOptions) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });

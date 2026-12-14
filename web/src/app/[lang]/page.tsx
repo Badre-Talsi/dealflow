@@ -11,6 +11,9 @@ import { Lifecycle } from "@/components/marketing/Lifecycle";
 import { RedactionDemo } from "@/components/marketing/RedactionDemo";
 import { MatchingDemo } from "@/components/marketing/MatchingDemo";
 import { DemoForm } from "@/components/marketing/DemoForm";
+import { MatchingConstellation } from "@/components/marketing/MatchingConstellation";
+import { DisclosureStack } from "@/components/marketing/DisclosureStack";
+import { Tilt } from "@/components/marketing/Tilt";
 
 const Eyebrow = ({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) => (
   <div className={`mb-4 flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.14em] ${dark ? "text-brass" : "text-ink-600"}`}>
@@ -111,17 +114,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <Eyebrow>{t.modules.eyebrow}</Eyebrow>
             <h2 className="font-display text-[36px] leading-[1.08] sm:text-[46px]">{t.modules.title}</h2>
           </Reveal>
-          <div className="mt-14 grid gap-px rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {t.modules.items.map((m, i) => (
-              <Reveal key={m.k} delay={i * 60} className="bg-paper">
-                <div className="tilt h-full bg-paper p-7 hover:bg-white">
+              <Reveal key={m.k} delay={i * 60} className="h-full">
+                <Tilt className="h-full rounded-xl border border-line bg-white p-7">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[12px] text-brass">{m.k}</span>
                     {"soon" in m && m.soon && <span className="rounded border border-line px-1.5 py-0.5 text-[10px] uppercase tracking-[0.08em] text-muted">{t.modules.soon}</span>}
                   </div>
                   <h3 className="mt-4 text-[18px] font-medium tracking-tight">{m.title}</h3>
                   <p className="mt-2 text-[14.5px] leading-6 text-muted">{m.body}</p>
-                </div>
+                </Tilt>
               </Reveal>
             ))}
           </div>
@@ -129,18 +132,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* ---------------- LIFECYCLE (dark) ---------------- */}
-      <section id="process" className="relative overflow-hidden bg-ink-950 text-paper">
-        <div className="ledger-grid pointer-events-none absolute inset-0 opacity-70" />
-        <div className="relative mx-auto max-w-[1200px] px-6 py-24 lg:py-32">
-          <Reveal className="mb-16 grid gap-6 lg:grid-cols-2 lg:items-end">
+      <section id="process" className="relative bg-ink-950 text-paper">
+        <div className="relative mx-auto max-w-[1200px] px-6 pt-24 lg:pt-32">
+          <Reveal className="grid gap-6 lg:grid-cols-2 lg:items-end">
             <div>
               <Eyebrow dark>{t.lifecycle.eyebrow}</Eyebrow>
               <h2 className="font-display text-[36px] leading-[1.08] sm:text-[46px]">{t.lifecycle.title}</h2>
             </div>
             <p className="text-[16px] leading-7 text-muted-dark">{t.lifecycle.body}</p>
           </Reveal>
-          <Lifecycle stages={t.lifecycle.stages} soon={t.lifecycle.soon} />
         </div>
+        <Lifecycle stages={t.lifecycle.stages} soon={t.lifecycle.soon} />
       </section>
 
       {/* ---------------- BLIND DEAL STUDIO ---------------- */}
@@ -164,6 +166,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <Eyebrow dark>{t.matching.eyebrow}</Eyebrow>
             <h2 className="font-display text-[36px] leading-[1.08] sm:text-[46px]">{t.matching.title}</h2>
             <p className="mt-6 text-[16px] leading-7 text-muted-dark">{t.matching.body}</p>
+            <MatchingConstellation matches={t.matching.rows.map((r) => ({ name: r.name, score: r.score }))} />
           </Reveal>
           <Reveal delay={120}><MatchingDemo t={t.matching} /></Reveal>
         </div>
@@ -172,10 +175,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       {/* ---------------- SECURITY ---------------- */}
       <section id="security" className="bg-paper">
         <div className="mx-auto max-w-[1200px] px-6 py-24 lg:py-32">
-          <Reveal className="max-w-[760px]">
-            <Eyebrow>{t.security.eyebrow}</Eyebrow>
-            <h2 className="font-display text-[36px] leading-[1.08] sm:text-[46px]">{t.security.title}</h2>
-          </Reveal>
+          <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr]">
+            <Reveal>
+              <Eyebrow>{t.security.eyebrow}</Eyebrow>
+              <h2 className="font-display text-[36px] leading-[1.08] sm:text-[46px]">{t.security.title}</h2>
+            </Reveal>
+            <DisclosureStack t={t.security.stack} />
+          </div>
           <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {t.security.items.map((s, i) => (
               <Reveal key={s.title} delay={i * 80}>
@@ -203,7 +209,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               const featured = "featured" in p && p.featured;
               return (
                 <Reveal key={p.name} delay={i * 60}>
-                  <div className={`flex h-full flex-col rounded-xl border p-6 ${featured ? "border-ink-900 bg-ink-900 text-paper" : "border-line bg-white"}`}>
+                  <Tilt max={4} className={`flex h-full flex-col rounded-xl border p-6 ${featured ? "border-ink-900 bg-ink-900 text-paper" : "border-line bg-white"}`}>
                     <div className="flex items-center justify-between">
                       <h3 className="text-[15px] font-medium">{p.name}</h3>
                       {featured && <span className="rounded bg-brass px-2 py-0.5 text-[11px] font-medium text-ink-950">{t.pricing.popular}</span>}
@@ -217,7 +223,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                       {p.features.map((f) => <li key={f} className="flex gap-2"><span className="text-brass">—</span>{f}</li>)}
                     </ul>
                     <a href="#demo" className={`mt-7 rounded-md px-4 py-2.5 text-center text-[14px] font-medium transition ${featured ? "bg-brass text-ink-950 hover:bg-brass-soft" : "border border-line hover:border-ink-900"}`}>{t.pricing.cta}</a>
-                  </div>
+                  </Tilt>
                 </Reveal>
               );
             })}

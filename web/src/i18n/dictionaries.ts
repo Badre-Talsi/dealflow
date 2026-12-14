@@ -106,6 +106,12 @@ const en = {
       { title: "Audit trail", body: "Who created, changed, viewed or downloaded what — logged without copying the confidential content itself." },
     ],
     disclaimer: "Dealflow is a workflow tool and does not provide legal advice. Mandate, NDA and data-protection obligations remain the user's responsibility.",
+    stack: {
+      fictional: "Fictional example",
+      levels: ["Public teaser", "Qualified investor", "NDA signed", "Due diligence"],
+      level: "Level",
+      fields: [["Type", "4★ hotel"], ["Area", "Costa del Sol"], ["Revenue 2025", "c. €9.4M"], ["Address", "Calle Ficticia 14"], ["Owner", "Inversiones Ejemplo SL"]],
+    },
   },
   pricing: {
     eyebrow: "Pricing",
@@ -249,6 +255,12 @@ const es: Dictionary = {
       { title: "Trazabilidad completa", body: "Quién creó, modificó, vio o descargó qué — registrado sin copiar el contenido confidencial." },
     ],
     disclaimer: "Dealflow es una herramienta de gestión y no presta asesoramiento jurídico. Las obligaciones sobre mandatos, NDAs y protección de datos corresponden al usuario.",
+    stack: {
+      fictional: "Ejemplo ficticio",
+      levels: ["Teaser público", "Inversor cualificado", "NDA firmado", "Due diligence"],
+      level: "Nivel",
+      fields: [["Tipología", "Hotel 4★"], ["Zona", "Costa del Sol"], ["Ingresos 2025", "c. 9,4 M€"], ["Dirección", "Calle Ficticia 14"], ["Propietario", "Inversiones Ejemplo SL"]],
+    },
   },
   pricing: {
     eyebrow: "Precios",

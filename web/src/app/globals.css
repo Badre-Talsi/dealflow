@@ -143,3 +143,58 @@ body {
     radial-gradient(ellipse 60% 60% at 15% 100%, rgb(45 74 112 / 0.35), transparent 70%);
 }
 .auth-card { box-shadow: 0 40px 120px -40px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.06); }
+
+/* ---------- Scroll scenes ---------- */
+.fade-canvas { opacity: 0; transition: opacity 1s var(--ease-ledger); }
+.fade-canvas[data-webgl="on"] { opacity: 1; }
+.corridor-label {
+  position: absolute; left: 0; top: 0;
+  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 6px 10px; border-radius: 6px;
+  border: 1px solid rgb(148 163 184 / 0.25); background: rgb(6 14 26 / 0.75);
+  font-size: 12px; color: rgb(148 163 184);
+  transition: opacity .3s linear, border-color .5s, color .5s;
+  will-change: transform;
+}
+.corridor-label.is-on { border-color: rgb(184 146 90 / 0.6); color: #fafaf7; }
+.corridor-label-k { font: 500 10.5px/1 var(--font-mono); color: #b8925a; }
+.corridor-label-soon { font-size: 9.5px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+.constellation-label {
+  position: absolute; left: 0; top: 0; margin: -34px 0 0 12px;
+  display: flex; align-items: baseline; gap: 6px; white-space: nowrap;
+  padding: 4px 8px; border-radius: 6px; border: 1px solid rgb(148 163 184 / 0.22);
+  background: rgb(6 14 26 / 0.75); font-size: 11.5px; color: #fafaf7;
+  transition: opacity .4s; will-change: transform;
+}
+.constellation-label b { font: 500 13px/1 var(--font-mono); }
+
+/* ---------- Disclosure stack (CSS 3D) ---------- */
+.disclosure-stack { --sp: 0; perspective: 1600px; }
+.disclosure-scene {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(-38deg) translate3d(10%, -6%, 0);
+}
+.disclosure-plate {
+  position: absolute; left: 50%; top: 50%; width: 300px; height: 210px; margin: -105px 0 0 -150px;
+  transform-style: preserve-3d;
+  transform: translateZ(calc((var(--i) * (16px + var(--sp) * 74px)) - 110px));
+  transition: transform .25s linear;
+  filter: drop-shadow(0 24px 30px rgb(10 22 40 / 0.18));
+}
+@media (max-width: 640px) { .disclosure-scene { transform: rotateX(58deg) rotateZ(-38deg) translate3d(4%, -6%, 0) scale(0.82); } }
+@media (prefers-reduced-motion: reduce) { .disclosure-plate { transition: none; } }
+
+/* ---------- Pointer tilt + spotlight ---------- */
+.tilt3d {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; --go: 0;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .5s var(--ease-ledger), box-shadow .5s var(--ease-ledger);
+  position: relative; transform-style: preserve-3d;
+}
+.tilt3d::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px circle at var(--gx) var(--gy), rgb(184 146 90 / 0.16), transparent 45%);
+  opacity: var(--go); transition: opacity .4s;
+}
+.tilt3d:hover { transition: transform .15s linear, box-shadow .5s var(--ease-ledger); box-shadow: 0 30px 70px -35px rgb(10 22 40 / 0.45); }
+@media (prefers-reduced-motion: reduce) { .tilt3d { transform: none !important; transition: none; } }
