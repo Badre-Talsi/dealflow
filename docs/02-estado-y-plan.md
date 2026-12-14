@@ -24,7 +24,7 @@
 | Web 3D + vocabulario profesional + logo «Sello» | ✅ Hecho | 60 fps, sin errores, móvil y escritorio |
 | Formulario de demo → Supabase (`demo_requests`) | ✅ Hecho | 7 tests BD + 8/8 e2e; comprobado en producción |
 | Aviso por email de cada demo (Resend) | ⏳ Pendiente del usuario | Código listo; falta cuenta + variables en Vercel |
-| Textos legales (privacidad, aviso legal, condiciones, cookies) | ❌ Pendiente | Necesita datos del titular |
+| Textos legales (privacidad, aviso legal, condiciones, cookies) | 🟡 Publicados como borrador | Titular EFIGAN LOGISTICS, S.L.U. (B75481051); faltan datos registrales, email de contacto y región del servidor; pendiente revisión de abogado |
 | Dominio propio + email con marca + confirmación desde cualquier dispositivo | ❌ Pendiente | Necesita comprar dominio |
 | Cobro con Stripe (planes, prueba 14 días, portal de cliente) | ❌ Pendiente | Necesita cuenta Stripe |
 | Blind Deal Studio (teaser ciego con IA, detección de filtraciones, aprobación humana) | ❌ Pendiente | Necesita clave API de IA |

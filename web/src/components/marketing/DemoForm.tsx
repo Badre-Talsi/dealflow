@@ -40,7 +40,7 @@ export function DemoForm({ t, lang }: { t: Dictionary["demo"]; lang: string }) {
         <button disabled={status === "sending"} className="rounded-md bg-ink-900 px-5 py-2.5 text-[14px] font-medium text-paper transition hover:bg-ink-700 disabled:opacity-60">
           {status === "sending" ? t.sending : t.submit}
         </button>
-        <span className="text-[12px] text-muted">{t.privacy}</span>
+        <a href={`/${lang}/legal/privacidad`} className="text-[12px] text-muted underline-offset-2 hover:underline">{t.privacy}</a>
       </div>
       {status === "error" && <p className="text-[13px] text-danger sm:col-span-2">{t.error}</p>}
       {status === "unavailable" && <p className="text-[13px] text-warning sm:col-span-2">{t.unavailable}</p>}

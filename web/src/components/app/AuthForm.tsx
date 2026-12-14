@@ -51,7 +51,12 @@ export function AuthForm({ mode, lang, t, action }: Props) {
         </>)}
         {mode === "signup" && (<>
           <p>{t.signup.haveAccount} <Link className="font-medium text-ink-900 underline" href={`/${lang}/login${q}`}>{t.signup.loginLink}</Link></p>
-          <p className="text-[12px]">{t.signup.terms}</p>
+          <p className="text-[12px]">
+            {t.signup.terms}{" "}
+            <a href={`/${lang}/legal/condiciones`} target="_blank" className="underline">{lang === "es" ? "Condiciones" : "Terms"}</a>
+            {" · "}
+            <a href={`/${lang}/legal/privacidad`} target="_blank" className="underline">{lang === "es" ? "Privacidad" : "Privacy"}</a>
+          </p>
         </>)}
         {mode === "reset" && <Link className="underline" href={`/${lang}/login`}>{t.reset.back}</Link>}
       </div>

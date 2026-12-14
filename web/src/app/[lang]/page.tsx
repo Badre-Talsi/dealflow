@@ -254,9 +254,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <Logo inverted />
             <p className="mt-4 font-display text-[26px] italic text-brass-soft">{t.footer.tagline}</p>
           </div>
-          <div className="flex gap-6 text-[13px] text-muted-dark">
-            <span>{t.footer.privacy}</span><span>{t.footer.terms}</span><span>{t.footer.legal}</span>
-            <span>© 2026 Dealflow. {t.footer.rights}</span>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-muted-dark">
+            <Link href={`/${lang}/legal/privacidad`} className="hover:text-paper">{t.footer.privacy}</Link>
+            <Link href={`/${lang}/legal/condiciones`} className="hover:text-paper">{t.footer.terms}</Link>
+            <Link href={`/${lang}/legal/aviso-legal`} className="hover:text-paper">{t.footer.legal}</Link>
+            <Link href={`/${lang}/legal/cookies`} className="hover:text-paper">Cookies</Link>
+            <span>© 2026 EFIGAN LOGISTICS, S.L. {t.footer.rights}</span>
           </div>
         </div>
       </footer>
