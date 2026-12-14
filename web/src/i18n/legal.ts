@@ -10,8 +10,9 @@ export const ENTITY = {
   brand: "Dealflow",
   cif: "B75481051",
   address: "Calle Margallo, 23, 43870 Amposta (Tarragona), España",
-  registry: null as string | null, // e.g. "Registro Mercantil de Tarragona, Tomo X, Folio Y, Hoja T-Z"
-  email: null as string | null,    // contact for legal and data-protection requests
+  registry: "Registro Mercantil de Tarragona, Sección 8, Hoja T-62940, Inscripción 1.ª (19/11/2024)" as string | null,
+  // Contact for legal and data-protection requests: set LEGAL_CONTACT_EMAIL in Vercel (no redeploy of code needed).
+  email: (process.env.LEGAL_CONTACT_EMAIL || null) as string | null,
   hostingRegion: null as string | null, // Supabase project region, e.g. "UE (Fráncfort)"
   updated: "14/12/2026",
 };
@@ -26,7 +27,7 @@ export type LegalPage = { title: string; intro?: Chunk[]; sections: Section[] };
 
 const v = (value: string | null, label: string): Chunk => (value ? value : { pending: label });
 
-export const isDraft = () => !ENTITY.registry || !ENTITY.email;
+export const isDraft = () => !ENTITY.registry || !ENTITY.email || !ENTITY.hostingRegion;
 
 export function legalLabels(l: Locale) {
   return l === "es"
