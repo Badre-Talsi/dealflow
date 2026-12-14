@@ -13,7 +13,7 @@ export const ENTITY = {
   registry: "Registro Mercantil de Tarragona, Sección 8, Hoja T-62940, Inscripción 1.ª (19/11/2024)" as string | null,
   // Contact for legal and data-protection requests: set LEGAL_CONTACT_EMAIL in Vercel (no redeploy of code needed).
   email: (process.env.LEGAL_CONTACT_EMAIL || null) as string | null,
-  hostingRegion: null as string | null, // Supabase project region, e.g. "UE (Fráncfort)"
+  hostingRegion: "eu-west-1" as string | null, // Supabase project region (AWS Ireland)
   updated: "14/12/2026",
 };
 
@@ -39,7 +39,8 @@ export function getLegalPage(doc: LegalDoc, l: Locale): LegalPage {
   const E = ENTITY;
   const email = v(E.email, l === "es" ? "email de contacto" : "contact email");
   const registry = v(E.registry, l === "es" ? "datos registrales" : "registry details");
-  const region = v(E.hostingRegion, l === "es" ? "región del servidor" : "server region");
+  const regionName = E.hostingRegion === "eu-west-1" ? (l === "es" ? "Unión Europea, Irlanda" : "European Union, Ireland") : E.hostingRegion;
+  const region = v(regionName, l === "es" ? "región del servidor" : "server region");
   const es = l === "es";
 
   if (doc === "aviso-legal") return es ? {
