@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { Logo } from "@/components/marketing/Logo";
 import { Reveal } from "@/components/marketing/Reveal";
 import { HeroProduct } from "@/components/marketing/HeroProduct";
 import { HeroStage, type HeroCards } from "@/components/marketing/HeroStage";
@@ -14,6 +13,9 @@ import { DemoForm } from "@/components/marketing/DemoForm";
 import { MatchingConstellation } from "@/components/marketing/MatchingConstellation";
 import { DisclosureStack } from "@/components/marketing/DisclosureStack";
 import { Tilt } from "@/components/marketing/Tilt";
+import { ToolScatter } from "@/components/marketing/ToolScatter";
+import { VaultStage } from "@/components/app/VaultStage";
+import { Logo, LogoMark } from "@/components/marketing/Logo";
 
 const Eyebrow = ({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) => (
   <div className={`mb-4 flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.14em] ${dark ? "text-brass" : "text-ink-600"}`}>
@@ -63,7 +65,15 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <a href="#demo" className="rounded-md bg-brass px-5 py-3 text-center text-[15px] font-medium text-ink-950 transition hover:bg-brass-soft">{t.hero.ctaPrimary}</a>
               <a href="#process" className="rounded-md border border-line-dark bg-ink-950/40 px-5 py-3 text-center text-[15px] text-paper backdrop-blur transition hover:border-muted-dark">{t.hero.ctaSecondary} →</a>
             </div>
-            <p className="mt-6 text-[13px] text-muted-dark/80">{t.hero.note}</p>
+            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2">
+              {t.hero.trust.map((x) => (
+                <li key={x} className="flex items-center gap-2 text-[12.5px] text-paper/85">
+                  <svg viewBox="0 0 16 16" className="h-4 w-4 text-brass" aria-hidden="true"><path d="M8 1.5 2.5 3.6v4.1c0 3.3 2.3 5.9 5.5 6.8 3.2-.9 5.5-3.5 5.5-6.8V3.6z" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="m5.6 8.1 1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" strokeWidth="1.3" /></svg>
+                  {x}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-[13px] text-muted-dark/80">{t.hero.note}</p>
           </div>
         </div>
         </div>
@@ -90,20 +100,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* ---------------- PROBLEM ---------------- */}
-      <section className="border-b border-line bg-paper">
-        <div className="mx-auto grid max-w-[1200px] gap-12 px-6 py-24 lg:grid-cols-[1.1fr_1fr] lg:py-32">
+      <section className="overflow-hidden border-b border-line bg-paper">
+        <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-6 py-24 lg:grid-cols-[1fr_1fr] lg:py-32">
           <Reveal>
             <Eyebrow>{t.problem.eyebrow}</Eyebrow>
             <h2 className="font-display text-[36px] leading-[1.08] sm:text-[46px]">{t.problem.title}</h2>
+            <p className="mt-8 text-[17px] leading-8 text-ink-800">{t.problem.body}</p>
           </Reveal>
-          <Reveal delay={120}>
-            <div className="mb-8 flex flex-wrap gap-2">
-              {t.problem.tools.map((x) => (
-                <span key={x} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-[13px] text-muted line-through decoration-danger/50">{x}</span>
-              ))}
-            </div>
-            <p className="text-[17px] leading-8 text-ink-800">{t.problem.body}</p>
-          </Reveal>
+          <ToolScatter tools={t.problem.tools} label={t.problem.unified} />
         </div>
       </section>
 
@@ -240,25 +244,33 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* ---------------- DEMO ---------------- */}
-      <section id="demo" className="bg-paper">
-        <div className="mx-auto grid max-w-[1200px] gap-12 px-6 py-24 lg:grid-cols-2 lg:py-32">
-          <Reveal>
-            <Eyebrow>{t.demo.eyebrow}</Eyebrow>
-            <h2 className="font-display text-[36px] leading-[1.08] sm:text-[46px]">{t.demo.title}</h2>
-            <p className="mt-6 text-[16px] leading-7 text-ink-800">{t.demo.body}</p>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="rounded-xl border border-line bg-white p-6 sm:p-8"><DemoForm t={t.demo} lang={lang} /></div>
-          </Reveal>
+      <section id="demo" className="relative isolate overflow-hidden bg-ink-950 text-paper">
+        <div className="auth-glow pointer-events-none absolute inset-0 -z-10" />
+        <div className="ledger-grid pointer-events-none absolute inset-0 -z-10 opacity-50" />
+        <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-6 py-24 lg:grid-cols-[1fr_1fr] lg:py-32">
+          <div>
+            <Reveal>
+              <Eyebrow dark>{t.demo.eyebrow}</Eyebrow>
+              <h2 className="font-display text-[36px] leading-[1.08] sm:text-[46px]">{t.demo.title}</h2>
+              <p className="mt-6 text-[16px] leading-7 text-muted-dark">{t.demo.body}</p>
+            </Reveal>
+            <VaultStage className="pointer-events-none mx-auto mt-6 h-[300px] w-full max-w-[420px] sm:h-[360px]" />
+          </div>
+          <div className="auth-card rounded-2xl bg-paper p-6 text-ink-900 sm:p-8"><DemoForm t={t.demo} lang={lang} /></div>
         </div>
       </section>
 
       {/* ---------------- FOOTER ---------------- */}
       <footer className="bg-ink-950 text-paper">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 py-14 md:flex-row md:items-end md:justify-between">
+        <div className="mx-auto max-w-[1200px] overflow-hidden px-6 pt-16" aria-hidden="true">
+          <div className="flex items-center gap-[2vw] text-paper/90">
+            <LogoMark inverted className="h-[11vw] max-h-[150px] w-[11vw] max-w-[150px] shrink-0" />
+            <span className="font-display text-[15vw] leading-[0.9] tracking-[-0.03em] lg:text-[190px]">Dealflow</span>
+          </div>
+        </div>
+        <div className="mx-auto mt-10 flex max-w-[1200px] flex-col gap-8 border-t border-line-dark/60 px-6 py-10 md:flex-row md:items-end md:justify-between">
           <div>
-            <Logo inverted />
-            <p className="mt-4 font-display text-[26px] italic text-brass-soft">{t.footer.tagline}</p>
+            <p className="font-display text-[26px] italic text-brass-soft">{t.footer.tagline}</p>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-muted-dark">
             <Link href={`/${lang}/legal/privacidad`} className="hover:text-paper">{t.footer.privacy}</Link>

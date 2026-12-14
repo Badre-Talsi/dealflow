@@ -78,7 +78,7 @@ export function HeroStage({ cards }: { cards: HeroCards }) {
       <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-ink-950" />
 
       {/* Floating deal cards (desktop) */}
-      <div className="deal-cards absolute right-[3%] top-[17%] hidden w-[340px] xl:right-[6%] lg:block">
+      <div className="deal-cards absolute bottom-[16%] right-[3%] hidden w-[300px] xl:right-[5%] lg:block">
         <div className="deal-card float-slow" style={{ ["--d" as string]: "60px" }}>
           <div className="flex items-center justify-between text-[10.5px] uppercase tracking-[0.1em] text-brass"><span>{c.teaser.tag}</span><span className="font-mono normal-case tracking-normal text-muted-dark">{c.fictional}</span></div>
           <div className="mt-2 font-display text-[22px] leading-tight text-paper">{c.teaser.title}</div>
@@ -88,16 +88,6 @@ export function HeroStage({ cards }: { cards: HeroCards }) {
             <div className="flex justify-between gap-4"><dt className="text-muted-dark">{c.teaser.address}</dt><dd><span className="inline-block h-2.5 w-28 rounded-[2px] bg-paper/85" /></dd></div>
           </dl>
           <div className="mt-3 flex items-center gap-2 border-t border-line-dark pt-2.5 text-[11px] text-muted-dark"><span className="h-1.5 w-1.5 rounded-full bg-warning" />{c.teaser.status}</div>
-        </div>
-        <div className="deal-card float-slower ml-24 mt-4 w-[250px]" style={{ ["--d" as string]: "110px" }}>
-          <div className="text-[10.5px] uppercase tracking-[0.1em] text-brass">{c.mandate.tag}</div>
-          <div className="mt-1.5 flex items-baseline justify-between"><span className="text-[13.5px] text-paper">{c.mandate.title}</span><span className="font-mono text-[12px] text-warning">{c.mandate.days}</span></div>
-          <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-line-dark"><div className="h-full rounded-full bg-brass" style={{ width: `${c.mandate.bar}%` }} /></div>
-        </div>
-        <div className="deal-card float-slow -ml-10 mt-4 w-[290px]" style={{ ["--d" as string]: "30px" }}>
-          <div className="flex items-center justify-between"><span className="text-[10.5px] uppercase tracking-[0.1em] text-brass">{c.match.tag}</span><span className="font-mono text-[20px] text-paper">{c.match.score}</span></div>
-          <div className="mt-1 text-[13px] text-paper">{c.match.title}</div>
-          <div className="mt-2 flex flex-wrap gap-1">{c.match.reasons.map((r) => <span key={r} className="rounded border border-line-dark px-1.5 py-0.5 text-[10.5px] text-muted-dark">✓ {r}</span>)}</div>
         </div>
       </div>
     </div>

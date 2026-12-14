@@ -23,10 +23,10 @@ export function Sidebar({ lang, t }: { lang: string; t: AppDictionary["nav"] }) 
   const path = usePathname();
   const base = `/${lang}/app`;
   const link = (active: boolean) =>
-    `flex items-center gap-2.5 rounded-md px-2.5 py-[7px] text-[13.5px] transition ${active ? "bg-white font-medium text-ink-900 shadow-[0_1px_2px_rgba(10,22,40,0.08)] ring-1 ring-line" : "text-ink-800/80 hover:bg-white/60 hover:text-ink-900"}`;
+    `relative flex items-center gap-2.5 rounded-md px-2.5 py-[8px] text-[13.5px] transition ${active ? "bg-ink-800 font-medium text-paper ring-1 ring-line-dark before:absolute before:-left-3 before:top-1.5 before:h-[calc(100%-12px)] before:w-[3px] before:rounded-r before:bg-brass [&_svg]:text-brass" : "text-muted-dark hover:bg-ink-900 hover:text-paper"}`;
   return (
-    <aside className="hidden w-[232px] shrink-0 flex-col border-r border-line bg-[#f6f6f2] px-3 py-4 lg:flex">
-      <Link href={base} className="mb-6 px-2" aria-label="Dealflow"><Logo /></Link>
+    <aside className="sticky top-0 hidden h-screen w-[236px] shrink-0 flex-col border-r border-line-dark bg-ink-950 px-3 py-4 text-paper lg:flex">
+      <Link href={base} className="mb-7 px-2 pt-1" aria-label="Dealflow"><Logo inverted /></Link>
       <nav className="grid gap-0.5">
         {items.map((it) =>
           it.href !== undefined ? (
@@ -34,14 +34,14 @@ export function Sidebar({ lang, t }: { lang: string; t: AppDictionary["nav"] }) 
               <Icon d={it.icon} />{t[it.key]}
             </Link>
           ) : (
-            <span key={it.key} className="flex cursor-default items-center gap-2.5 rounded-md px-2.5 py-[7px] text-[13.5px] text-muted/80" aria-disabled="true">
+            <span key={it.key} className="flex cursor-default items-center gap-2.5 rounded-md px-2.5 py-[8px] text-[13.5px] text-muted-dark/50" aria-disabled="true">
               <Icon d={it.icon} />{t[it.key]}
-              <span className="ml-auto rounded bg-mist px-1.5 py-px text-[10px] uppercase tracking-wide">{t.soon}</span>
+              <span className="ml-auto rounded border border-line-dark px-1.5 py-px text-[9.5px] uppercase tracking-wide">{t.soon}</span>
             </span>
           ),
         )}
       </nav>
-      <div className="mt-auto grid gap-0.5 border-t border-line pt-3">
+      <div className="mt-auto grid gap-0.5 border-t border-line-dark pt-3">
         <Link href={`${base}/settings/team`} className={link(path.startsWith(`${base}/settings`))}>
           <Icon d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
           {t.team}
@@ -61,9 +61,9 @@ export function MobileNav({ lang, t }: { lang: string; t: AppDictionary["nav"] }
     { href: `${base}/settings/team`, label: t.team, active: path.startsWith(`${base}/settings`) },
   ];
   return (
-    <nav className="flex gap-1 overflow-x-auto border-b border-line bg-[#f6f6f2] px-4 py-2 lg:hidden">
+    <nav className="flex gap-1 overflow-x-auto border-b border-line-dark bg-ink-950 px-4 py-2 lg:hidden">
       {links.map((l) => (
-        <Link key={l.href} href={l.href} className={`whitespace-nowrap rounded-md px-3 py-1.5 text-[13px] ${l.active ? "bg-white font-medium ring-1 ring-line" : "text-ink-800/80"}`}>{l.label}</Link>
+        <Link key={l.href} href={l.href} className={`whitespace-nowrap rounded-md px-3 py-1.5 text-[13px] ${l.active ? "bg-ink-800 font-medium text-paper ring-1 ring-brass/50" : "text-muted-dark"}`}>{l.label}</Link>
       ))}
     </nav>
   );

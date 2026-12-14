@@ -274,6 +274,40 @@ export function createCityScene(canvas: HTMLCanvasElement, opts: CityOptions) {
       float core = exp(-r * 6.0) * 0.35;
       gl_FragColor = vec4(vec3(0.95, 0.72, 0.42) * (ring * 0.9 + core), 1.0);
     }`);
+  const shieldGeo = track(new THREE.BoxGeometry(1, 1, 1));
+  shieldGeo.translate(0, 0.5, 0);
+  const shieldMats: THREE.ShaderMaterial[] = [];
+  const makeShieldMat = (size: THREE.Vector3) => {
+    const m = new THREE.ShaderMaterial({
+      uniforms: { uTime: uniforms.uTime, uGrow: uniforms.uGrow, uSize: { value: size } },
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+      vertexShader: /* glsl */ `
+        varying vec3 vLocal; varying vec3 vN;
+        void main() { vLocal = position; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: /* glsl */ `
+        uniform float uTime; uniform float uGrow; uniform vec3 uSize; varying vec3 vLocal; varying vec3 vN;
+        void main() {
+          vec3 n = abs(normalize(vN));
+          bool sideX = n.x > 0.5; bool top = n.y > 0.5;
+          float fw = sideX ? uSize.z : uSize.x;
+          float u = sideX ? (vLocal.z + 0.5) * uSize.z : (vLocal.x + 0.5) * uSize.x;
+          float y = vLocal.y * uSize.y;
+          vec2 e = top ? vec2(min((vLocal.x + 0.5) * uSize.x, (0.5 - vLocal.x) * uSize.x), min((vLocal.z + 0.5) * uSize.z, (0.5 - vLocal.z) * uSize.z))
+                       : vec2(min(u, fw - u), min(y, uSize.y - y));
+          float ed = min(e.x, e.y);
+          float edge = 1.0 - smoothstep(0.0, 0.03 + fwidth(ed) * 1.5, ed);
+          float lines = top ? 0.0 : smoothstep(0.92, 1.0, fract(y * 2.2 - uTime * 0.35)) * 0.35;
+          float sweep = exp(-pow((y - mod(uTime * 1.4, uSize.y + 2.0) + 1.0) * 2.5, 2.0));
+          float appear = smoothstep(2.4, 3.4, uGrow);
+          vec3 col = vec3(0.98, 0.84, 0.62);
+          float a = (edge * 0.85 + lines + sweep * 0.45 + 0.035) * appear;
+          gl_FragColor = vec4(col * a, 1.0);
+        }`,
+    });
+    shieldMats.push(m);
+    return m;
+  };
+
   const arcMat = additive(/* glsl */ `
     uniform float uTime; varying vec2 vUv;
     void main() {
@@ -322,13 +356,20 @@ export function createCityScene(canvas: HTMLCanvasElement, opts: CityOptions) {
   const buildFx = () => {
     fx.children.slice().forEach((c) => {
       fx.remove(c);
-      if (c instanceof THREE.Mesh && c.geometry !== beamGeo && c.geometry !== ringGeo) c.geometry.dispose();
+      if (c instanceof THREE.Mesh && c.geometry !== beamGeo && c.geometry !== ringGeo && c.geometry !== shieldGeo) c.geometry.dispose();
     });
+    shieldMats.splice(0).forEach((m) => m.dispose());
     const hot = buildings.filter((b) => b.hot);
-    hotSpots = hot.map((b) => new THREE.Vector3(b.x, b.h, b.z));
+    hotSpots = hot.map((b) => new THREE.Vector3(b.x, b.h + 0.45, b.z));
     hot.forEach((b) => {
+      // Protective vault around each off-market asset
+      const size = new THREE.Vector3(b.w + 0.34, b.h + 0.45, b.d + 0.34);
+      const shield = new THREE.Mesh(shieldGeo, makeShieldMat(size));
+      shield.scale.copy(size);
+      shield.position.set(b.x, 0, b.z);
+      fx.add(shield);
       const beam = new THREE.Mesh(beamGeo, beamMat);
-      beam.position.set(b.x, b.h, b.z);
+      beam.position.set(b.x, b.h + 0.45, b.z);
       beam.scale.set(1, 4.5, 1);
       fx.add(beam);
       const ring = new THREE.Mesh(ringGeo, ringMat);
@@ -353,7 +394,7 @@ export function createCityScene(canvas: HTMLCanvasElement, opts: CityOptions) {
         const el = document.createElement("div");
         el.className = "city-label";
         const code = opts.labels?.[i] ?? `A-0${i + 1}`;
-        el.innerHTML = `<span class="city-label-dot"></span><span class="city-label-code"></span><span class="city-label-bar"></span>`;
+        el.innerHTML = `<span class="city-label-dot"></span><span class="city-label-code"></span><svg class="city-label-lock" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7.5" rx="1.5"/><path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none"/></svg>`;
         (el.querySelector(".city-label-code") as HTMLElement).textContent = code;
         opts.labelsRoot!.appendChild(el);
         labelEls.push(el);
@@ -428,7 +469,8 @@ export function createCityScene(canvas: HTMLCanvasElement, opts: CityOptions) {
     setGrow(g: number) { uniforms.uGrow.value = g; },
     dispose() {
       labelEls.forEach((el) => el.remove());
-      fx.children.forEach((c) => { if (c instanceof THREE.Mesh && c.geometry !== beamGeo && c.geometry !== ringGeo) c.geometry.dispose(); });
+      fx.children.forEach((c) => { if (c instanceof THREE.Mesh && c.geometry !== beamGeo && c.geometry !== ringGeo && c.geometry !== shieldGeo) c.geometry.dispose(); });
+      shieldMats.forEach((m) => m.dispose());
       mesh?.geometry.dispose();
       mesh?.dispose();
       disposables.forEach((d) => d.dispose());

@@ -88,6 +88,10 @@ const es = {
   dashboard: {
     kpis: { assets: "Activos en comercialización", mandates: "Mandatos vigentes", expiring: "Mandatos por vencer", investors: "Inversores", deals: "Operaciones abiertas", pipeline: "Valor en pipeline" },
     alertsTitle: "Mandatos que requieren atención", noAlerts: "Ningún mandato vence en los próximos 60 días.",
+    vaultEyebrow: "Espacio confidencial",
+    pipelineTitle: "Pipeline por fase", pipelineEmpty: "Aún no hay operaciones abiertas.", pipelineCta: "Ver pipeline",
+    securityTitle: "Estado de seguridad",
+    security: { members: "Personas con acceso", isolation: "Aislamiento por organización", isolationOn: "Activo", region: "Región de los datos", regionValue: "UE · Irlanda", transport: "Conexión", transportValue: "Cifrada (HTTPS)" },
   },
 };
 
@@ -178,6 +182,10 @@ const en: ModuleDictionary = {
   dashboard: {
     kpis: { assets: "Assets on the market", mandates: "Current mandates", expiring: "Mandates expiring", investors: "Investors", deals: "Open deals", pipeline: "Pipeline value" },
     alertsTitle: "Mandates needing attention", noAlerts: "No mandate expires in the next 60 days.",
+    vaultEyebrow: "Confidential workspace",
+    pipelineTitle: "Pipeline by stage", pipelineEmpty: "No open deals yet.", pipelineCta: "Open pipeline",
+    securityTitle: "Security status",
+    security: { members: "People with access", isolation: "Per-organisation isolation", isolationOn: "Active", region: "Data region", regionValue: "EU · Ireland", transport: "Connection", transportValue: "Encrypted (HTTPS)" },
   },
 };
 

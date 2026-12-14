@@ -1,6 +1,7 @@
 "use client";
 import { useState, type FormEvent } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { vaultSignal } from "@/components/app/VaultStage";
 
 type Status = "idle" | "sending" | "ok" | "error" | "unavailable";
 
@@ -9,6 +10,7 @@ export function DemoForm({ t, lang }: { t: Dictionary["demo"]; lang: string }) {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    vaultSignal("unlock");
     setStatus("sending");
     const data = Object.fromEntries(new FormData(e.currentTarget));
     try {
@@ -27,7 +29,7 @@ export function DemoForm({ t, lang }: { t: Dictionary["demo"]; lang: string }) {
   if (status === "ok") return <p className="rounded-lg bg-verified/10 p-5 text-[14px] text-ink-900">{t.success}</p>;
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2">
+    <form onSubmit={onSubmit} onInput={() => vaultSignal("key")} className="grid gap-3 sm:grid-cols-2">
       <label className="grid gap-1.5 text-[12.5px] text-muted">{t.name}<input required name="name" autoComplete="name" maxLength={120} className={field} /></label>
       <label className="grid gap-1.5 text-[12.5px] text-muted">{t.email}<input required type="email" name="email" autoComplete="email" maxLength={200} className={field} /></label>
       <label className="grid gap-1.5 text-[12.5px] text-muted">{t.company}<input required name="company" autoComplete="organization" maxLength={160} className={field} /></label>

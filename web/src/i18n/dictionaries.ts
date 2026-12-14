@@ -16,6 +16,7 @@ const en = {
     ctaPrimary: "Request a demo",
     ctaSecondary: "See the deal lifecycle",
     note: "For hotel and commercial brokers, investment boutiques and family-office advisors.",
+    trust: ["Encrypted in transit", "Isolated per organisation", "Data hosted in the EU"],
     cards: {
       fictional: "Fictional",
       teaser: { tag: "Blind teaser · L1", title: "4★ hotel · Costa del Sol", rows: [["Keys", "c. 110"], ["2025 revenue", "c. €9.4M"], ["Guide price", "On request"]], owner: "Owner", address: "Address", status: "Pending approval before release" },
@@ -44,6 +45,7 @@ const en = {
     eyebrow: "The status quo",
     title: "Confidential deals still run on tools that were never built for confidentiality.",
     tools: ["Spreadsheets", "Email threads", "WhatsApp", "PDF teasers", "Shared folders", "Generic CRMs"],
+    unified: "Dealflow · one workspace",
     body: "Mandates expire unnoticed. Teasers leak the address in the metadata. Nobody can say which investor received which version. Dealflow replaces the patchwork with one workspace and one audit trail.",
   },
   modules: {
@@ -165,6 +167,7 @@ const es: Dictionary = {
     ctaPrimary: "Solicitar demo",
     ctaSecondary: "Ver el ciclo de la operación",
     note: "Para brokers hoteleros y de inmobiliario comercial, boutiques de inversión y asesores de family offices.",
+    trust: ["Cifrado en tránsito", "Aislamiento por organización", "Datos alojados en la UE"],
     cards: {
       fictional: "Ficticio",
       teaser: { tag: "Teaser ciego · N1", title: "Hotel 4★ · Costa del Sol", rows: [["Habitaciones", "c. 110"], ["Ingresos 2025", "c. 9,4 M€"], ["Precio orientativo", "Bajo petición"]], owner: "Propietario", address: "Dirección", status: "Pendiente de aprobación antes de su difusión" },
@@ -193,6 +196,7 @@ const es: Dictionary = {
     eyebrow: "La situación actual",
     title: "Las operaciones confidenciales siguen gestionándose con herramientas que nunca se diseñaron para la confidencialidad.",
     tools: ["Excel", "Correos", "WhatsApp", "Teasers en PDF", "Carpetas compartidas", "CRMs genéricos"],
+    unified: "Dealflow · un solo espacio",
     body: "Los mandatos caducan sin que nadie lo note. El teaser filtra la dirección en los metadatos. Nadie sabe qué versión recibió cada inversor. Dealflow sustituye ese mosaico por un único espacio de trabajo y una única trazabilidad.",
   },
   modules: {
