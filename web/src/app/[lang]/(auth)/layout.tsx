@@ -3,29 +3,34 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getAppDictionary } from "@/i18n/app";
 import { Logo } from "@/components/marketing/Logo";
+import { VaultStage } from "@/components/app/VaultStage";
 
 export default async function AuthLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = getAppDictionary(lang).auth;
   return (
-    <div className="grid min-h-screen lg:grid-cols-[1fr_1.05fr]">
-      <div className="flex flex-col px-6 py-6 sm:px-12">
-        <Link href={`/${lang}`} className="w-fit" aria-label="Dealflow"><Logo /></Link>
-        <div className="mx-auto flex w-full max-w-[380px] flex-1 flex-col justify-center py-12">{children}</div>
-      </div>
-      <aside className="relative hidden overflow-hidden bg-ink-950 text-paper lg:block">
-        <div className="ledger-grid absolute inset-0" />
-        <div className="relative flex h-full flex-col justify-end p-14">
-          <div className="mb-10 space-y-3" aria-hidden="true">
-            {[88, 64, 76, 40].map((w, i) => (
-              <div key={i} className={`h-3 rounded-sm ${i === 1 ? "bg-brass" : "bg-paper/10"}`} style={{ width: `${w}%` }} />
-            ))}
+    <div className="relative isolate min-h-screen overflow-hidden bg-ink-950 text-paper">
+      <div className="auth-glow pointer-events-none absolute inset-0 -z-10" />
+      <div className="ledger-grid pointer-events-none absolute inset-0 -z-10 opacity-60" />
+      <VaultStage className="pointer-events-none absolute -z-10 max-lg:inset-x-0 max-lg:top-0 max-lg:h-[360px] max-lg:opacity-40 lg:right-0 lg:top-0 lg:h-[74%] lg:w-[58%]" />
+
+      <div className="mx-auto grid min-h-screen max-w-[1320px] lg:grid-cols-[minmax(0,500px)_1fr]">
+        <div className="flex flex-col px-5 py-6 sm:px-10">
+          <Link href={`/${lang}`} className="w-fit" aria-label="Dealflow"><Logo inverted /></Link>
+          <div className="flex flex-1 items-center py-10">
+            <div className="auth-card w-full max-w-[420px] rounded-2xl bg-paper p-7 text-ink-900 sm:p-9">{children}</div>
           </div>
-          <p className="font-display text-[44px] leading-[1.05]">{t.sideTitle}</p>
-          <p className="mt-5 max-w-[440px] text-[15px] leading-7 text-muted-dark">{t.sideBody}</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-dark/70">
+            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-verified align-middle" />
+            {lang === "es" ? "Conexión cifrada · Datos alojados en la UE" : "Encrypted connection · Data hosted in the EU"}
+          </p>
         </div>
-      </aside>
+        <aside className="relative hidden flex-col justify-end p-14 lg:flex">
+          <p className="max-w-[560px] font-display text-[46px] leading-[1.04]">{t.sideTitle}</p>
+          <p className="mt-5 max-w-[440px] text-[15px] leading-7 text-muted-dark">{t.sideBody}</p>
+        </aside>
+      </div>
     </div>
   );
 }

@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useEffect, startTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import type { AuthState } from "@/app/[lang]/(auth)/actions";
 import type { AppDictionary } from "@/i18n/app";
 import { Alert, Button, Field, Input } from "@/components/ui/primitives";
+import { vaultSignal } from "@/components/app/VaultStage";
 
 type Mode = "login" | "signup" | "reset" | "update";
 type Props = {
@@ -21,6 +22,8 @@ export function AuthForm({ mode, lang, t, action }: Props) {
   const linkError = search.get("error") === "link";
   const copy = { login: t.login, signup: t.signup, reset: t.reset, update: t.update }[mode];
   const q = next ? `?next=${encodeURIComponent(next)}` : "";
+  // Let the 3D vault react: bolts slide back in when the attempt fails.
+  useEffect(() => { if (state?.error) vaultSignal("lock"); }, [state]);
 
   if (state?.message === "checkEmail") return <Alert tone="success">{t.signup.checkEmail}</Alert>;
   if (state?.message === "sent") return (
@@ -31,7 +34,18 @@ export function AuthForm({ mode, lang, t, action }: Props) {
     <div>
       <h1 className="font-display text-[38px] leading-tight">{copy.title}</h1>
       {"sub" in copy && <p className="mt-2 text-[14px] text-muted">{copy.sub}</p>}
-      <form action={formAction} className="mt-8 grid gap-4">
+      <form
+        action={formAction}
+        onInput={() => vaultSignal("key")}
+        onSubmit={(e) => {
+          // Submit manually so the fields keep their values if sign-in fails (React resets form actions).
+          e.preventDefault();
+          vaultSignal("unlock");
+          const fd = new FormData(e.currentTarget);
+          startTransition(() => formAction(fd));
+        }}
+        className="mt-8 grid gap-4"
+      >
         <input type="hidden" name="next" value={next} />
         {linkError && <Alert>{t.errors.link}</Alert>}
         {state?.error && <Alert>{t.errors[state.error as keyof typeof t.errors] ?? t.errors.generic}</Alert>}
