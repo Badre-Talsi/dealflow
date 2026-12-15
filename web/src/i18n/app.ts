@@ -31,7 +31,7 @@ const en = {
       link: "The link is invalid or has expired. Request a new one.",
     },
   },
-  nav: { dashboard: "Dashboard", assets: "Assets", mandates: "Mandates", investors: "Investors", pipeline: "Pipeline", studio: "Blind Deal Studio", rooms: "Deal Rooms", settings: "Settings", team: "Team", signOut: "Sign out", soon: "Soon" },
+  nav: { dashboard: "Dashboard", assets: "Assets", mandates: "Mandates", investors: "Investors", pipeline: "Pipeline", documents: "Documents", studio: "Blind Deal Studio", rooms: "Deal Rooms", settings: "Settings", team: "Team", signOut: "Sign out", soon: "Soon" },
   onboarding: {
     title: "Create your organization",
     sub: "Your organization is the private workspace for your team. Its data is never visible to other organizations.",
@@ -122,7 +122,7 @@ const es: AppDictionary = {
       link: "El enlace no es válido o ha caducado. Solicita uno nuevo.",
     },
   },
-  nav: { dashboard: "Panel", assets: "Activos", mandates: "Mandatos", investors: "Inversores", pipeline: "Pipeline", studio: "Blind Deal Studio", rooms: "Deal Rooms", settings: "Ajustes", team: "Equipo", signOut: "Cerrar sesión", soon: "Pronto" },
+  nav: { dashboard: "Panel", assets: "Activos", mandates: "Mandatos", investors: "Inversores", pipeline: "Pipeline", documents: "Documentos", studio: "Blind Deal Studio", rooms: "Deal Rooms", settings: "Ajustes", team: "Equipo", signOut: "Cerrar sesión", soon: "Pronto" },
   onboarding: {
     title: "Crea tu organización",
     sub: "Tu organización es el espacio privado de tu equipo. Sus datos nunca son visibles para otras organizaciones.",

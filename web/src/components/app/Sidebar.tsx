@@ -11,6 +11,7 @@ const items: Item[] = [
   { key: "mandates", href: "mandates", icon: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4" },
   { key: "investors", href: "investors", icon: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6" },
   { key: "pipeline", href: "pipeline", icon: "M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v6h-4z" },
+  { key: "documents", href: "documents", icon: "M6 2h8l4 4v16H6zM14 2v4h4M9 13h6M9 17h6M9 9h2" },
   { key: "studio", icon: "M4 6h16M4 12h9M4 18h12M17 10l3 2-3 2" },
   { key: "rooms", icon: "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4" },
 ];
@@ -57,7 +58,7 @@ export function MobileNav({ lang, t }: { lang: string; t: AppDictionary["nav"] }
   const base = `/${lang}/app`;
   const links = [
     { href: base, label: t.dashboard, active: path === base },
-    ...(["assets", "mandates", "investors", "pipeline"] as const).map((k) => ({ href: `${base}/${k}`, label: t[k], active: path.startsWith(`${base}/${k}`) })),
+    ...(["assets", "mandates", "investors", "pipeline", "documents"] as const).map((k) => ({ href: `${base}/${k}`, label: t[k], active: path.startsWith(`${base}/${k}`) })),
     { href: `${base}/settings/team`, label: t.team, active: path.startsWith(`${base}/settings`) },
   ];
   return (

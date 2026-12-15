@@ -19,3 +19,8 @@ export function PageHeader({ title, sub, action, back }: { title: string; sub?: 
 export const primaryLink = "inline-flex items-center gap-2 rounded-md bg-ink-900 px-3.5 py-2 text-[13.5px] font-medium text-paper transition hover:bg-ink-700";
 export const th = "px-4 py-2.5 text-left text-[11.5px] font-medium uppercase tracking-[0.06em] text-muted";
 export const td = "px-4 py-3 text-[13.5px]";
+
+/** Small extruded "PDF" chip used in document lists. */
+export function PdfIcon({ className = "" }: { className?: string }) {
+  return <span className={`pdf-chip ${className}`} aria-hidden="true"><span>PDF</span></span>;
+}

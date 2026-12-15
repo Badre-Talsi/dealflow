@@ -12,3 +12,6 @@ export const pct = (v: number | string | null | undefined, lang: string) =>
   v === null || v === undefined || v === "" ? "—" : `${new Intl.NumberFormat(lang === "es" ? "es-ES" : "en-GB", { maximumFractionDigits: 2 }).format(Number(v))} %`;
 export const day = (iso: string | null | undefined, lang: string) =>
   iso ? new Intl.DateTimeFormat(lang === "es" ? "es-ES" : "en-GB", { day: "numeric", month: "short", year: "numeric" }).format(new Date(iso)) : "—";
+
+/** Human file size (KB under 1 MB, otherwise MB with one decimal). */
+export const fileSize = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
