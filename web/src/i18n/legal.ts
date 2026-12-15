@@ -7,7 +7,7 @@ import type { Locale } from "./config";
  */
 export const ENTITY = {
   name: "EFIGAN LOGISTICS, S.L. (Sociedad Unipersonal)",
-  brand: "Dealflow",
+  brand: "Lacrion",
   cif: "B75481051",
   address: "Calle Margallo, 23, 43870 Amposta (Tarragona), España",
   registry: "Registro Mercantil de Tarragona, Sección 8, Hoja T-62940, Inscripción 1.ª (19/11/2024)" as string | null,
@@ -83,7 +83,7 @@ export function getLegalPage(doc: LegalDoc, l: Locale): LegalPage {
         ["b) Usuarios de la plataforma: nombre, email, organización, rol y datos técnicos de acceso. Finalidad: prestar el servicio contratado, gestionar la cuenta y la seguridad. Base jurídica: ejecución del contrato (art. 6.1.b RGPD) e interés legítimo en la seguridad del servicio (art. 6.1.f). Conservación: mientras dure la relación y, después, durante los plazos legales de prescripción."],
         ["c) Facturación (cuando esté disponible el pago): datos de facturación del cliente. Base jurídica: obligación legal (art. 6.1.c RGPD). Conservación: 6 años (art. 30 del Código de Comercio) y los plazos fiscales aplicables. Los datos de tarjeta los trata directamente el proveedor de pagos; nosotros no los almacenamos."],
       ] },
-      { h: "3. Datos que nuestros clientes introducen en Dealflow", p: [["Los datos de inversores, propietarios, vendedores u otras personas que cada cliente registra en la plataforma los trata ese cliente como responsable del tratamiento. ", E.name, " actúa como encargado del tratamiento (art. 28 RGPD) y solo los trata siguiendo sus instrucciones para prestar el servicio. Cada cliente es responsable de contar con una base jurídica válida y de informar a esas personas."]] },
+      { h: "3. Datos que nuestros clientes introducen en Lacrion", p: [["Los datos de inversores, propietarios, vendedores u otras personas que cada cliente registra en la plataforma los trata ese cliente como responsable del tratamiento. ", E.name, " actúa como encargado del tratamiento (art. 28 RGPD) y solo los trata siguiendo sus instrucciones para prestar el servicio. Cada cliente es responsable de contar con una base jurídica válida y de informar a esas personas."]] },
       { h: "4. Destinatarios y proveedores", p: [
         ["No vendemos ni cedemos datos a terceros. Para prestar el servicio utilizamos proveedores que actúan como encargados del tratamiento con contrato conforme al art. 28 RGPD:"],
         ["Supabase (base de datos, autenticación y almacenamiento; región: ", region, "), Vercel (alojamiento web) y Resend (envío de emails). Cuando se activen, Stripe (pagos) y un proveedor de inteligencia artificial para la redacción de borradores."],
@@ -106,7 +106,7 @@ export function getLegalPage(doc: LegalDoc, l: Locale): LegalPage {
         ["b) Platform users: name, email, organization, role and technical access data. Purpose: providing the service, managing the account and security. Legal basis: performance of the contract (art. 6.1.b) and legitimate interest in security (art. 6.1.f). Retention: for the duration of the relationship and then for statutory limitation periods."],
         ["c) Billing (once payments are available): customer billing details. Legal basis: legal obligation (art. 6.1.c). Retention: 6 years (Spanish Commercial Code, art. 30) plus applicable tax periods. Card data is processed directly by the payment provider and never stored by us."],
       ] },
-      { h: "3. Data our customers enter into Dealflow", p: [["Data about investors, owners, sellers or other people that each customer records in the platform is controlled by that customer. ", E.name, " acts as processor (art. 28 GDPR) and processes it only on the customer's instructions to provide the service. Each customer is responsible for having a valid legal basis and informing those people."]] },
+      { h: "3. Data our customers enter into Lacrion", p: [["Data about investors, owners, sellers or other people that each customer records in the platform is controlled by that customer. ", E.name, " acts as processor (art. 28 GDPR) and processes it only on the customer's instructions to provide the service. Each customer is responsible for having a valid legal basis and informing those people."]] },
       { h: "4. Recipients and providers", p: [
         ["We do not sell or share data with third parties. We use processors bound by art. 28 GDPR agreements:"],
         ["Supabase (database, authentication and storage; region: ", region, "), Vercel (web hosting) and Resend (email delivery). Once enabled, Stripe (payments) and an artificial-intelligence provider for drafting."],

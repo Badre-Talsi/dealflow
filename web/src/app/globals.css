@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   DEALFLOW design tokens — "Private Ledger" direction
+   LACRION design tokens — "Private Ledger" direction
    Navy ink + paper white + a single brass accent used sparingly.
    Motif: the redaction bar (confidential until authorised).
    ========================================================================== */
@@ -253,7 +253,7 @@ body {
 .seal-l2 { transform: translateZ(20px); inset: 30px !important; border: 2px solid #b8925a; background: radial-gradient(circle, #0a1628 60%, rgb(184 146 90 / .18)); animation: seal-spin 16s linear infinite; }
 .seal-l2::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, #b8925a 0 3deg, transparent 3deg 45deg); -webkit-mask: radial-gradient(circle, transparent 66%, #000 67%); mask: radial-gradient(circle, transparent 66%, #000 67%); }
 .seal-l3 { transform: translateZ(32px); inset: 56px !important; background: radial-gradient(circle at 35% 30%, #efe5d4, #b8925a 55%, #6e5531); box-shadow: 0 0 30px rgb(184 146 90 / .5); }
-.seal-l3::after { content: "D"; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display, serif); font-size: 40px; color: #060e1a; transform: rotateZ(24deg); }
+.seal-l3::after { content: "L"; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display, serif); font-size: 40px; color: #060e1a; transform: rotateZ(24deg); }
 .seal-beam { position: absolute; left: 50%; top: 8%; width: 2px; height: 44%; margin-left: -1px; background: linear-gradient(to top, rgb(184 146 90 / .7), transparent); filter: blur(.3px); animation: seal-beam 3.5s ease-in-out infinite; }
 .seal-tag { position: absolute; font: 500 10px/1 var(--font-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: #94a3b8; padding: 5px 7px; border: 1px solid #22344f; border-radius: 4px; background: rgb(10 22 40 / .85); }
 .seal-tag::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #2f8f6b; box-shadow: 0 0 8px #2f8f6b; }

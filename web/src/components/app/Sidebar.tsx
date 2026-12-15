@@ -28,7 +28,7 @@ export function Sidebar({ lang, t }: { lang: string; t: AppDictionary["nav"] }) 
     `relative flex items-center gap-2.5 rounded-md px-2.5 py-[8px] text-[13.5px] transition ${active ? "bg-ink-800 font-medium text-paper ring-1 ring-line-dark before:absolute before:-left-3 before:top-1.5 before:h-[calc(100%-12px)] before:w-[3px] before:rounded-r before:bg-brass [&_svg]:text-brass" : "text-muted-dark hover:bg-ink-900 hover:text-paper"}`;
   return (
     <aside className="sticky top-0 hidden h-screen w-[236px] shrink-0 flex-col border-r border-line-dark bg-ink-950 px-3 py-4 text-paper lg:flex">
-      <Link href={base} className="mb-7 px-2 pt-1" aria-label="Dealflow"><Logo inverted /></Link>
+      <Link href={base} className="mb-7 px-2 pt-1" aria-label="Lacrion"><Logo inverted /></Link>
       <nav className="grid gap-0.5">
         {items.map((it) =>
           it.href !== undefined ? (

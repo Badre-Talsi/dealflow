@@ -30,7 +30,7 @@ async function mailLink(to) {
   await a.goto(`${APP}/es/app/investors`);
   await a.getByRole('link', { name: /Importar desde Excel/ }).click();
   check('import page', await seen(a, 'Arrastra aquí tu Excel o CSV'));
-  const tpl = await a.request.get(`${APP}/plantillas/inversores-dealflow.xlsx`);
+  const tpl = await a.request.get(`${APP}/plantillas/inversores-lacrion.xlsx`);
   check('template downloadable', tpl.ok() && (await tpl.body()).length > 3000);
 
   await a.setInputFiles('input[type=file]', path.join(FIX, 'inversores-prueba.xlsx'));

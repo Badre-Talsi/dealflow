@@ -52,10 +52,10 @@ export async function inviteMember(l: string, orgId: string, orgName: string, _p
   const es = L(l) === "es";
   const sent = await sendEmail({
     to: email,
-    subject: es ? `Invitación a ${orgName} en Dealflow` : `Invitation to ${orgName} on Dealflow`,
+    subject: es ? `Invitación a ${orgName} en Lacrion` : `Invitation to ${orgName} on Lacrion`,
     text: es
-      ? `Te han invitado a unirte a ${orgName} en Dealflow.\n\nAcepta la invitación (válida 7 días):\n${link}\n\nSi no esperabas este mensaje, ignóralo.`
-      : `You have been invited to join ${orgName} on Dealflow.\n\nAccept the invitation (valid for 7 days):\n${link}\n\nIf you were not expecting this, ignore this email.`,
+      ? `Te han invitado a unirte a ${orgName} en Lacrion.\n\nAcepta la invitación (válida 7 días):\n${link}\n\nSi no esperabas este mensaje, ignóralo.`
+      : `You have been invited to join ${orgName} on Lacrion.\n\nAccept the invitation (valid for 7 days):\n${link}\n\nIf you were not expecting this, ignore this email.`,
   });
   refresh();
   return sent ? { ok: true } : { ok: true, link };

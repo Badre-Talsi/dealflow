@@ -122,7 +122,7 @@ export function InvestorImport({ lang, importAction }: {
         <div className="rounded-2xl border border-line bg-white p-5">
           <p className="text-[12px] font-medium uppercase tracking-[0.06em] text-muted">{t.step1}</p>
           <p className="mt-2 text-[13px] leading-6 text-muted">{t.step1Body}</p>
-          <a href={`/plantillas/${lang === "es" ? "inversores-dealflow.xlsx" : "investors-dealflow.xlsx"}`} download className="mt-4 inline-flex items-center gap-2 rounded-md border border-line px-3 py-2 text-[13px] font-medium hover:border-ink-600">↓ {t.template}</a>
+          <a href={`/plantillas/${lang === "es" ? "inversores-lacrion.xlsx" : "investors-lacrion.xlsx"}`} download className="mt-4 inline-flex items-center gap-2 rounded-md border border-line px-3 py-2 text-[13px] font-medium hover:border-ink-600">↓ {t.template}</a>
         </div>
       </div>
 

@@ -17,7 +17,7 @@ export function SiteNav({ lang, other, t }: { lang: string; other: string; t: Na
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${solid ? "border-b border-line-dark/70 bg-ink-950/95 backdrop-blur-xl" : "border-b border-transparent"}`}>
       <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between px-6 text-paper">
-        <Link href={`/${lang}`} aria-label="Dealflow"><Logo inverted /></Link>
+        <Link href={`/${lang}`} aria-label="Lacrion"><Logo inverted /></Link>
         <nav className="hidden items-center gap-8 text-[14px] text-muted-dark md:flex">
           <a href="#product" className="transition hover:text-paper">{t.product}</a>
           <a href="#process" className="transition hover:text-paper">{t.process}</a>

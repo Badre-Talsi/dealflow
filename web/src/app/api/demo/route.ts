@@ -33,7 +33,7 @@ async function notify(lead: Record<string, string>): Promise<"ok" | "failed" | "
     method: "POST",
     headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.DEMO_FROM || "Dealflow <onboarding@resend.dev>",
+      from: process.env.DEMO_FROM || "Lacrion <onboarding@resend.dev>",
       to: [DEMO_INBOX],
       reply_to: lead.email,
       subject: `Nueva solicitud de demo — ${lead.company}`,

@@ -14,7 +14,7 @@ const isDoc = (d: string): d is LegalDoc => (LEGAL_DOCS as readonly string[]).in
 export async function generateMetadata({ params }: PageProps<"/[lang]/legal/[doc]">): Promise<Metadata> {
   const { lang, doc } = await params;
   if (!hasLocale(lang) || !isDoc(doc)) return {};
-  return { title: `${getLegalPage(doc, lang).title} — Dealflow` };
+  return { title: `${getLegalPage(doc, lang).title} — Lacrion` };
 }
 
 function Text({ chunks, pending }: { chunks: Chunk[]; pending: string }) {
@@ -38,7 +38,7 @@ export default async function Page({ params }: PageProps<"/[lang]/legal/[doc]">)
     <main className="min-h-screen bg-paper">
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-[860px] items-center justify-between px-6 py-5">
-          <Link href={`/${lang}`} aria-label="Dealflow"><Logo /></Link>
+          <Link href={`/${lang}`} aria-label="Lacrion"><Logo /></Link>
           <Link href={`/${lang}`} className="text-[13px] text-muted hover:text-ink-900">← {L.back}</Link>
         </div>
       </header>

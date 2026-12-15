@@ -8,7 +8,7 @@ const en = {
     password: "Password",
     passwordHint: "At least 10 characters.",
     fullName: "Full name",
-    login: { title: "Sign in", submit: "Sign in", forgot: "Forgot your password?", noAccount: "New to Dealflow?", signupLink: "Create an account" },
+    login: { title: "Sign in", submit: "Sign in", forgot: "Forgot your password?", noAccount: "New to Lacrion?", signupLink: "Create an account" },
     signup: {
       title: "Create your account",
       sub: "14-day trial. No card required.",
@@ -79,7 +79,7 @@ const en = {
     adminOnly: "Only admins can invite or change roles.",
   },
   invite: {
-    title: "You have been invited to Dealflow",
+    title: "You have been invited to Lacrion",
     sub: "Sign in or create an account with the email address the invitation was sent to.",
     accept: "Accept invitation",
     login: "Sign in",
@@ -99,7 +99,7 @@ const es: AppDictionary = {
     password: "Contraseña",
     passwordHint: "Mínimo 10 caracteres.",
     fullName: "Nombre completo",
-    login: { title: "Acceder", submit: "Acceder", forgot: "¿Has olvidado tu contraseña?", noAccount: "¿Nuevo en Dealflow?", signupLink: "Crear una cuenta" },
+    login: { title: "Acceder", submit: "Acceder", forgot: "¿Has olvidado tu contraseña?", noAccount: "¿Nuevo en Lacrion?", signupLink: "Crear una cuenta" },
     signup: {
       title: "Crea tu cuenta",
       sub: "Prueba de 14 días. Sin tarjeta.",
@@ -170,7 +170,7 @@ const es: AppDictionary = {
     adminOnly: "Solo los administradores pueden invitar o cambiar roles.",
   },
   invite: {
-    title: "Te han invitado a Dealflow",
+    title: "Te han invitado a Lacrion",
     sub: "Accede o crea una cuenta con el email al que se envió la invitación.",
     accept: "Aceptar invitación",
     login: "Acceder",

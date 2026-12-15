@@ -17,7 +17,7 @@ export default async function AuthLayout({ children, params }: LayoutProps<"/[la
 
       <div className="mx-auto grid min-h-screen max-w-[1320px] lg:grid-cols-[minmax(0,500px)_1fr]">
         <div className="flex flex-col px-5 py-6 sm:px-10">
-          <Link href={`/${lang}`} className="w-fit" aria-label="Dealflow"><Logo inverted /></Link>
+          <Link href={`/${lang}`} className="w-fit" aria-label="Lacrion"><Logo inverted /></Link>
           <div className="flex flex-1 items-center py-10">
             <div className="auth-card w-full max-w-[420px] rounded-2xl bg-paper p-7 text-ink-900 sm:p-9">{children}</div>
           </div>

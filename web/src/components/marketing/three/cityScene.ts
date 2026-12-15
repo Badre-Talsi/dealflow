@@ -1,7 +1,7 @@
 import * as THREE from "three";
 
 /**
- * Dealflow hero scene (WebGL). A night-time architectural model of a city:
+ * Lacrion hero scene (WebGL). A night-time architectural model of a city:
  * dark volumes with lit windows, a sweeping "origination" scan across the ground and
  * a few brass-lit off-market assets linked by animated deal-flow arcs.
  * Everything shown is fictional and decorative.

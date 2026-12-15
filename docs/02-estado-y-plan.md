@@ -1,4 +1,4 @@
-# DEALFLOW — Estado del proyecto y plan para terminarlo
+# LACRION — Estado del proyecto y plan para terminarlo
 
 *Actualizado: 15 de diciembre de 2026. Este documento es el punto de partida de cada sesión de trabajo.*
 
@@ -9,7 +9,7 @@
 - **Web pública y app en producción:** https://dealflow-coral-eta.vercel.app (`/es`, `/en`, acceso en `/es/login`).
 - **Código:** GitHub `Badre-Talsi/dealflow`, rama `main` (Vercel publica automáticamente cada cambio en `main`).
 - **Base de datos:** Supabase, proyecto `faswnxwqwftxyoyeamml`. Migraciones 0001 → 0005 aplicadas en producción. 0006 (estrategia del activo) aplicada por el fundador el 15/12/2026.
-- **Lo que ya funciona:** registro y acceso, organizaciones, equipo e invitaciones, activos (con capa confidencial), mandatos (con alertas de vencimiento), CRM de inversores (con criterios y su origen), matching explicable, pipeline por fases, **documentos PDF** (almacén privado UE), panel con detalles 3D ligeros, datos de demostración con un clic, web con escenas 3D, logo nuevo, formulario de demo que guarda cada solicitud.
+- **Lo que ya funciona:** registro y acceso, organizaciones, equipo e invitaciones, activos (con capa confidencial), mandatos (con alertas de vencimiento), CRM de inversores (con criterios y su origen), matching explicable, pipeline por fases, **documentos PDF** (almacén privado UE), panel con detalles 3D ligeros, datos de demostración con un clic, web con escenas 3D, logo nuevo (sello con «L» de Lacrion), formulario de demo que guarda cada solicitud.
 - **Lo que falta para vender:** textos legales, dominio propio, email con tu marca, cobro con Stripe. Para el producto completo: teaser ciego con IA y deal rooms.
 
 ---
@@ -48,8 +48,8 @@
 |---|---|---|---|
 | 1 | Datos del titular: razón social o nombre, CIF/NIF, domicilio, email de privacidad, ¿empresa constituida? | Textos legales | **Alta** — antes de promocionar |
 | 2 | Resend: cuenta + `RESEND_API_KEY` y `DEMO_INBOX` en Vercel + Redeploy | Recibir cada demo por email | Media |
-| 3 | Comprobar la marca «Dealflow» en OEPM / EUIPO | Evitar invertir en un nombre no registrable | **Alta** — antes de imprimir nada |
-| 4 | Comprar dominio (tras el punto 3) | Credibilidad, email con marca | Alta |
+| 3 | Marca elegida: **Lacrion** (15/12/2026). Falta: búsqueda TMview/OEPM + agente de la propiedad industrial + solicitud EUIPO (clases 36 y 42) | Proteger el nombre | **Alta** — antes de imprimir nada |
+| 4 | Comprar `lacrion.com` (libre a 15/12/2026) | Credibilidad, email con marca | Alta |
 | 5 | Cuenta de Stripe (modo prueba primero) | Cobrar suscripciones | Alta para vender |
 | 6 | Clave API de IA (Anthropic) | Blind Deal Studio | Media |
 | 7 | Revisión de un abogado: textos legales, NDA, firma electrónica, RGPD, obligaciones de intermediación | Riesgo legal | Antes de clientes de pago |
@@ -116,7 +116,7 @@ Etapas personalizadas del pipeline, campos personalizados por categoría, asiste
 *Copia este bloque al empezar una conversación nueva con una IA sobre el proyecto.*
 
 ```text
-Actúas como mi asesor estratégico y equipo técnico para DEALFLOW, un SaaS B2B premium
+Actúas como mi asesor estratégico y equipo técnico para LACRION (antes «Dealflow»), un SaaS B2B premium
 para operaciones inmobiliarias off-market (hoteles, oficinas, logística, carteras, suelo).
 Clientes: brokers hoteleros y comerciales, boutiques de inversión y asesores de family
 offices. Mercado inicial España; después Portugal, Francia, Reino Unido y EAU. Idiomas ES/EN.

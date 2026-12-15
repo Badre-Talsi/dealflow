@@ -1,6 +1,6 @@
-# DEALFLOW — Kit comercial
+# LACRION — Kit comercial
 
-*Versión 1.1 · 15 de diciembre de 2026 · Uso interno de EFIGAN LOGISTICS, S.L.U.*
+*Versión 1.2 · 15 de diciembre de 2026 · Uso interno de EFIGAN LOGISTICS, S.L.U.*
 
 Este kit sirve para conseguir los **primeros 10 clientes piloto («socios de diseño»)** con el producto tal y como está hoy. Todo lo que dice se puede demostrar en la app. Lo que aún no existe aparece como «en desarrollo» y no se promete con fecha.
 
@@ -10,8 +10,8 @@ Este kit sirve para conseguir los **primeros 10 clientes piloto («socios de dis
 
 | # | Riesgo | Por qué importa | Qué hacer |
 |---|---|---|---|
-| 1 | **Marca «Dealflow» sin comprobar** | Es una palabra muy usada en inversión. Si no se puede registrar, todo el material impreso y el dominio se pierden. | Buscar en OEPM y EUIPO (clases 9, 35, 36 y 42) **antes** de imprimir nada o comprar el dominio. |
-| 2 | **La web está en `dealflow-coral-eta.vercel.app`** | A un family office le transmite «proyecto», no «proveedor». | Comprar dominio en cuanto se confirme la marca. Mientras tanto, vender por LinkedIn y en demo, no por email. |
+| 1 | **Marca «Lacrion» aún sin registrar** | El 15/12/2026 `lacrion.com` estaba libre y no encontramos empresas con ese nombre, pero eso **no** equivale a una búsqueda oficial de marcas. | Comprar `lacrion.com` ya. Búsqueda en TMview/OEPM y consulta a un agente de la propiedad industrial antes de presentar la solicitud en la EUIPO (clases 36 y 42) y antes de imprimir. |
+| 2 | **La web está en `dealflow-coral-eta.vercel.app`** | A un family office le transmite «proyecto», no «proveedor». | Conectar `lacrion.com` en cuanto esté comprado. Mientras tanto, vender por LinkedIn y en demo, no por email. |
 | 3 | **El email en frío en España** | La LSSI (art. 21) prohíbe enviar comunicaciones comerciales por email sin consentimiento previo, también entre empresas. La AEPD sanciona. | Primer contacto por LinkedIn o por presentación de un conocido. El email se usa **solo** cuando la persona lo ha pedido. **Que lo revise un abogado** antes de cualquier campaña. |
 
 ---
@@ -19,7 +19,7 @@ Este kit sirve para conseguir los **primeros 10 clientes piloto («socios de dis
 ## 1. Posicionamiento
 
 **Frase de una línea**
-> Dealflow es el espacio de trabajo confidencial para intermediar activos inmobiliarios fuera de mercado: activos, mandatos, inversores y operaciones en un solo sitio, sin filtrar datos del vendedor.
+> Lacrion es el espacio de trabajo confidencial para intermediar activos inmobiliarios fuera de mercado: activos, mandatos, inversores y operaciones en un solo sitio, sin filtrar datos del vendedor.
 
 **A quién vendemos (cliente ideal)**
 
@@ -123,7 +123,7 @@ No hay datos históricos propios. Las tasas son **suposiciones** para planificar
 > Hola [Nombre], veo que trabajas en [hoteles / inversión] en [zona]. Estoy construyendo una herramienta para brokers off-market que protege los datos del vendedor y ordena mandatos e inversores. Me encantaría conectar y conocer cómo trabajas hoy.
 
 **Mensaje 1 (al aceptar)**
-> Gracias por conectar, [Nombre]. Una pregunta directa: cuando preparas un teaser, ¿cómo te aseguras de que no se escape el propietario o la dirección? Muchos brokers me dicen que lo revisan a mano en Word. Estoy validando Dealflow con 10 profesionales; si te interesa, te lo enseño en 5 minutos con datos ficticios.
+> Gracias por conectar, [Nombre]. Una pregunta directa: cuando preparas un teaser, ¿cómo te aseguras de que no se escape el propietario o la dirección? Muchos brokers me dicen que lo revisan a mano en Word. Estoy validando Lacrion con 10 profesionales; si te interesa, te lo enseño en 5 minutos con datos ficticios.
 
 **Mensaje 2 (a los 5 días, si no responde)**
 > [Nombre], te dejo un vídeo/enlace de 1 minuto de cómo funciona la capa confidencial: [enlace]. Si no es el momento, sin problema.
@@ -138,11 +138,11 @@ No hay datos históricos propios. Las tasas son **suposiciones** para planificar
 ## 6. Email (solo cuando la persona lo ha pedido)
 
 **Español**
-> **Asunto:** Dealflow — lo que te comenté
+> **Asunto:** Lacrion — lo que te comenté
 >
 > Hola [Nombre]:
 >
-> Como hablamos, te paso el acceso para que veas Dealflow con calma: [enlace a la web].
+> Como hablamos, te paso el acceso para que veas Lacrion con calma: [enlace a la web].
 >
 > En resumen: un único espacio para tus activos, mandatos, inversores y operaciones off-market. Los datos del vendedor van en una capa confidencial que solo ven las personas autorizadas, y los dosieres en PDF se guardan en un almacén privado en la UE.
 >
@@ -151,17 +151,17 @@ No hay datos históricos propios. Las tasas son **suposiciones** para planificar
 > ¿Te viene bien una llamada de 15 minutos el [día] o el [día]?
 >
 > Un saludo,
-> [Tu nombre] · Fundador, Dealflow
+> [Tu nombre] · Fundador, Lacrion
 > EFIGAN LOGISTICS, S.L.U.
 >
 > *Recibes este email porque nos lo pediste en [LinkedIn / llamada]. Si no quieres más mensajes, responde «baja».*
 
 **English**
-> **Subject:** Dealflow — as discussed
+> **Subject:** Lacrion — as discussed
 >
 > Hi [Name],
 >
-> As promised, here is the link to Dealflow: [link].
+> As promised, here is the link to Lacrion: [link].
 >
 > In short: one workspace for your off-market assets, mandates, investors and deals. Seller data sits in a confidential layer that only authorised people can see, and the PDF dossiers you receive are stored in a private EU vault.
 >
@@ -170,7 +170,7 @@ No hay datos históricos propios. Las tasas son **suposiciones** para planificar
 > Would a 15-minute call on [day] or [day] work?
 >
 > Best regards,
-> [Your name] · Founder, Dealflow
+> [Your name] · Founder, Lacrion
 > EFIGAN LOGISTICS, S.L.U.
 >
 > *You are receiving this because you asked for it on [LinkedIn / a call]. Reply "unsubscribe" to stop.*
@@ -187,7 +187,7 @@ No hay datos históricos propios. Las tasas son **suposiciones** para planificar
 | «No tengo tiempo de meter todo.» | «Sube tu Excel de inversores tal cual: lo leemos, te enseñamos una vista previa y no duplica nada. En 5 minutos ves con qué activos encajan.» |
 | «Es caro.» | «Una sola comisión de una operación de 20 M€ paga décadas del plan. Y como socio de diseño congelas el precio 24 meses.» |
 | «¿Tenéis IA?» | «El teaser ciego con IA está en desarrollo. Siempre necesitará tu aprobación antes de enviarse. No lo vendemos hasta que funcione.» |
-| «¿Es legal compartir esto?» | «Dealflow es una herramienta, no asesoría jurídica. Tus obligaciones de intermediación y protección de datos las debe revisar tu abogado.» |
+| «¿Es legal compartir esto?» | «Lacrion es una herramienta, no asesoría jurídica. Tus obligaciones de intermediación y protección de datos las debe revisar tu abogado.» |
 
 ---
 

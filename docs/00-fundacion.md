@@ -1,6 +1,8 @@
 # DEALFLOW — Documento fundacional v0.1
 *Fecha: 9 dic 2026 · Estado: borrador para decisión del fundador*
 
+> **Nota (15/12/2026):** el producto se llama ahora **Lacrion**. Este documento conserva el nombre original «Dealflow» como registro histórico.
+
 Leyenda de fiabilidad: **[C]** confirmado/verificado · **[T]** dato de terceros pendiente de contrastar · **[E]** estimación propia · **[H]** hipótesis a validar con clientes.
 
 ---

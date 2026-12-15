@@ -326,14 +326,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
           <div className="mt-16 overflow-hidden" aria-hidden="true">
             <div className="flex items-end gap-[2vw] text-paper/[0.07]">
-              <span className="font-display text-[17vw] leading-[0.78] tracking-[-0.03em] lg:text-[215px]">Dealflow</span>
+              <span className="font-display text-[17vw] leading-[0.78] tracking-[-0.03em] lg:text-[215px]">Lacrion</span>
             </div>
           </div>
         </div>
         <div className="border-t border-line-dark/60">
           <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-6 py-6 text-[12.5px] text-muted-dark sm:flex-row sm:justify-between">
             <span>© 2026 EFIGAN LOGISTICS, S.L. {t.footer.rights}</span>
-            <span>Dealflow</span>
+            <span>Lacrion</span>
           </div>
         </div>
       </footer>

@@ -2,7 +2,7 @@ import type { Locale } from "./config";
 
 const en = {
   meta: {
-    title: "Dealflow — The operating system for off-market real estate",
+    title: "Lacrion — The operating system for off-market real estate",
     description:
       "Mandates, investors, blind teasers and secure deal rooms in one confidential workspace for hotel and commercial real estate brokers.",
   },
@@ -45,8 +45,8 @@ const en = {
     eyebrow: "The status quo",
     title: "Confidential deals still run on tools that were never built for confidentiality.",
     tools: ["Spreadsheets", "Email threads", "WhatsApp", "PDF teasers", "Shared folders", "Generic CRMs"],
-    unified: "Dealflow · one workspace",
-    body: "Mandates expire unnoticed. Teasers leak the address in the metadata. Nobody can say which investor received which version. Dealflow replaces the patchwork with one workspace and one audit trail.",
+    unified: "Lacrion · one workspace",
+    body: "Mandates expire unnoticed. Teasers leak the address in the metadata. Nobody can say which investor received which version. Lacrion replaces the patchwork with one workspace and one audit trail.",
   },
   modules: {
     eyebrow: "One workspace",
@@ -64,7 +64,7 @@ const en = {
   redaction: {
     eyebrow: "Blind Deal Studio · Preview",
     title: "From seller pack to blind teaser — with every leak flagged.",
-    body: "Upload the information memorandum, P&L and photos. Dealflow drafts a teaser at the disclosure level you choose and lists every detail that could identify the asset. Nothing is shared until an authorised person approves it.",
+    body: "Upload the information memorandum, P&L and photos. Lacrion drafts a teaser at the disclosure level you choose and lists every detail that could identify the asset. Nothing is shared until an authorised person approves it.",
     original: "Source document",
     blind: "Blind teaser · Level 1",
     fictional: "Fictional demo data",
@@ -107,7 +107,7 @@ const en = {
       { title: "Human approval", body: "AI never decides what can be disclosed. External documents require an authorised approval, recorded with name and time." },
       { title: "Audit trail", body: "Who created, changed, viewed or downloaded what — logged without copying the confidential content itself." },
     ],
-    disclaimer: "Dealflow is a workflow tool and does not provide legal advice. Mandate, NDA and data-protection obligations remain the user's responsibility.",
+    disclaimer: "Lacrion is a workflow tool and does not provide legal advice. Mandate, NDA and data-protection obligations remain the user's responsibility.",
     stack: {
       fictional: "Fictional example",
       levels: ["Public teaser", "Qualified investor", "NDA signed", "Due diligence"],
@@ -132,7 +132,7 @@ const en = {
   },
   demo: {
     eyebrow: "Early access",
-    title: "See Dealflow with your own type of deal.",
+    title: "See Lacrion with your own type of deal.",
     body: "We are onboarding a small group of design partners in Spain and Portugal. 30 minutes, no slides — a working session on how you run mandates today.",
     name: "Full name",
     email: "Work email",
@@ -163,7 +163,7 @@ const en = {
       { q: "Who can see the owner and the exact address of an asset?", a: "That information sits in a separate confidential layer. Only administrators and team members assigned to the asset can read it; other members see the asset without it." },
       { q: "Does the AI decide what gets shared?", a: "No. Blind Deal Studio is still in development. When it ships, every external document will need approval from an authorised person, recorded with name and time." },
       { q: "Can I import my investors from Excel?", a: "Yes. Upload an Excel or CSV file (up to 2,000 rows) and review a preview before anything is saved. Existing investors are not duplicated, and their criteria go straight into matching. Assets and mandates are entered manually for now." },
-      { q: "Is Dealflow legal advice?", a: "No. Dealflow is a workflow tool. Mandates, NDAs and data-protection obligations remain the responsibility of each firm and its advisors." },
+      { q: "Is Lacrion legal advice?", a: "No. Lacrion is a workflow tool. Mandates, NDAs and data-protection obligations remain the responsibility of each firm and its advisors." },
       { q: "How much does it cost?", a: "From €79 per month (excluding VAT), with a 14-day trial. Design partners keep their launch price for 24 months." },
     ],
   },
@@ -174,7 +174,7 @@ export type Dictionary = typeof en;
 
 const es: Dictionary = {
   meta: {
-    title: "Dealflow — El sistema operativo para operaciones inmobiliarias off-market",
+    title: "Lacrion — El sistema operativo para operaciones inmobiliarias off-market",
     description:
       "Mandatos, inversores, teasers ciegos y deal rooms seguras en un único espacio confidencial para brokers hoteleros e inmobiliarios.",
   },
@@ -217,8 +217,8 @@ const es: Dictionary = {
     eyebrow: "La situación actual",
     title: "Las operaciones confidenciales siguen gestionándose con herramientas que nunca se diseñaron para la confidencialidad.",
     tools: ["Excel", "Correos", "WhatsApp", "Teasers en PDF", "Carpetas compartidas", "CRMs genéricos"],
-    unified: "Dealflow · un solo espacio",
-    body: "Los mandatos caducan sin que nadie lo note. El teaser filtra la dirección en los metadatos. Nadie sabe qué versión recibió cada inversor. Dealflow sustituye ese mosaico por un único espacio de trabajo y una única trazabilidad.",
+    unified: "Lacrion · un solo espacio",
+    body: "Los mandatos caducan sin que nadie lo note. El teaser filtra la dirección en los metadatos. Nadie sabe qué versión recibió cada inversor. Lacrion sustituye ese mosaico por un único espacio de trabajo y una única trazabilidad.",
   },
   modules: {
     eyebrow: "Un único espacio",
@@ -236,7 +236,7 @@ const es: Dictionary = {
   redaction: {
     eyebrow: "Blind Deal Studio · Vista previa",
     title: "Del dossier del vendedor al teaser ciego — con cada filtración señalada.",
-    body: "Sube el cuaderno de venta, la cuenta de resultados y las fotos. Dealflow redacta un teaser en el nivel de divulgación que elijas y enumera cada dato que podría identificar el activo. Nada se comparte hasta que una persona autorizada lo aprueba.",
+    body: "Sube el cuaderno de venta, la cuenta de resultados y las fotos. Lacrion redacta un teaser en el nivel de divulgación que elijas y enumera cada dato que podría identificar el activo. Nada se comparte hasta que una persona autorizada lo aprueba.",
     original: "Documento original",
     blind: "Teaser ciego · Nivel 1",
     fictional: "Datos ficticios de demostración",
@@ -279,7 +279,7 @@ const es: Dictionary = {
       { title: "Aprobación humana", body: "La IA nunca decide qué se puede divulgar. Los documentos externos requieren una aprobación autorizada, registrada con nombre y hora." },
       { title: "Trazabilidad completa", body: "Quién creó, modificó, vio o descargó qué — registrado sin copiar el contenido confidencial." },
     ],
-    disclaimer: "Dealflow es una herramienta de gestión y no presta asesoramiento jurídico. Las obligaciones sobre mandatos, NDAs y protección de datos corresponden al usuario.",
+    disclaimer: "Lacrion es una herramienta de gestión y no presta asesoramiento jurídico. Las obligaciones sobre mandatos, NDAs y protección de datos corresponden al usuario.",
     stack: {
       fictional: "Ejemplo ficticio",
       levels: ["Teaser público", "Inversor cualificado", "NDA firmado", "Due diligence"],
@@ -304,7 +304,7 @@ const es: Dictionary = {
   },
   demo: {
     eyebrow: "Acceso anticipado",
-    title: "Ve Dealflow con tu propio tipo de operación.",
+    title: "Ve Lacrion con tu propio tipo de operación.",
     body: "Estamos incorporando un grupo reducido de design partners en España y Portugal. 30 minutos, sin diapositivas: una sesión de trabajo sobre cómo gestionas hoy tus mandatos.",
     name: "Nombre completo",
     email: "Email profesional",
@@ -335,7 +335,7 @@ const es: Dictionary = {
       { q: "¿Quién puede ver el propietario y la dirección exacta de un activo?", a: "Esa información está en una capa confidencial separada. Solo pueden leerla los administradores y los miembros asignados al activo; el resto del equipo ve el activo sin esos datos." },
       { q: "¿La IA decide qué se comparte?", a: "No. Blind Deal Studio está todavía en desarrollo. Cuando esté disponible, todo documento externo requerirá la aprobación de una persona autorizada, registrada con nombre y hora." },
       { q: "¿Puedo importar mis inversores desde Excel?", a: "Sí. Subes un Excel o CSV (hasta 2.000 filas) y revisas una vista previa antes de guardar nada. Los inversores que ya tienes no se duplican y sus criterios entran directamente en el cruce. Los activos y mandatos se dan de alta a mano por ahora." },
-      { q: "¿Dealflow presta asesoramiento jurídico?", a: "No. Dealflow es una herramienta de gestión. Las obligaciones sobre mandatos, NDAs y protección de datos corresponden a cada firma y a sus asesores." },
+      { q: "¿Lacrion presta asesoramiento jurídico?", a: "No. Lacrion es una herramienta de gestión. Las obligaciones sobre mandatos, NDAs y protección de datos corresponden a cada firma y a sus asesores." },
       { q: "¿Cuánto cuesta?", a: "Desde 79 € al mes (sin IVA), con 14 días de prueba. Los design partners mantienen su precio de lanzamiento durante 24 meses." },
     ],
   },

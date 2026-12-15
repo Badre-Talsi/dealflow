@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * "Today's patchwork": the tools a broker juggles float scattered in 3D, then fall into a single
- * ordered stack — the Dealflow workspace — as the visitor scrolls.
+ * ordered stack — the Lacrion workspace — as the visitor scrolls.
  */
 const SCATTER = [
   [-150, -95, 120, -28, 18], [140, -120, -60, 22, -30], [-170, 60, -140, 14, 35],

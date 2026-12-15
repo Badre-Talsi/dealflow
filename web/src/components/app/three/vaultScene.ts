@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 /**
- * Sign-in scene: a brushed-metal vault dial built around the Dealflow seal.
+ * Sign-in scene: a brushed-metal vault dial built around the Lacrion seal.
  * The rings turn as the visitor types ("key"), the bolts retract on submit ("unlock")
  * and slide back in if sign-in fails ("lock"). Decorative only.
  */
@@ -90,22 +90,17 @@ export function createVaultScene(canvas: HTMLCanvasElement, opts: { reduced: boo
   const sealRing2 = new THREE.Mesh(track(new THREE.TorusGeometry(1.3, 0.018, 8, 120)), brassDim);
   sealRing2.position.z = 0.47;
   inner.add(sealRing2);
-  // The "D": stroke built from an outer and inner D outline.
+  // The "L": extruded from its outline in logo units.
   const unit = 0.11; // logo units (32px viewBox) -> world
-  const dShape = (x0: number, y0: number, y1: number) => {
-    const r = (y1 - y0) / 2;
-    const sh = new THREE.Shape();
-    sh.moveTo(x0, y0);
-    sh.lineTo(16.2, y0);
-    sh.absarc(16.2, (y0 + y1) / 2, r, -Math.PI / 2, Math.PI / 2, false);
-    sh.lineTo(x0, y1);
-    sh.lineTo(x0, y0);
-    return sh;
-  };
-  const outerD = dShape(9.95, 7.45, 24.55);
-  const innerD = dShape(12.05, 9.55, 22.45);
-  outerD.holes.push(new THREE.Path(innerD.getPoints(48).reverse()));
-  const dGeo = track(new THREE.ExtrudeGeometry(outerD, { depth: 1.2, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.18, bevelSegments: 3, curveSegments: 48 }));
+  const lShape = new THREE.Shape();
+  lShape.moveTo(10.95, 7.45);
+  lShape.lineTo(13.05, 7.45);
+  lShape.lineTo(13.05, 22.45);
+  lShape.lineTo(21.55, 22.45);
+  lShape.lineTo(21.55, 24.55);
+  lShape.lineTo(10.95, 24.55);
+  lShape.lineTo(10.95, 7.45);
+  const dGeo = track(new THREE.ExtrudeGeometry(lShape, { depth: 1.2, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.18, bevelSegments: 3, curveSegments: 48 }));
   dGeo.translate(-16, -16, 0);
   dGeo.scale(unit, -unit, unit);
   const dMesh = new THREE.Mesh(dGeo, paper);
