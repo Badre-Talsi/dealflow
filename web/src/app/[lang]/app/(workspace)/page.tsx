@@ -9,10 +9,12 @@ import { daysUntil, requireOrg } from "@/lib/session";
 import { Badge, Card, Skeleton } from "@/components/ui/primitives";
 import { VaultStage } from "@/components/app/VaultStage";
 import { Tilt } from "@/components/marketing/Tilt";
+import { DemoDataCard } from "@/components/app/DemoDataCard";
+import { clearDemoData, loadDemoData } from "./demo-actions";
 
 async function Dashboard({ lang }: { lang: Locale }) {
   const t = getAppDictionary(lang);
-  const { org, supabase, userId } = await requireOrg(lang);
+  const { org, supabase, userId, isAdmin } = await requireOrg(lang);
   const m = getModuleDictionary(lang);
   const count = { count: "exact" as const, head: true };
   const [{ data: me }, assets, investors, { data: alerts }, { data: stages }, { data: deals }, members] = await Promise.all([
@@ -122,6 +124,8 @@ async function Dashboard({ lang }: { lang: Locale }) {
           </dl>
         </Card>
       </div>
+
+      {isAdmin && <DemoDataCard t={m.dashboard.demo} load={loadDemoData.bind(null, lang)} clear={clearDemoData.bind(null, lang)} />}
 
       <Card className="mt-5 p-6">
         <h2 className="text-[15px] font-medium">{m.dashboard.alertsTitle}</h2>
