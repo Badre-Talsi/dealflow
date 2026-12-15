@@ -40,7 +40,7 @@ async function Matching({ lang, searchParams }: { lang: Locale; searchParams: Pr
       {d.withoutCriteria > 0 && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warning/40 bg-warning/10 px-5 py-3 text-[13.5px]">
           <span>{mt.missing(d.withoutCriteria)}</span>
-          <Link href={`/${lang}/app/investors`} className="font-medium underline">{mt.missingCta}</Link>
+          <span className="flex gap-4"><Link href={`/${lang}/app/investors/import`} className="font-medium underline">{t.importer.cta}</Link><Link href={`/${lang}/app/investors`} className="font-medium underline">{mt.missingCta}</Link></span>
         </div>
       )}
       <p className="mt-4 text-[12.5px] text-muted">{mt.disclaimer}{d.blocked > 0 ? ` ${mt.doNotContact}` : ""}</p>

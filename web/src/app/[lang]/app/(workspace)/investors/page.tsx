@@ -54,7 +54,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[lang]/
   const t = getModuleDictionary(lang);
   return (
     <div>
-      <PageHeader title={t.investors.title} sub={t.investors.sub} action={<Link href={`/${lang}/app/investors/new`} className={primaryLink}>+ {t.investors.newTitle}</Link>} />
+      <PageHeader title={t.investors.title} sub={t.investors.sub} action={<div className="flex flex-wrap gap-2"><Link href={`/${lang}/app/investors/import`} className="inline-flex items-center gap-2 rounded-md border border-line bg-white px-3.5 py-2 text-[13.5px] font-medium transition hover:border-ink-600">↑ {t.importer.cta}</Link><Link href={`/${lang}/app/investors/new`} className={primaryLink}>+ {t.investors.newTitle}</Link></div>} />
       <Suspense fallback={<Skeleton className="h-72 w-full" />}><List lang={lang} searchParams={searchParams} /></Suspense>
     </div>
   );

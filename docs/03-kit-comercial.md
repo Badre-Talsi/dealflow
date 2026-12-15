@@ -1,6 +1,6 @@
 # DEALFLOW — Kit comercial
 
-*Versión 1 · 15 de diciembre de 2026 · Uso interno de EFIGAN LOGISTICS, S.L.U.*
+*Versión 1.1 · 15 de diciembre de 2026 · Uso interno de EFIGAN LOGISTICS, S.L.U.*
 
 Este kit sirve para conseguir los **primeros 10 clientes piloto («socios de diseño»)** con el producto tal y como está hoy. Todo lo que dice se puede demostrar en la app. Lo que aún no existe aparece como «en desarrollo» y no se promete con fecha.
 
@@ -52,7 +52,9 @@ Este kit sirve para conseguir los **primeros 10 clientes piloto («socios de dis
 | Registro, organizaciones, equipo con roles | Blind Deal Studio: teaser ciego con IA y detección de filtraciones |
 | Activos con capa confidencial | Deal rooms con NDA, marca de agua y revocación |
 | Mandatos con alertas de vencimiento | Firma electrónica de NDA |
-| CRM de inversores con criterios | Importación masiva desde Excel |
+| CRM de inversores con criterios | Importación de activos y mandatos desde Excel |
+| Importación de inversores desde Excel o CSV, con vista previa | |
+| Cruce de inversores explicado (por activo y por inversor) | |
 | Matching explicable | Cobro automático con tarjeta (Stripe) |
 | Pipeline por fases con valor | Dominio y email propios |
 | Documentos PDF (subir, abrir, borrar) | |
@@ -104,8 +106,9 @@ No hay datos históricos propios. Las tasas son **suposiciones** para planificar
 | 0:00 | Pregunta inicial (sin pantalla) | «¿Dónde tienes hoy tus activos, mandatos e inversores? ¿Qué pasa cuando un teaser lleva más información de la cuenta?» **Escuchar.** |
 | 0:45 | **Panel** | «Esto es lo que ves por la mañana: activos en venta, mandatos que vencen, valor del pipeline. 304 M€ en este ejemplo ficticio.» |
 | 1:30 | **Activo → capa confidencial** | «Propietario, dirección y honorarios solo los ven el administrador o quien esté asignado. Un colaborador nuevo no los ve aunque lo intente: lo bloquea la base de datos.» |
-| 2:30 | **Matching** | «Este family office encaja al 92 %, y te dice por qué: hotelero, España, ticket de 20 a 60 M€, value-add. Y de dónde sale el dato.» |
+| 2:30 | **Cruce** | «Aquí cruzas todos tus activos con todos tus inversores. Este family office encaja al 100 % con el hotel de Málaga, y te dice por qué con cifras: busca hoteles en España, ticket de 20 a 60 M€, value-add, rentabilidad mínima del 5,5 %. Y si el precio se pasa un 30 %, te lo enseña en "Casi encajan".» |
 | 3:15 | **Mandatos** | «Esta exclusiva vence en menos de 30 días. Te avisa antes de perderla.» |
+| 3:30 | **Importar Excel** | Subir un Excel de inversores. «Tu Excel tal cual: vista previa, no duplica nada, y en un minuto ya están en el cruce.» |
 | 3:45 | **Documentos** | Subir un PDF en directo. «Los dosieres que te llegan quedan aquí, vinculados al activo, en un almacén privado en la UE. El enlace para abrirlos caduca en un minuto.» |
 | 4:20 | **Pipeline** | «Cada operación en su fase, con valor. Lo ves tú y tu equipo, nadie más.» |
 | 4:40 | Cierre | «¿Quieres probarlo 14 días con tus propios activos? Te ayudo a cargar los 10 primeros. Si encaja, te quedas con este precio durante 24 meses.» |
@@ -181,7 +184,7 @@ No hay datos históricos propios. Las tasas son **suposiciones** para planificar
 | «Ya uso Excel y me funciona.» | «Excel sirve para listar. No impide que un colaborador vea al propietario, no te avisa cuando vence un mandato y no te dice qué inversor encaja. Pruébalo 14 días con 3 activos y compara.» |
 | «Mis datos son muy sensibles.» | «Por eso existe la capa confidencial. Los datos están en la UE (Irlanda), cada organización está aislada en la base de datos y solo ven el propietario quienes tú autorices.» |
 | «¿Y si cerráis?» | «Tus datos son tuyos. Si te vas, te los exportamos.» *(Pendiente: botón de exportación. Hasta entonces, se hace a mano.)* |
-| «No tengo tiempo de meter todo.» | «Te ayudo a cargar los 10 primeros. La importación masiva desde Excel está en desarrollo.» |
+| «No tengo tiempo de meter todo.» | «Sube tu Excel de inversores tal cual: lo leemos, te enseñamos una vista previa y no duplica nada. En 5 minutos ves con qué activos encajan.» |
 | «Es caro.» | «Una sola comisión de una operación de 20 M€ paga décadas del plan. Y como socio de diseño congelas el precio 24 meses.» |
 | «¿Tenéis IA?» | «El teaser ciego con IA está en desarrollo. Siempre necesitará tu aprobación antes de enviarse. No lo vendemos hasta que funcione.» |
 | «¿Es legal compartir esto?» | «Dealflow es una herramienta, no asesoría jurídica. Tus obligaciones de intermediación y protección de datos las debe revisar tu abogado.» |

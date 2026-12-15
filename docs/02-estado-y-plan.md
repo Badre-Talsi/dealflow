@@ -8,7 +8,7 @@
 
 - **Web pública y app en producción:** https://dealflow-coral-eta.vercel.app (`/es`, `/en`, acceso en `/es/login`).
 - **Código:** GitHub `Badre-Talsi/dealflow`, rama `main` (Vercel publica automáticamente cada cambio en `main`).
-- **Base de datos:** Supabase, proyecto `faswnxwqwftxyoyeamml`. Migraciones 0001 → 0005 aplicadas en producción. **0006 (estrategia del activo) pendiente de aplicar** en el SQL Editor; la web funciona sin ella, pero el cruce no usa la estrategia hasta aplicarla.
+- **Base de datos:** Supabase, proyecto `faswnxwqwftxyoyeamml`. Migraciones 0001 → 0005 aplicadas en producción. 0006 (estrategia del activo) aplicada por el fundador el 15/12/2026.
 - **Lo que ya funciona:** registro y acceso, organizaciones, equipo e invitaciones, activos (con capa confidencial), mandatos (con alertas de vencimiento), CRM de inversores (con criterios y su origen), matching explicable, pipeline por fases, **documentos PDF** (almacén privado UE), panel con detalles 3D ligeros, datos de demostración con un clic, web con escenas 3D, logo nuevo, formulario de demo que guarda cada solicitud.
 - **Lo que falta para vender:** textos legales, dominio propio, email con tu marca, cobro con Stripe. Para el producto completo: teaser ciego con IA y deal rooms.
 
@@ -34,9 +34,11 @@
 | Documentos PDF (subir, vincular a activo, abrir con enlace de 60 s, borrar) | ✅ Hecho | 18/18 e2e, incluido aislamiento entre organizaciones |
 | Datos de demostración (cargar / borrar) | ✅ Hecho | 14/14 e2e |
 | Servidores en Dublín (`web/vercel.json`) | ✅ Configurado | Comprobar región en Vercel → Deployments → Functions |
+| Cruce de inversores explicado (por activo / por inversor, estrategia, región, rentabilidad) | ✅ Hecho | 21/21 e2e |
+| Importación de inversores desde Excel/CSV (vista previa, duplicados, límite del plan) | ✅ Hecho | 18/18 e2e |
 | Kit comercial (`docs/03-kit-comercial.md`, PDF en `docs/pdf/`) | ✅ Hecho (v1) | Falta vídeo de 1 min y revisión legal del email (LSSI art. 21) |
 
-**Total de tests:** 83/83 de base de datos, 111/111 end-to-end (acceso 21, módulos 29, demo 8, datos demo 14, documentos 18, cruce 21).
+**Total de tests:** 83/83 de base de datos, 129/129 end-to-end (acceso 21, módulos 29, demo 8, datos demo 14, documentos 18, cruce 21, importación 18).
 
 ---
 
