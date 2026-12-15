@@ -39,11 +39,14 @@ async function mailLink(to) {
   await seen(a, 'Encaje según criterios');
   const rows = await a.locator('[data-testid=match-row]').count();
   check('match rows listed', rows >= 5, String(rows));
+  await a.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
   const txt = await a.locator('body').innerText();
   check('category reason in words', /Busca activos de tipo hotel o resort, y este es hotel\./.test(txt));
   check('ticket reason with real figures', /Su ticket es 20,0\sM\s€ – 60,0\sM\s€ y el precio pedido \(38,0\sM\s€\) está dentro/.test(txt));
   check('yield reason', /rentabilidad de al menos 5,5 %/.test(txt));
   check('region reason', /Prefiere Andalucía o Illes Balears, y el activo está en Andalucía/.test(txt));
+  check('strategy reason (common strategy)', /Busca estrategia value-add o core\+, y el activo encaja como value-add o core\+\./.test(txt));
+  check('strategy mismatch goes to near matches', /Busca estrategia core, pero el activo es value-add o core\+\./.test(txt));
   check('criteria source shown', txt.includes('Declarado por el inversor'));
   check('disclaimer shown', txt.includes('No significa que el inversor haya mostrado interés'));
   // Family office Madrid: hotels+resorts, ES/PT, 20–60 M€ → must match Costa del Sol (38 M€) and not Ibiza (112 M€, >50% above).
@@ -61,6 +64,19 @@ async function mailLink(to) {
   check('investor page lists fitting assets', await seen(a, 'Activos que le encajan') && await seen(a, 'Hotel Ejemplo Costa del Sol'));
   if (OUT) await a.screenshot({ path: `${OUT}/m03-investor.png`, fullPage: true });
 
+  await a.goto(`${APP}/es/app/assets`);
+  await a.getByText('Hotel Ejemplo Costa del Sol').locator('visible=true').first().click();
+  check('asset shows its strategies', await seen(a, 'Value-add'));
+  await a.getByRole('link', { name: 'Editar' }).first().click();
+  await a.getByText('Estrategia de inversión').waitFor({ timeout: 10000 });
+  check('edit form keeps strategies', await a.locator('input[name=strategies][value=value_add]').isChecked());
+  await a.locator('input[name=strategies][value=core] + span').click();
+  await a.click('button[type=submit] >> visible=true');
+  await a.waitForURL(/\/assets\/[0-9a-f-]{36}$/, { timeout: 15000 });
+  check('saved strategy shown', await seen(a, 'Core'));
+  await a.goto(`${APP}/es/app/matching`); await seen(a, 'Encaje según criterios');
+  const txt2 = await a.locator('body').innerText();
+  check('new strategy changes matching (Dubai core now fits H01)', /Busca estrategia core, y el activo encaja como core\./.test(txt2));
   await a.goto(`${APP}/es/app/assets`);
   await a.getByText('Hotel Ejemplo Costa del Sol').locator('visible=true').first().click();
   check('asset page explains match', await seen(a, 'y el precio pedido (38'));

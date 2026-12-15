@@ -30,17 +30,24 @@ export async function saveAsset(l: string, orgId: string, assetId: string | null
     yield_pct: num(fd, "yield_pct"),
     occupancy_pct: num(fd, "occupancy_pct"),
     internal_notes: text(fd, "internal_notes", 4000),
+    strategies: many(fd, "strategies", STRATEGIES) as string[] | undefined,
   };
   if (!row.reference || !row.name || !pctOk(row.occupancy_pct) || (row.asking_price !== null && row.asking_price < 0)) return { error: "generic" };
 
   const supabase = await createClient();
   let id = assetId;
+  // If migration 0006 (assets.strategies) is not applied yet, save everything else.
+  const missingColumn = (code?: string) => code === "PGRST204" || code === "42703";
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { strategies: _s, ...rowWithout } = row;
   if (id) {
-    const { error } = await supabase.from("assets").update(row).eq("id", id).eq("org_id", orgId);
+    let { error } = await supabase.from("assets").update(row).eq("id", id).eq("org_id", orgId);
+    if (error && missingColumn(error.code)) ({ error } = await supabase.from("assets").update(rowWithout).eq("id", id).eq("org_id", orgId));
     if (error) return { error: dbError(error.code) };
   } else {
-    const { data, error } = await supabase.from("assets").insert(row).select("id").single();
-    if (error) return { error: dbError(error.code) };
+    let { data, error } = await supabase.from("assets").insert(row).select("id").single();
+    if (error && missingColumn(error.code)) ({ data, error } = await supabase.from("assets").insert(rowWithout).select("id").single());
+    if (error || !data) return { error: dbError(error?.code) };
     id = data.id as string;
   }
 

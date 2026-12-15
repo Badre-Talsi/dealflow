@@ -14,13 +14,13 @@ export function ScoreRing({ score, size = 46 }: { score: number; size?: number }
   );
 }
 
-export function Reasons({ reasons, lang, cats }: { reasons: MatchReason[]; lang: string; cats: Record<string, string> }) {
+export function Reasons({ reasons, lang, cats, strat }: { reasons: MatchReason[]; lang: string; cats: Record<string, string>; strat?: Record<string, string> }) {
   return (
     <ul className="mt-1.5 grid gap-1">
       {reasons.map((r, i) => (
         <li key={r.key + i} className="flex gap-2 text-[12.5px] leading-5 text-ink-800">
           <span className={`mt-[3px] grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full text-[9px] font-bold text-white ${r.ok ? "bg-verified" : "bg-warning"}`} aria-hidden="true">{r.ok ? "✓" : "!"}</span>
-          {explain(r, lang, cats)}
+          {explain(r, lang, cats, strat)}
         </li>
       ))}
     </ul>
@@ -28,9 +28,9 @@ export function Reasons({ reasons, lang, cats }: { reasons: MatchReason[]; lang:
 }
 
 /** One investor ↔ asset pair with its score and plain-language reasons. */
-export function MatchRow({ score, title, href, sub, badges, reasons, lang, cats }: {
+export function MatchRow({ score, title, href, sub, badges, reasons, lang, cats, strat }: {
   score: number; title: string; href: string; sub?: string | null; badges?: React.ReactNode;
-  reasons: MatchReason[]; lang: string; cats: Record<string, string>;
+  reasons: MatchReason[]; lang: string; cats: Record<string, string>; strat?: Record<string, string>;
 }) {
   return (
     <li className="flex gap-4 py-4" data-testid="match-row">
@@ -41,7 +41,7 @@ export function MatchRow({ score, title, href, sub, badges, reasons, lang, cats 
           {sub && <span className="text-[13px] text-muted">· {sub}</span>}
           {badges}
         </div>
-        <Reasons reasons={reasons} lang={lang} cats={cats} />
+        <Reasons reasons={reasons} lang={lang} cats={cats} strat={strat} />
       </div>
     </li>
   );

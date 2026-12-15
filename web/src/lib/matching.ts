@@ -4,15 +4,15 @@
  * It only uses criteria recorded in the CRM; it never infers interest.
  */
 export type MatchAsset = {
-  category: string; country_code: string; region?: string | null;
+  category: string; country_code: string; region?: string | null; strategies?: string[] | null;
   asking_price: number | string | null; yield_pct: number | string | null;
 };
 export type MatchCriteria = {
-  investor_id: string; categories: string[]; countries: string[]; regions?: string[] | null;
+  investor_id: string; categories: string[]; countries: string[]; regions?: string[] | null; strategies?: string[] | null;
   min_ticket: number | string | null; max_ticket: number | string | null;
   min_yield_pct: number | string | null; source: string;
 };
-export type ReasonKey = "category" | "country" | "region" | "ticket" | "ticket_near" | "yield" | "price_unknown" | "open_criteria";
+export type ReasonKey = "category" | "country" | "region" | "strategy" | "ticket" | "ticket_near" | "yield" | "price_unknown" | "open_criteria";
 export type MatchReason = {
   key: ReasonKey; ok: boolean;
   /** Values used for the explanation (investor side and asset side). */
@@ -25,8 +25,9 @@ const norm = (s: string) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").trim().t
 
 /**
  * Score one investor criterion against one asset (0–100), or null if it is excluded.
+ * Points: type 30, country 20, region 5, strategy 10, ticket 25, yield 10 (= 100).
  * Hard filters: explicit asset type or country mismatch, ticket more than 50 % away.
- * A ticket between 20 % and 50 % away is returned as a "near" match so the user can see it.
+ * A ticket 20–50 % away, or no strategy in common, is returned as a "near" match so the user can see it.
  */
 export function scoreMatch(a: MatchAsset, c: MatchCriteria): Match | null {
   const reasons: MatchReason[] = [];
@@ -34,8 +35,8 @@ export function scoreMatch(a: MatchAsset, c: MatchCriteria): Match | null {
 
   if (c.categories.length) {
     if (!c.categories.includes(a.category)) return null;
-    score += 35; reasons.push({ key: "category", ok: true, want: c.categories, have: a.category });
-  } else { score += 15; reasons.push({ key: "open_criteria", ok: true }); }
+    score += 30; reasons.push({ key: "category", ok: true, want: c.categories, have: a.category });
+  } else { score += 12; reasons.push({ key: "open_criteria", ok: true }); }
 
   if (c.countries.length) {
     if (!c.countries.includes(a.country_code)) return null;
@@ -49,17 +50,24 @@ export function scoreMatch(a: MatchAsset, c: MatchCriteria): Match | null {
     reasons.push({ key: "region", ok: hit, want: regions, have: a.region });
   } else score += 2;
 
-  const price = num(a.asking_price), min = num(c.min_ticket), max = num(c.max_ticket);
   let near = false;
-  if (price === null) { score += 10; reasons.push({ key: "price_unknown", ok: false }); }
+  const want = (c.strategies ?? []).filter(Boolean), has = (a.strategies ?? []).filter(Boolean);
+  if (want.length && has.length) {
+    const common = has.filter((s) => want.includes(s));
+    if (common.length) { score += 10; reasons.push({ key: "strategy", ok: true, want, have: common.join(",") }); }
+    else { near = true; reasons.push({ key: "strategy", ok: false, want, have: has.join(",") }); }
+  } else score += 4;
+
+  const price = num(a.asking_price), min = num(c.min_ticket), max = num(c.max_ticket);
+  if (price === null) { score += 8; reasons.push({ key: "price_unknown", ok: false }); }
   else if ((min === null || price >= min) && (max === null || price <= max)) {
-    score += 30;
+    score += 25;
     if (min !== null || max !== null) reasons.push({ key: "ticket", ok: true, min, max, price });
   } else {
     const gap = min !== null && price < min ? (min - price) / min : max !== null && max > 0 ? (price - max) / max : 1;
     if (gap > 0.5) return null;
-    near = gap > 0.2;
-    score += near ? 0 : 12;
+    if (gap > 0.2) near = true;
+    else score += 10;
     reasons.push({ key: "ticket_near", ok: false, min, max, price, gapPct: Math.round(gap * 100) * (min !== null && price < min ? -1 : 1) });
   }
 

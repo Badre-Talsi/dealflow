@@ -28,7 +28,7 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
     supabase.from("asset_confidential").select("exact_address, owner_name, seller_name").eq("asset_id", id).maybeSingle(),
     supabase.from("mandate_alerts").select("id, reference, end_date, alert, verification").eq("asset_id", id),
     supabase.from("deals").select("id, title, deal_value, currency, stage:deal_stages(name)").eq("asset_id", id),
-    supabase.from("investor_criteria").select("investor_id, categories, countries, regions, min_ticket, max_ticket, min_yield_pct, source").eq("org_id", org.id),
+    supabase.from("investor_criteria").select("investor_id, categories, countries, regions, strategies, min_ticket, max_ticket, min_yield_pct, source").eq("org_id", org.id),
     supabase.from("investors").select("id").eq("org_id", org.id).eq("relationship_status", "do_not_contact"),
   ]);
   const canSee = isAdmin || Boolean(assigned);
@@ -54,7 +54,7 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
       <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
         <div className="grid gap-5">
           <Card className="p-6">
-            <div className="mb-4 flex items-center gap-2"><Badge tone={a.status === "active" ? "verified" : "neutral"}>{t.assetStatus[a.status]}</Badge>{a.property_type && <Badge>{a.property_type}</Badge>}</div>
+            <div className="mb-4 flex items-center gap-2"><Badge tone={a.status === "active" ? "verified" : "neutral"}>{t.assetStatus[a.status]}</Badge>{a.property_type && <Badge>{a.property_type}</Badge>}{((a.strategies ?? []) as string[]).map((s) => <Badge key={s} tone="brass">{t.strategies[s] ?? s}</Badge>)}</div>
             <dl className="grid grid-cols-2 gap-5 sm:grid-cols-3">
               {kv(t.assets.f.asking_price, money(a.asking_price, lang, a.currency))}
               {kv(t.assets.f.yield, a.yield_pct === null ? "" : pct(a.yield_pct, lang))}
@@ -106,7 +106,7 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
                         {inv?.company && <span className="text-[13px] text-muted"> · {inv.company}</span>}
                         <span className="ml-2"><Badge tone={m.source === "stated_by_investor" ? "verified" : "brass"}>{t.criteriaSource[m.source]}</Badge></span>
                         {m.near && <span className="ml-1"><Badge tone="warning">{t.matching.stats.near}</Badge></span>}
-                        <Reasons reasons={m.reasons} lang={lang} cats={t.categories} />
+                        <Reasons reasons={m.reasons} lang={lang} cats={t.categories} strat={t.strategies} />
                       </div>
                     </li>
                   );

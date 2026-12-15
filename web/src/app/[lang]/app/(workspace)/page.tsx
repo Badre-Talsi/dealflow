@@ -174,7 +174,7 @@ async function Dashboard({ lang }: { lang: Locale }) {
                     <Link href={`/${lang}/app/investors/${p.investor_id}`} className="font-medium hover:underline">{p.investor.name}</Link>
                     <span className="text-muted"> ↔ </span>
                     <Link href={`/${lang}/app/assets/${p.asset.id}`} className="hover:underline">{p.asset.name}</Link>
-                    {first && <div className="truncate text-[12.5px] text-muted">{explain(first, lang, m.categories)}</div>}
+                    {first && <div className="truncate text-[12.5px] text-muted">{explain(first, lang, m.categories, m.strategies)}</div>}
                   </div>
                 </li>
               );

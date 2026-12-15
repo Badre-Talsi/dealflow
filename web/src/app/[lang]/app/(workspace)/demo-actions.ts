@@ -33,6 +33,9 @@ const INVESTORS = [
   { name: { es: "Inversor privado ejemplo · Dubái", en: "Sample private investor · Dubai" }, type: "hnwi", country: "AE", rel: "prospect", cats: ["hotel", "resort"], ctry: ["ES"], strat: ["core"], min: 30_000_000, max: 120_000_000 },
 ] as const;
 
+// Investment strategy of each demo asset (same order as ASSETS).
+const ASSET_STRATEGIES = [["value_add", "core_plus"], ["core_plus"], ["core"], ["core_plus"], ["core"], ["value_add", "opportunistic"]];
+
 // Optional preferences per demo investor (same order as INVESTORS), to show region and yield reasons.
 const DEMO_PREFS: Record<number, { regions?: string[]; yield?: number }> = {
   0: { regions: ["Andalucía", "Illes Balears"], yield: 5.5 },
@@ -61,12 +64,15 @@ export async function loadDemoData(l: string, _p: DemoState): Promise<DemoState>
   const { count } = await supabase.from("assets").select("id", { count: "exact", head: true }).eq("org_id", org.id).like("reference", "DEMO-%");
   if (count) return { ok: "exists" };
 
-  const { data: assets, error: aErr } = await supabase.from("assets").insert(ASSETS.map((a) => ({
+  const assetRows = ASSETS.map((a, i) => ({
     org_id: org.id, reference: a.ref, name: pick(lang, a.name), category: a.category, property_type: pick(lang, a.type),
     status: "active", country_code: "country" in a ? a.country : "ES", region: a.region, city: a.city, units: a.units,
     surface_sqm: a.sqm, currency: "EUR", asking_price: a.price, value_source: "seller", yield_pct: a.yld, occupancy_pct: a.occ,
-    internal_notes: note,
-  }))).select("id, reference");
+    internal_notes: note, strategies: ASSET_STRATEGIES[i] as string[] | undefined,
+  }));
+  let { data: assets, error: aErr } = await supabase.from("assets").insert(assetRows).select("id, reference");
+  // Falls back while migration 0006 (assets.strategies) is not applied.
+  if (aErr?.code === "PGRST204" || aErr?.code === "42703") ({ data: assets, error: aErr } = await supabase.from("assets").insert(assetRows.map(({ strategies: _s, ...r }) => r)).select("id, reference"));
   if (aErr || !assets) return { error: "generic" };
   const idOf = (ref: string) => assets.find((x) => x.reference === ref)!.id as string;
 

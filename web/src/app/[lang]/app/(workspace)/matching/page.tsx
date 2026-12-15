@@ -64,7 +64,7 @@ async function Matching({ lang, searchParams }: { lang: Locale; searchParams: Pr
                   <ul className="divide-y divide-line">
                     {good.slice(0, 6).map((p) => (
                       <MatchRow key={p.investor_id} score={p.score} title={p.investor.name} sub={p.investor.company} href={`/${lang}/app/investors/${p.investor_id}`}
-                        badges={<><Badge>{t.relationship[p.investor.relationship_status]}</Badge>{srcBadge(p.source)}</>} reasons={p.reasons} lang={lang} cats={cats} />
+                        badges={<><Badge>{t.relationship[p.investor.relationship_status]}</Badge>{srcBadge(p.source)}</>} reasons={p.reasons} lang={lang} cats={cats} strat={t.strategies} />
                     ))}
                   </ul>
                 )}
@@ -74,7 +74,7 @@ async function Matching({ lang, searchParams }: { lang: Locale; searchParams: Pr
                     <ul className="divide-y divide-line">
                       {near.slice(0, 5).map((p) => (
                         <MatchRow key={p.investor_id} score={p.score} title={p.investor.name} sub={p.investor.company} href={`/${lang}/app/investors/${p.investor_id}`}
-                          badges={srcBadge(p.source)} reasons={p.reasons} lang={lang} cats={cats} />
+                          badges={srcBadge(p.source)} reasons={p.reasons} lang={lang} cats={cats} strat={t.strategies} />
                       ))}
                     </ul>
                   </details>
@@ -99,7 +99,7 @@ async function Matching({ lang, searchParams }: { lang: Locale; searchParams: Pr
                   <ul className="divide-y divide-line">
                     {ps.slice(0, 6).map((p) => (
                       <MatchRow key={p.asset.id} score={p.score} title={p.asset.name} sub={`${p.asset.reference} · ${money(p.asset.asking_price, lang)}`} href={`/${lang}/app/assets/${p.asset.id}`}
-                        badges={srcBadge(p.source)} reasons={p.reasons} lang={lang} cats={cats} />
+                        badges={srcBadge(p.source)} reasons={p.reasons} lang={lang} cats={cats} strat={t.strategies} />
                     ))}
                   </ul>
                 </Card>

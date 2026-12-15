@@ -2,7 +2,7 @@ import { money, pct } from "@/lib/format";
 import type { MatchReason } from "@/lib/matching";
 
 /** One plain-language sentence per reason, with the real values on both sides. */
-export function explain(r: MatchReason, lang: string, cats: Record<string, string>): string {
+export function explain(r: MatchReason, lang: string, cats: Record<string, string>, strat: Record<string, string> = {}): string {
   const es = lang === "es";
   const list = (xs: string[] = [], map?: Record<string, string>) => {
     const v = xs.map((x) => map?.[x] ?? x);
@@ -21,6 +21,12 @@ export function explain(r: MatchReason, lang: string, cats: Record<string, strin
       return r.ok
         ? (es ? `Prefiere ${list(r.want)}, y el activo está en ${r.have}.` : `Prefers ${list(r.want)}, which matches ${r.have}.`)
         : (es ? `Prefiere ${list(r.want)}; el activo está en ${r.have}.` : `Prefers ${list(r.want)}; the asset is in ${r.have}.`);
+    case "strategy": {
+      const have = (r.have ?? "").split(",").filter(Boolean);
+      return r.ok
+        ? (es ? `Busca estrategia ${list(r.want, strat).toLowerCase()}, y el activo encaja como ${list(have, strat).toLowerCase()}.` : `Seeks ${list(r.want, strat).toLowerCase()}; the asset fits as ${list(have, strat).toLowerCase()}.`)
+        : (es ? `Busca estrategia ${list(r.want, strat).toLowerCase()}, pero el activo es ${list(have, strat).toLowerCase()}.` : `Seeks ${list(r.want, strat).toLowerCase()}, but the asset is ${list(have, strat).toLowerCase()}.`);
+    }
     case "ticket":
       return es ? `Su ticket es ${range} y el precio pedido (${m(r.price)}) está dentro.` : `Ticket ${range}; the asking price (${m(r.price)}) fits.`;
     case "ticket_near": {

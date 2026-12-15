@@ -1,12 +1,12 @@
 import type { ModuleDictionary } from "@/i18n/modules";
 import { COUNTRY_OPTIONS } from "@/i18n/modules";
-import { ASSET_STATUS, CATEGORIES, CURRENCIES } from "@/lib/forms";
+import { ASSET_STATUS, CATEGORIES, CURRENCIES, STRATEGIES } from "@/lib/forms";
 import { Card, Field, Input, Select } from "@/components/ui/primitives";
 
 export type AssetRow = {
   id?: string; reference?: string; name?: string; category?: string; property_type?: string | null; status?: string;
   country_code?: string; region?: string | null; city?: string | null; units?: number | null; surface_sqm?: number | null;
-  currency?: string; asking_price?: number | null; yield_pct?: number | null; occupancy_pct?: number | null; internal_notes?: string | null;
+  currency?: string; strategies?: string[] | null; asking_price?: number | null; yield_pct?: number | null; occupancy_pct?: number | null; internal_notes?: string | null;
 };
 export type ConfidentialRow = { exact_address?: string | null; owner_name?: string | null; seller_name?: string | null } | null;
 
@@ -34,6 +34,18 @@ export function AssetFields({ t, a = {}, conf, showConfidential }: { t: ModuleDi
         </Field>
         <Field label={f.property_type}><Input name="property_type" maxLength={80} defaultValue={a.property_type ?? ""} placeholder="4★ urbano, nave logística…" /></Field>
         <Field label={f.units}><Input name="units" type="number" min={0} step={1} defaultValue={v(a.units)} /></Field>
+        <fieldset className="sm:col-span-2">
+          <legend className="mb-1 text-[12.5px] font-medium text-ink-800">{f.strategies}</legend>
+          <p className="mb-2 text-[12px] text-muted">{f.strategiesHint}</p>
+          <div className="flex flex-wrap gap-1.5">
+            {STRATEGIES.map((s) => (
+              <label key={s} className="relative cursor-pointer">
+                <input type="checkbox" name="strategies" value={s} defaultChecked={(a.strategies ?? []).includes(s)} className="peer sr-only" />
+                <span className="inline-block rounded-full border border-line bg-white px-2.5 py-1 text-[12.5px] transition peer-checked:border-ink-900 peer-checked:bg-ink-900 peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-ink-600/30">{t.strategies[s]}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
       </Section>
       <Section title={t.assets.sections.location}>
         <Field label={f.country}>
