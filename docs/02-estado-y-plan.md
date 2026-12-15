@@ -1,6 +1,6 @@
 # DEALFLOW — Estado del proyecto y plan para terminarlo
 
-*Actualizado: 14 de diciembre de 2026. Este documento es el punto de partida de cada sesión de trabajo.*
+*Actualizado: 15 de diciembre de 2026. Este documento es el punto de partida de cada sesión de trabajo.*
 
 ---
 
@@ -9,7 +9,7 @@
 - **Web pública y app en producción:** https://dealflow-coral-eta.vercel.app (`/es`, `/en`, acceso en `/es/login`).
 - **Código:** GitHub `Badre-Talsi/dealflow`, rama `main` (Vercel publica automáticamente cada cambio en `main`).
 - **Base de datos:** Supabase, proyecto `faswnxwqwftxyoyeamml`. Migraciones 0001 → 0005 aplicadas en producción.
-- **Lo que ya funciona:** registro y acceso, organizaciones, equipo e invitaciones, activos (con capa confidencial), mandatos (con alertas de vencimiento), CRM de inversores (con criterios y su origen), matching explicable, pipeline por fases, panel con indicadores, web con escena 3D, logo nuevo, formulario de demo que guarda cada solicitud.
+- **Lo que ya funciona:** registro y acceso, organizaciones, equipo e invitaciones, activos (con capa confidencial), mandatos (con alertas de vencimiento), CRM de inversores (con criterios y su origen), matching explicable, pipeline por fases, **documentos PDF** (almacén privado UE), panel con detalles 3D ligeros, datos de demostración con un clic, web con escenas 3D, logo nuevo, formulario de demo que guarda cada solicitud.
 - **Lo que falta para vender:** textos legales, dominio propio, email con tu marca, cobro con Stripe. Para el producto completo: teaser ciego con IA y deal rooms.
 
 ---
@@ -31,9 +31,12 @@
 | Deal rooms (acceso por inversor, NDA, marca de agua, revocación, registro) | ❌ Pendiente | — |
 | Vincular inversores a operaciones (matching → aprobación → contacto → NDA) | ❌ Pendiente | — |
 | Asistente IA, campos personalizados, exportación de auditoría | ❌ Pendiente | — |
-| Kit comercial (guion de demo, one-pager, LinkedIn, vídeo) | ❌ Pendiente | — |
+| Documentos PDF (subir, vincular a activo, abrir con enlace de 60 s, borrar) | ✅ Hecho | 18/18 e2e, incluido aislamiento entre organizaciones |
+| Datos de demostración (cargar / borrar) | ✅ Hecho | 14/14 e2e |
+| Servidores en Dublín (`web/vercel.json`) | ✅ Configurado | Comprobar región en Vercel → Deployments → Functions |
+| Kit comercial (`docs/03-kit-comercial.md`, PDF en `docs/pdf/`) | ✅ Hecho (v1) | Falta vídeo de 1 min y revisión legal del email (LSSI art. 21) |
 
-**Total de tests:** 81/81 de base de datos, 58/58 end-to-end (acceso 21, módulos 29, demo 8).
+**Total de tests:** 81/81 de base de datos, 90/90 end-to-end (acceso 21, módulos 29, demo 8, datos demo 14, documentos 18).
 
 ---
 
