@@ -13,9 +13,10 @@ import { DemoForm } from "@/components/marketing/DemoForm";
 import { MatchingConstellation } from "@/components/marketing/MatchingConstellation";
 import { DisclosureStack } from "@/components/marketing/DisclosureStack";
 import { Tilt } from "@/components/marketing/Tilt";
+import { SiteNav } from "@/components/marketing/SiteNav";
 import { ToolScatter } from "@/components/marketing/ToolScatter";
 import { VaultStage } from "@/components/app/VaultStage";
-import { Logo, LogoMark } from "@/components/marketing/Logo";
+import { Logo } from "@/components/marketing/Logo";
 
 const Eyebrow = ({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) => (
   <div className={`mb-4 flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.14em] ${dark ? "text-brass" : "text-ink-600"}`}>
@@ -32,25 +33,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <main>
+      <SiteNav lang={lang} other={other} t={t.nav} />
       {/* ---------------- HERO (dark, 3D stage) ---------------- */}
       <section className="relative isolate overflow-hidden bg-ink-950 text-paper">
         <div className="relative">
         <HeroStage cards={t.hero.cards as HeroCards} />
 
-        <header className="relative z-10 mx-auto flex max-w-[1280px] items-center justify-between px-6 py-5">
-          <Link href={`/${lang}`} aria-label="Dealflow"><Logo inverted /></Link>
-          <nav className="hidden items-center gap-8 text-[14px] text-muted-dark md:flex">
-            <a href="#product" className="transition hover:text-paper">{t.nav.product}</a>
-            <a href="#process" className="transition hover:text-paper">{t.nav.process}</a>
-            <a href="#security" className="transition hover:text-paper">{t.nav.security}</a>
-            <a href="#pricing" className="transition hover:text-paper">{t.nav.pricing}</a>
-          </nav>
-          <div className="flex items-center gap-4 text-[14px]">
-            <Link href={`/${other}`} className="font-mono text-[12px] uppercase text-muted-dark transition hover:text-paper">{other}</Link>
-            <Link href={`/${lang}/login`} className="hidden text-muted-dark transition hover:text-paper sm:inline">{t.nav.signIn}</Link>
-            <a href="#demo" className="rounded-md bg-paper px-3.5 py-2 font-medium text-ink-900 transition hover:bg-brass-soft">{t.nav.demo}</a>
-          </div>
-        </header>
+        <div className="h-[68px]" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto flex min-h-[calc(100svh-76px)] max-w-[1280px] flex-col justify-start px-6 pb-[300px] pt-10 lg:min-h-[780px] lg:justify-center lg:pb-28">
           <div className="max-w-[640px]">
@@ -108,6 +97,27 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <p className="mt-8 text-[17px] leading-8 text-ink-800">{t.problem.body}</p>
           </Reveal>
           <ToolScatter tools={t.problem.tools} label={t.problem.unified} />
+        </div>
+      </section>
+
+      {/* ---------------- AUDIENCE ---------------- */}
+      <section className="border-b border-line bg-white">
+        <div className="mx-auto max-w-[1200px] px-6 py-24 lg:py-28">
+          <Reveal className="max-w-[760px]">
+            <Eyebrow>{t.audience.eyebrow}</Eyebrow>
+            <h2 className="font-display text-[36px] leading-[1.08] sm:text-[46px]">{t.audience.title}</h2>
+          </Reveal>
+          <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
+            {t.audience.items.map((a, i) => (
+              <Reveal key={a.k} delay={i * 80} className="bg-white">
+                <div className="flex h-full flex-col p-8">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-brass">{String(i + 1).padStart(2, "0")} · {a.k}</span>
+                  <h3 className="mt-5 font-display text-[26px] leading-tight">{a.t}</h3>
+                  <p className="mt-3 text-[14.5px] leading-6 text-muted">{a.d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -243,6 +253,27 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
+      {/* ---------------- FAQ ---------------- */}
+      <section id="faq" className="border-t border-line bg-paper">
+        <div className="mx-auto grid max-w-[1200px] gap-12 px-6 py-24 lg:grid-cols-[0.8fr_1.2fr] lg:py-32">
+          <Reveal>
+            <Eyebrow>{t.faq.eyebrow}</Eyebrow>
+            <h2 className="font-display text-[36px] leading-[1.08] sm:text-[46px]">{t.faq.title}</h2>
+          </Reveal>
+          <div className="divide-y divide-line border-y border-line">
+            {t.faq.items.map((f) => (
+              <details key={f.q} className="faq group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[16.5px] font-medium text-ink-900">
+                  {f.q}
+                  <span className="faq-icon relative h-4 w-4 shrink-0" aria-hidden="true" />
+                </summary>
+                <p className="mt-3 max-w-[640px] text-[15px] leading-7 text-muted">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ---------------- DEMO ---------------- */}
       <section id="demo" className="relative isolate overflow-hidden bg-ink-950 text-paper">
         <div className="auth-glow pointer-events-none absolute inset-0 -z-10" />
@@ -262,22 +293,47 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* ---------------- FOOTER ---------------- */}
       <footer className="bg-ink-950 text-paper">
-        <div className="mx-auto max-w-[1200px] overflow-hidden px-6 pt-16" aria-hidden="true">
-          <div className="flex items-center gap-[2vw] text-paper/90">
-            <LogoMark inverted className="h-[11vw] max-h-[150px] w-[11vw] max-w-[150px] shrink-0" />
-            <span className="font-display text-[15vw] leading-[0.9] tracking-[-0.03em] lg:text-[190px]">Dealflow</span>
+        <div className="mx-auto max-w-[1200px] px-6 pt-20">
+          <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            <div>
+              <Logo inverted />
+              <p className="mt-5 max-w-[320px] font-display text-[24px] italic leading-snug text-brass-soft">{t.footer.tagline}</p>
+              <p className="mt-6 flex items-center gap-2 text-[12.5px] text-muted-dark"><span className="h-1.5 w-1.5 rounded-full bg-verified" />{t.footer.hosting}</p>
+            </div>
+            <div>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-dark">{t.footer.product}</h3>
+              <ul className="mt-4 space-y-2.5 text-[14px] text-paper/80">
+                <li><a href="#product" className="hover:text-paper">{t.nav.product}</a></li>
+                <li><a href="#process" className="hover:text-paper">{t.nav.process}</a></li>
+                <li><a href="#security" className="hover:text-paper">{t.nav.security}</a></li>
+                <li><a href="#pricing" className="hover:text-paper">{t.nav.pricing}</a></li>
+                <li><Link href={`/${lang}/login`} className="hover:text-paper">{t.footer.signIn}</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-dark">{t.footer.legalTitle}</h3>
+              <ul className="mt-4 space-y-2.5 text-[14px] text-paper/80">
+                <li><Link href={`/${lang}/legal/aviso-legal`} className="hover:text-paper">{t.footer.legal}</Link></li>
+                <li><Link href={`/${lang}/legal/privacidad`} className="hover:text-paper">{t.footer.privacy}</Link></li>
+                <li><Link href={`/${lang}/legal/condiciones`} className="hover:text-paper">{t.footer.terms}</Link></li>
+                <li><Link href={`/${lang}/legal/cookies`} className="hover:text-paper">Cookies</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-dark">{t.footer.company}</h3>
+              <p className="mt-4 text-[13.5px] leading-6 text-paper/80">EFIGAN LOGISTICS, S.L.<br />CIF B75481051<br />Amposta (Tarragona), España</p>
+            </div>
+          </div>
+          <div className="mt-16 overflow-hidden" aria-hidden="true">
+            <div className="flex items-end gap-[2vw] text-paper/[0.07]">
+              <span className="font-display text-[17vw] leading-[0.78] tracking-[-0.03em] lg:text-[215px]">Dealflow</span>
+            </div>
           </div>
         </div>
-        <div className="mx-auto mt-10 flex max-w-[1200px] flex-col gap-8 border-t border-line-dark/60 px-6 py-10 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-display text-[26px] italic text-brass-soft">{t.footer.tagline}</p>
-          </div>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-muted-dark">
-            <Link href={`/${lang}/legal/privacidad`} className="hover:text-paper">{t.footer.privacy}</Link>
-            <Link href={`/${lang}/legal/condiciones`} className="hover:text-paper">{t.footer.terms}</Link>
-            <Link href={`/${lang}/legal/aviso-legal`} className="hover:text-paper">{t.footer.legal}</Link>
-            <Link href={`/${lang}/legal/cookies`} className="hover:text-paper">Cookies</Link>
+        <div className="border-t border-line-dark/60">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-6 py-6 text-[12.5px] text-muted-dark sm:flex-row sm:justify-between">
             <span>© 2026 EFIGAN LOGISTICS, S.L. {t.footer.rights}</span>
+            <span>Dealflow</span>
           </div>
         </div>
       </footer>

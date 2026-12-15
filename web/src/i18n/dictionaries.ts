@@ -6,7 +6,7 @@ const en = {
     description:
       "Mandates, investors, blind teasers and secure deal rooms in one confidential workspace for hotel and commercial real estate brokers.",
   },
-  nav: { product: "Product", process: "Process", security: "Security", pricing: "Pricing", signIn: "Sign in", demo: "Request a demo" },
+  nav: { product: "Product", process: "Process", security: "Security", pricing: "Pricing", faq: "FAQ", signIn: "Sign in", demo: "Request a demo" },
   hero: {
     eyebrow: "Sell-side workspace for off-market real estate",
     titleA: "Source, protect and close",
@@ -146,7 +146,28 @@ const en = {
     unavailable: "Demo requests are not connected yet in this preview.",
     privacy: "We use your details only to answer this request. See our privacy notice.",
   },
-  footer: { tagline: "Where private deals become opportunities.", rights: "All rights reserved.", privacy: "Privacy", terms: "Terms", legal: "Legal notice" },
+  audience: {
+    eyebrow: "Who it is for",
+    title: "Built for the people who carry confidential mandates.",
+    items: [
+      { k: "Hotel brokers", t: "Sell-side hospitality mandates", d: "Keep owner identity and exact location restricted while you test the market with qualified operators and investors." },
+      { k: "Investment boutiques", t: "Commercial and mixed portfolios", d: "One record per asset, mandate and investor, so the whole team works from the same file — not from forwarded emails." },
+      { k: "Family-office advisors", t: "Discreet buy-side and sell-side", d: "Record each principal's criteria with its source and date, and see which opportunities really fit before anyone is contacted." },
+    ],
+  },
+  faq: {
+    eyebrow: "Questions",
+    title: "What institutional clients ask first.",
+    items: [
+      { q: "Where is my data stored?", a: "In the European Union (Ireland). Each organisation's records are isolated at database level with row-level security, which is covered by automated tests on every release." },
+      { q: "Who can see the owner and the exact address of an asset?", a: "That information sits in a separate confidential layer. Only administrators and team members assigned to the asset can read it; other members see the asset without it." },
+      { q: "Does the AI decide what gets shared?", a: "No. Blind Deal Studio is still in development. When it ships, every external document will need approval from an authorised person, recorded with name and time." },
+      { q: "Can I import my investors from Excel?", a: "Records are entered manually today. Bulk import is on the roadmap." },
+      { q: "Is Dealflow legal advice?", a: "No. Dealflow is a workflow tool. Mandates, NDAs and data-protection obligations remain the responsibility of each firm and its advisors." },
+      { q: "How much does it cost?", a: "From €79 per month (excluding VAT), with a 14-day trial. Design partners keep their launch price for 24 months." },
+    ],
+  },
+  footer: { tagline: "Where private deals become opportunities.", rights: "All rights reserved.", privacy: "Privacy", terms: "Terms", legal: "Legal notice", product: "Product", company: "Company", legalTitle: "Legal", signIn: "Sign in", hosting: "Data hosted in the EU" },
 };
 
 export type Dictionary = typeof en;
@@ -157,7 +178,7 @@ const es: Dictionary = {
     description:
       "Mandatos, inversores, teasers ciegos y deal rooms seguras en un único espacio confidencial para brokers hoteleros e inmobiliarios.",
   },
-  nav: { product: "Producto", process: "Proceso", security: "Seguridad", pricing: "Precios", signIn: "Acceder", demo: "Solicitar demo" },
+  nav: { product: "Producto", process: "Proceso", security: "Seguridad", pricing: "Precios", faq: "Preguntas", signIn: "Acceder", demo: "Solicitar demo" },
   hero: {
     eyebrow: "Plataforma sell-side para inversión inmobiliaria off-market",
     titleA: "Origina, protege y cierra operaciones",
@@ -297,7 +318,28 @@ const es: Dictionary = {
     unavailable: "Las solicitudes de demo aún no están conectadas en esta versión preliminar.",
     privacy: "Usaremos tus datos solo para responder a esta solicitud. Consulta nuestra política de privacidad.",
   },
-  footer: { tagline: "Donde los deals privados se convierten en oportunidades.", rights: "Todos los derechos reservados.", privacy: "Privacidad", terms: "Condiciones", legal: "Aviso legal" },
+  audience: {
+    eyebrow: "Para quién",
+    title: "Hecho para quienes custodian mandatos confidenciales.",
+    items: [
+      { k: "Brokers hoteleros", t: "Mandatos de venta hoteleros", d: "Mantén restringidas la identidad del propietario y la ubicación exacta mientras sondeas el mercado con operadores e inversores cualificados." },
+      { k: "Boutiques de inversión", t: "Comercial y carteras mixtas", d: "Una sola ficha por activo, mandato e inversor, para que todo el equipo trabaje sobre el mismo expediente y no sobre correos reenviados." },
+      { k: "Asesores de family offices", t: "Compra y venta discretas", d: "Registra los criterios de cada principal con su origen y fecha, y comprueba qué oportunidades encajan antes de contactar a nadie." },
+    ],
+  },
+  faq: {
+    eyebrow: "Preguntas frecuentes",
+    title: "Lo primero que pregunta un cliente institucional.",
+    items: [
+      { q: "¿Dónde se guardan mis datos?", a: "En la Unión Europea (Irlanda). Los registros de cada organización están aislados en la propia base de datos mediante seguridad a nivel de fila, verificada con pruebas automáticas en cada versión." },
+      { q: "¿Quién puede ver el propietario y la dirección exacta de un activo?", a: "Esa información está en una capa confidencial separada. Solo pueden leerla los administradores y los miembros asignados al activo; el resto del equipo ve el activo sin esos datos." },
+      { q: "¿La IA decide qué se comparte?", a: "No. Blind Deal Studio está todavía en desarrollo. Cuando esté disponible, todo documento externo requerirá la aprobación de una persona autorizada, registrada con nombre y hora." },
+      { q: "¿Puedo importar mis inversores desde Excel?", a: "Hoy el alta de registros es manual. La importación masiva está en la hoja de ruta." },
+      { q: "¿Dealflow presta asesoramiento jurídico?", a: "No. Dealflow es una herramienta de gestión. Las obligaciones sobre mandatos, NDAs y protección de datos corresponden a cada firma y a sus asesores." },
+      { q: "¿Cuánto cuesta?", a: "Desde 79 € al mes (sin IVA), con 14 días de prueba. Los design partners mantienen su precio de lanzamiento durante 24 meses." },
+    ],
+  },
+  footer: { tagline: "Donde los deals privados se convierten en oportunidades.", rights: "Todos los derechos reservados.", privacy: "Privacidad", terms: "Condiciones", legal: "Aviso legal", product: "Producto", company: "Empresa", legalTitle: "Legal", signIn: "Acceder", hosting: "Datos alojados en la UE" },
 };
 
 const dictionaries: Record<Locale, Dictionary> = { en, es };

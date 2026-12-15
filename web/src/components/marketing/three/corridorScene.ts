@@ -80,10 +80,10 @@ export function createCorridorScene(
   scene.add(trackMesh);
 
   /* Gates */
-  const barGeoV = track(new THREE.BoxGeometry(0.07, 4.2, 0.07));
-  const barGeoH = track(new THREE.BoxGeometry(3.37, 0.07, 0.07));
+  const barGeoV = track(new THREE.BoxGeometry(0.045, 4.2, 0.045));
+  const barGeoH = track(new THREE.BoxGeometry(3.345, 0.045, 0.045));
   const portalGeo = track(new THREE.PlaneGeometry(3.3, 4.1));
-  const padGeo = track(new THREE.BoxGeometry(3.9, 0.06, 0.7));
+  const padGeo = track(new THREE.BoxGeometry(3.6, 0.03, 0.5));
   type Gate = { group: THREE.Group; mat: THREE.MeshBasicMaterial; portal: THREE.ShaderMaterial; on: number; soon: boolean; label?: HTMLElement; top: THREE.Vector3 };
   const gates: Gate[] = [];
   opts.stages.forEach((s, i) => {

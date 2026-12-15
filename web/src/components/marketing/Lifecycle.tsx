@@ -35,7 +35,7 @@ export function Lifecycle({ stages, soon }: { stages: Stage[]; soon: string }) {
 
   const s = stages[active];
   return (
-    <div ref={wrapRef} className="relative h-[340vh]">
+    <div ref={wrapRef} className="relative h-[230vh]">
       <div className="sticky top-0 h-svh overflow-hidden">
         <canvas ref={canvasRef} className="fade-canvas absolute inset-0 h-full w-full" aria-hidden="true" />
         <div ref={labelsRef} className="pointer-events-none absolute inset-0 max-md:hidden" aria-hidden="true" />

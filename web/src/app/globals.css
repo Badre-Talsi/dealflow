@@ -30,7 +30,7 @@
   --ease-ledger: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body {
   background: var(--color-paper);
   color: var(--color-ink-900);
@@ -236,3 +236,9 @@ body {
 }
 @keyframes scan { 0% { top: -70px; } 70%, 100% { top: 100%; } }
 @media (prefers-reduced-motion: reduce) { .scan-doc::before { display: none; } }
+
+/* ---------- FAQ ---------- */
+.faq-icon::before, .faq-icon::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1.5px; background: var(--color-brass); transition: transform .3s var(--ease-ledger); }
+.faq-icon::after { transform: rotate(90deg); }
+.faq[open] .faq-icon::after { transform: rotate(0deg); }
+.faq summary::-webkit-details-marker { display: none; }
