@@ -140,6 +140,7 @@ export async function addCriteria(orgId: string, investorId: string, _p: ActionS
     strategies: many(fd, "strategies", STRATEGIES),
     min_ticket: min, max_ticket: max,
     min_yield_pct: num(fd, "min_yield_pct"),
+    regions: (text(fd, "regions", 300) ?? "").split(",").map((r) => r.trim()).filter(Boolean).slice(0, 12),
     source: oneOf(fd, "source", CRITERIA_SOURCE, "inferred_by_user"),
     evidence: text(fd, "evidence", 300),
   };

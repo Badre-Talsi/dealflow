@@ -8,6 +8,9 @@ import { money } from "@/lib/format";
 import { daysUntil, requireOrg } from "@/lib/session";
 import { Badge, Card, Skeleton } from "@/components/ui/primitives";
 import { PdfIcon } from "@/components/app/PageHeader";
+import { loadMatching } from "@/lib/match-data";
+import { ScoreRing } from "@/components/app/MatchRow";
+import { explain } from "@/lib/match-explain";
 import { Tilt } from "@/components/marketing/Tilt";
 import { DemoDataCard } from "@/components/app/DemoDataCard";
 import { clearDemoData, loadDemoData } from "./demo-actions";
@@ -33,10 +36,12 @@ async function Dashboard({ lang }: { lang: Locale }) {
     supabase.from("deals").select("stage_id, deal_value").eq("org_id", org.id),
     supabase.from("memberships").select("user_id", count).eq("org_id", org.id),
   ]);
-  const [{ data: recentDocs }, docCount] = await Promise.all([
+  const [{ data: recentDocs }, docCount, matching] = await Promise.all([
     supabase.from("documents").select("id, name, created_at").eq("org_id", org.id).order("created_at", { ascending: false }).limit(4),
     supabase.from("documents").select("id", count).eq("org_id", org.id),
+    loadMatching(lang),
   ]);
+  const topPairs = [...matching.pairs].sort((x, y) => y.score - x.score).slice(0, 5);
   const openStages = new Set((stages ?? []).map((s) => s.id));
   const openDeals = (deals ?? []).filter((d) => openStages.has(d.stage_id));
   const attention = (alerts ?? []).filter((a) => a.alert === "expired" || a.alert === "expiring_30d" || a.alert === "expiring_60d");
@@ -152,6 +157,31 @@ async function Dashboard({ lang }: { lang: Locale }) {
           {org.role !== "viewer" && <Link href={`/${lang}/app/documents`} className="mt-5 inline-flex items-center justify-center gap-2 rounded-md border border-dashed border-brass/70 bg-brass-soft/30 px-3 py-2.5 text-[13px] font-medium text-ink-900 transition hover:bg-brass-soft/60">↑ {m.documents.uploadCta}</Link>}
         </Card>
       </div>
+
+      <Card className="mt-5 p-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-[15px] font-medium">{m.matching.topTitle}</h2>
+          <Link href={`/${lang}/app/matching`} className="text-[12.5px] text-muted underline hover:text-ink-900">{m.matching.viewAll}</Link>
+        </div>
+        {topPairs.length === 0 ? <p className="mt-3 text-[13.5px] text-muted">{matching.withCriteria === 0 ? m.matching.noInvestors : m.matching.none}</p> : (
+          <ul className="mt-2 divide-y divide-line">
+            {topPairs.map((p) => {
+              const first = p.reasons.find((r) => r.key === "ticket") ?? p.reasons.find((r) => r.ok);
+              return (
+                <li key={p.asset.id + p.investor_id} className="flex items-center gap-4 py-3">
+                  <ScoreRing score={p.score} size={40} />
+                  <div className="min-w-0 flex-1 text-[13.5px]">
+                    <Link href={`/${lang}/app/investors/${p.investor_id}`} className="font-medium hover:underline">{p.investor.name}</Link>
+                    <span className="text-muted"> ↔ </span>
+                    <Link href={`/${lang}/app/assets/${p.asset.id}`} className="hover:underline">{p.asset.name}</Link>
+                    {first && <div className="truncate text-[12.5px] text-muted">{explain(first, lang, m.categories)}</div>}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Card>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
         <Card className="p-6">

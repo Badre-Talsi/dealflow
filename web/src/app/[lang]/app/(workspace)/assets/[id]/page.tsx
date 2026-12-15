@@ -5,16 +5,13 @@ import { hasLocale, type Locale } from "@/i18n/config";
 import { getModuleDictionary } from "@/i18n/modules";
 import { requireOrg } from "@/lib/session";
 import { day, money, pct } from "@/lib/format";
-import { rankMatches, type MatchCriteria } from "@/lib/matching";
+import { rankAll, type MatchCriteria } from "@/lib/matching";
+import { Reasons, ScoreRing } from "@/components/app/MatchRow";
 import { Badge, Card, Field, Input, Skeleton } from "@/components/ui/primitives";
 import { ActionForm, ConfirmButton } from "@/components/app/ActionForm";
 import { PageHeader, primaryLink } from "@/components/app/PageHeader";
 import { createDeal, deleteAsset } from "../../module-actions";
 
-const reasonLabel: Record<string, Record<string, string>> = {
-  es: { category: "Tipo de activo", country: "País", ticket: "Ticket", ticket_near: "Ticket cercano", yield: "Rentabilidad", price_unknown: "Precio sin definir" },
-  en: { category: "Asset type", country: "Country", ticket: "Ticket", ticket_near: "Ticket close", yield: "Yield", price_unknown: "Price not set" },
-};
 
 async function Detail({ params }: { params: Promise<{ lang: string; id: string }> }) {
   const { lang: raw, id } = await params;
@@ -26,15 +23,18 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
   const { data: a } = await supabase.from("assets").select("*").eq("id", id).eq("org_id", org.id).maybeSingle();
   if (!a) notFound();
 
-  const [{ data: assigned }, { data: conf }, { data: mandates }, { data: deals }, { data: criteria }] = await Promise.all([
+  const [{ data: assigned }, { data: conf }, { data: mandates }, { data: deals }, { data: criteria }, { data: dnc }] = await Promise.all([
     supabase.from("asset_assignments").select("user_id").eq("asset_id", id).eq("user_id", userId).maybeSingle(),
     supabase.from("asset_confidential").select("exact_address, owner_name, seller_name").eq("asset_id", id).maybeSingle(),
     supabase.from("mandate_alerts").select("id, reference, end_date, alert, verification").eq("asset_id", id),
     supabase.from("deals").select("id, title, deal_value, currency, stage:deal_stages(name)").eq("asset_id", id),
-    supabase.from("investor_criteria").select("investor_id, categories, countries, min_ticket, max_ticket, min_yield_pct, source").eq("org_id", org.id),
+    supabase.from("investor_criteria").select("investor_id, categories, countries, regions, min_ticket, max_ticket, min_yield_pct, source").eq("org_id", org.id),
+    supabase.from("investors").select("id").eq("org_id", org.id).eq("relationship_status", "do_not_contact"),
   ]);
   const canSee = isAdmin || Boolean(assigned);
-  const matches = rankMatches(a, (criteria ?? []) as MatchCriteria[], 8);
+  const blocked = new Set((dnc ?? []).map((x) => x.id));
+  const ranked = rankAll(a, ((criteria ?? []) as MatchCriteria[]).filter((c) => !blocked.has(c.investor_id)));
+  const matches = [...ranked.good.slice(0, 8), ...ranked.near.slice(0, 3)];
   const { data: invs } = matches.length
     ? await supabase.from("investors").select("id, name, company, relationship_status").in("id", matches.map((m) => m.investor_id))
     : { data: [] as { id: string; name: string; company: string | null; relationship_status: string }[] };
@@ -99,15 +99,14 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
                 {matches.map((m) => {
                   const inv = invMap.get(m.investor_id);
                   return (
-                    <li key={m.investor_id} className="flex flex-wrap items-center gap-3 py-3">
-                      <span className="w-12 font-mono text-[15px] font-medium tabular-nums">{m.score}</span>
+                    <li key={m.investor_id} className="flex gap-4 py-4" data-testid="match-row">
+                      <ScoreRing score={m.score} />
                       <div className="min-w-0 flex-1">
                         <Link href={`/${lang}/app/investors/${m.investor_id}`} className="text-[14px] font-medium hover:underline">{inv?.name ?? "—"}</Link>
                         {inv?.company && <span className="text-[13px] text-muted"> · {inv.company}</span>}
-                        <div className="mt-1 flex flex-wrap gap-1">
-                          {m.reasons.map((r) => <Badge key={r.key} tone={r.ok ? "verified" : "warning"}>{r.ok ? "✓" : "~"} {reasonLabel[lang][r.key]}</Badge>)}
-                          <Badge>{t.criteriaSource[m.source]}</Badge>
-                        </div>
+                        <span className="ml-2"><Badge tone={m.source === "stated_by_investor" ? "verified" : "brass"}>{t.criteriaSource[m.source]}</Badge></span>
+                        {m.near && <span className="ml-1"><Badge tone="warning">{t.matching.stats.near}</Badge></span>}
+                        <Reasons reasons={m.reasons} lang={lang} cats={t.categories} />
                       </div>
                     </li>
                   );

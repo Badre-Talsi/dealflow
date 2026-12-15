@@ -10,6 +10,8 @@ import { Badge, Card, Field, Input, Select, Skeleton } from "@/components/ui/pri
 import { ActionForm, ConfirmButton } from "@/components/app/ActionForm";
 import { PageHeader, primaryLink } from "@/components/app/PageHeader";
 import { addCriteria, deleteCriteria, deleteInvestor } from "../../module-actions";
+import { loadMatching } from "@/lib/match-data";
+import { MatchRow } from "@/components/app/MatchRow";
 
 const Checks = ({ legend, name, options }: { legend: string; name: string; options: [string, string][] }) => (
   <fieldset>
@@ -37,6 +39,7 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
     supabase.from("investor_criteria").select("*").eq("investor_id", id).order("created_at"),
   ]);
   if (!i) notFound();
+  const fits = (await loadMatching(lang)).pairs.filter((p) => p.investor_id === id).sort((x, y) => y.score - x.score);
   const kv = (k: string, v: React.ReactNode) => <div><dt className="text-[11.5px] uppercase tracking-[0.06em] text-muted">{k}</dt><dd className="mt-1 break-words text-[14px]">{v || "—"}</dd></div>;
   const c = t.investors.c;
   return (
@@ -67,12 +70,27 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
                     </div>
                     <div className="text-muted">
                       {c.min}: {money(k.min_ticket, lang)} · {c.max}: {money(k.max_ticket, lang)}
+                      {k.min_yield_pct !== null && <> · {c.minYield}: {k.min_yield_pct} %</>}
+                      {(k.regions as string[] | null)?.length ? <> · {c.regions}: {(k.regions as string[]).join(", ")}</> : null}
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[12px]"><Badge tone={k.source === "stated_by_investor" ? "verified" : "brass"}>{t.criteriaSource[k.source]}</Badge>{k.evidence && <span className="ml-2 text-muted">{k.evidence}</span>}</span>
                       <form action={deleteCriteria}><input type="hidden" name="id" value={k.id} /><ConfirmButton label={t.common.delete} confirm={t.common.deleteConfirm} className="text-[12px]" /></form>
                     </div>
                   </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+          <Card className="p-6">
+            <h2 className="text-[15px] font-medium">{t.matching.fitsTitle}</h2>
+            <p className="mt-1 text-[12.5px] text-muted">{t.matching.disclaimer}</p>
+            {i.relationship_status === "do_not_contact" ? <p className="mt-3 text-[13.5px] text-muted">{t.matching.doNotContact}</p>
+              : fits.length === 0 ? <p className="mt-3 text-[13.5px] text-muted">{(criteria ?? []).length ? t.matching.noFits : t.investors.noCriteria}</p> : (
+              <ul className="divide-y divide-line">
+                {fits.slice(0, 8).map((p) => (
+                  <MatchRow key={p.asset.id} score={p.score} title={p.asset.name} sub={`${p.asset.reference} · ${money(p.asset.asking_price, lang)}`}
+                    href={`/${lang}/app/assets/${p.asset.id}`} reasons={p.reasons} lang={lang} cats={t.categories} />
                 ))}
               </ul>
             )}
@@ -87,6 +105,10 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
             <div className="grid grid-cols-2 gap-3">
               <Field label={c.min}><Input name="min_ticket" type="number" min={0} step="any" /></Field>
               <Field label={c.max}><Input name="max_ticket" type="number" min={0} step="any" /></Field>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label={c.minYield}><Input name="min_yield_pct" type="number" min={0} max={100} step="0.1" /></Field>
+              <Field label={c.regions} hint={c.regionsHint}><Input name="regions" maxLength={300} /></Field>
             </div>
             <Checks legend={c.strategies} name="strategies" options={STRATEGIES.map((x) => [x, t.strategies[x]])} />
             <Field label={`${c.source} *`}><Select name="source" required defaultValue="">

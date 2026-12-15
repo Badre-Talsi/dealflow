@@ -33,6 +33,14 @@ const INVESTORS = [
   { name: { es: "Inversor privado ejemplo · Dubái", en: "Sample private investor · Dubai" }, type: "hnwi", country: "AE", rel: "prospect", cats: ["hotel", "resort"], ctry: ["ES"], strat: ["core"], min: 30_000_000, max: 120_000_000 },
 ] as const;
 
+// Optional preferences per demo investor (same order as INVESTORS), to show region and yield reasons.
+const DEMO_PREFS: Record<number, { regions?: string[]; yield?: number }> = {
+  0: { regions: ["Andalucía", "Illes Balears"], yield: 5.5 },
+  1: { regions: ["Algarve", "Andalucía"] },
+  3: { yield: 4.5 },
+  4: { yield: 5.5 },
+};
+
 // [asset index, stage position (1..13 are open stages), title]
 const DEALS: [number, number, Txt][] = [
   [0, 4, { es: "Venta Hotel Ejemplo Costa del Sol", en: "Sale of Sample Hotel Costa del Sol" }],
@@ -87,6 +95,7 @@ export async function loadDemoData(l: string, _p: DemoState): Promise<DemoState>
   const crit = await supabase.from("investor_criteria").insert(INVESTORS.map((v, i) => ({
     org_id: org.id, investor_id: invs.find((x) => x.name === pick(lang, v.name))!.id,
     categories: v.cats, countries: v.ctry, strategies: v.strat, min_ticket: v.min, max_ticket: v.max,
+    regions: DEMO_PREFS[i]?.regions ?? [], min_yield_pct: DEMO_PREFS[i]?.yield ?? null,
     source: i % 3 === 2 ? "inferred_by_user" : "stated_by_investor", evidence: note, confirmed_at: day(-30 - i * 7),
   })));
   if (crit.error) return { error: "generic" };

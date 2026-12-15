@@ -1,51 +1,90 @@
 /**
- * Transparent, rule-based investor matching. Every point awarded has a reason.
+ * Transparent, rule-based investor matching. Every point awarded has a reason,
+ * and every reason carries the actual values so it can be explained in plain words.
  * It only uses criteria recorded in the CRM; it never infers interest.
  */
-export type MatchAsset = { category: string; country_code: string; asking_price: number | null; yield_pct: number | null };
-export type MatchCriteria = {
-  investor_id: string; categories: string[]; countries: string[]; min_ticket: number | null; max_ticket: number | null;
-  min_yield_pct: number | null; source: string;
+export type MatchAsset = {
+  category: string; country_code: string; region?: string | null;
+  asking_price: number | string | null; yield_pct: number | string | null;
 };
-export type MatchReason = { key: "category" | "country" | "ticket" | "ticket_near" | "yield" | "price_unknown"; ok: boolean };
-export type Match = { investor_id: string; score: number; reasons: MatchReason[]; source: string };
+export type MatchCriteria = {
+  investor_id: string; categories: string[]; countries: string[]; regions?: string[] | null;
+  min_ticket: number | string | null; max_ticket: number | string | null;
+  min_yield_pct: number | string | null; source: string;
+};
+export type ReasonKey = "category" | "country" | "region" | "ticket" | "ticket_near" | "yield" | "price_unknown" | "open_criteria";
+export type MatchReason = {
+  key: ReasonKey; ok: boolean;
+  /** Values used for the explanation (investor side and asset side). */
+  want?: string[]; have?: string | null; min?: number | null; max?: number | null; price?: number | null; gapPct?: number;
+};
+export type Match = { investor_id: string; score: number; reasons: MatchReason[]; source: string; near: boolean };
 
+const num = (v: number | string | null | undefined) => (v === null || v === undefined || v === "" ? null : Number(v));
+const norm = (s: string) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
+
+/**
+ * Score one investor criterion against one asset (0–100), or null if it is excluded.
+ * Hard filters: explicit asset type or country mismatch, ticket more than 50 % away.
+ * A ticket between 20 % and 50 % away is returned as a "near" match so the user can see it.
+ */
 export function scoreMatch(a: MatchAsset, c: MatchCriteria): Match | null {
   const reasons: MatchReason[] = [];
   let score = 0;
 
-  // Hard filters: an explicit category or country mismatch excludes the investor.
   if (c.categories.length) {
     if (!c.categories.includes(a.category)) return null;
-    score += 35; reasons.push({ key: "category", ok: true });
-  } else score += 15;
+    score += 35; reasons.push({ key: "category", ok: true, want: c.categories, have: a.category });
+  } else { score += 15; reasons.push({ key: "open_criteria", ok: true }); }
+
   if (c.countries.length) {
     if (!c.countries.includes(a.country_code)) return null;
-    score += 25; reasons.push({ key: "country", ok: true });
-  } else score += 10;
+    score += 20; reasons.push({ key: "country", ok: true, want: c.countries, have: a.country_code });
+  } else score += 8;
 
-  const price = a.asking_price === null ? null : Number(a.asking_price);
-  const min = c.min_ticket === null ? null : Number(c.min_ticket);
-  const max = c.max_ticket === null ? null : Number(c.max_ticket);
+  const regions = (c.regions ?? []).filter(Boolean);
+  if (regions.length && a.region) {
+    const hit = regions.some((r) => norm(r) === norm(a.region!));
+    if (hit) score += 5;
+    reasons.push({ key: "region", ok: hit, want: regions, have: a.region });
+  } else score += 2;
+
+  const price = num(a.asking_price), min = num(c.min_ticket), max = num(c.max_ticket);
+  let near = false;
   if (price === null) { score += 10; reasons.push({ key: "price_unknown", ok: false }); }
-  else if ((min === null || price >= min) && (max === null || price <= max)) { score += 30; if (min !== null || max !== null) reasons.push({ key: "ticket", ok: true }); }
-  else if ((min !== null && price >= min * 0.8 && price < min) || (max !== null && price <= max * 1.2 && price > max)) { score += 12; reasons.push({ key: "ticket_near", ok: false }); }
-  else return null;
+  else if ((min === null || price >= min) && (max === null || price <= max)) {
+    score += 30;
+    if (min !== null || max !== null) reasons.push({ key: "ticket", ok: true, min, max, price });
+  } else {
+    const gap = min !== null && price < min ? (min - price) / min : max !== null && max > 0 ? (price - max) / max : 1;
+    if (gap > 0.5) return null;
+    near = gap > 0.2;
+    score += near ? 0 : 12;
+    reasons.push({ key: "ticket_near", ok: false, min, max, price, gapPct: Math.round(gap * 100) * (min !== null && price < min ? -1 : 1) });
+  }
 
-  if (c.min_yield_pct !== null && a.yield_pct !== null) {
-    if (Number(a.yield_pct) >= Number(c.min_yield_pct)) { score += 10; reasons.push({ key: "yield", ok: true }); }
-    else reasons.push({ key: "yield", ok: false });
+  const minY = num(c.min_yield_pct), y = num(a.yield_pct);
+  if (minY !== null && y !== null) {
+    if (y >= minY) { score += 10; reasons.push({ key: "yield", ok: true, min: minY, price: y }); }
+    else reasons.push({ key: "yield", ok: false, min: minY, price: y });
   } else score += 5;
 
-  return { investor_id: c.investor_id, score: Math.min(100, score), reasons, source: c.source };
+  return { investor_id: c.investor_id, score: Math.min(100, score), reasons, source: c.source, near };
 }
 
-/** Best match per investor, highest score first. */
+/** Best match per investor, highest score first. Near matches are kept apart. */
 export function rankMatches(a: MatchAsset, criteria: MatchCriteria[], limit = 10): Match[] {
+  return rankAll(a, criteria).good.slice(0, limit);
+}
+
+export function rankAll(a: MatchAsset, criteria: MatchCriteria[]) {
   const best = new Map<string, Match>();
   for (const c of criteria) {
     const m = scoreMatch(a, c);
-    if (m && (!best.has(m.investor_id) || best.get(m.investor_id)!.score < m.score)) best.set(m.investor_id, m);
+    if (!m) continue;
+    const prev = best.get(m.investor_id);
+    if (!prev || (prev.near && !m.near) || (prev.near === m.near && prev.score < m.score)) best.set(m.investor_id, m);
   }
-  return [...best.values()].sort((x, y) => y.score - x.score).slice(0, limit);
+  const all = [...best.values()].sort((x, y) => y.score - x.score);
+  return { good: all.filter((m) => !m.near), near: all.filter((m) => m.near) };
 }
