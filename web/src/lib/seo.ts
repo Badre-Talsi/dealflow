@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/config";
 
-const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : "http://localhost:3100")).replace(/\/$/, "");
+// Set NEXT_PUBLIC_SITE_URL once the final domain is bought and answering. Vercel's own production-URL
+// variable is not used: it already names a domain that was added to the project before being registered.
+const fallback = process.env.VERCEL ? "https://dealflow-coral-eta.vercel.app" : "http://localhost:3100";
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || fallback).replace(/\/$/, "");
 
 export function pageMeta(lang: Locale, path: string, title: string, description: string): Metadata {
   return {
