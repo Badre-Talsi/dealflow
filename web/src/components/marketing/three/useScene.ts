@@ -46,7 +46,24 @@ export function useScene(
           if (opts.progress) api.setProgress?.(opts.progress());
           api.render((performance.now() - t0) / 1000);
         };
-        const loop = () => { if (visible) frame(); raf = requestAnimationFrame(loop); };
+        // Computers without usable graphics acceleration: stop the scene and show the light version instead.
+        const forced = new URLSearchParams(window.location.search).has("3d");
+        let last = 0, seen = 0, slow = 0;
+        const tooSlow = () => {
+          const now = performance.now(), dt = now - last; last = now;
+          if (forced || dt > 1500 || ++seen < 8) return false;
+          slow = dt > 75 ? slow + 1 : Math.max(0, slow - 1);
+          return slow >= 12;
+        };
+        const giveUp = () => { cleanup(); cleanup = () => {}; canvas.dataset.webgl = "off"; opts.onFail?.(); };
+        const onLost = (e: Event) => { e.preventDefault(); giveUp(); };
+        canvas.addEventListener("webglcontextlost", onLost);
+        const loop = () => {
+          raf = requestAnimationFrame(loop);
+          if (!visible) { last = 0; return; }
+          if (last === 0) last = performance.now(); else if (tooSlow()) { giveUp(); return; }
+          frame();
+        };
         const onMove = (e: PointerEvent) => api.setPointer?.((e.clientX / window.innerWidth - 0.5) * 2, (e.clientY / window.innerHeight - 0.5) * 2);
         const onScroll = () => { if (visible) frame(); };
         const ro = new ResizeObserver(() => { api.resize(); frame(); });
@@ -57,6 +74,7 @@ export function useScene(
           window.addEventListener("pointermove", onMove, { passive: true });
         }
         cleanup = () => {
+          canvas.removeEventListener("webglcontextlost", onLost);
           cancelAnimationFrame(raf); ro.disconnect();
           window.removeEventListener("scroll", onScroll);
           window.removeEventListener("pointermove", onMove);

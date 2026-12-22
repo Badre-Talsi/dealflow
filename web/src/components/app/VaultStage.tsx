@@ -39,7 +39,7 @@ export function VaultStage({ className = "" }: { className?: string }) {
         window.removeEventListener("pointermove", onMove);
         scene.dispose();
       };
-    }); };
+    }).catch(() => {}); }; // the still image stays in place
     // Load and animate only near/inside the viewport.
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }, { rootMargin: "250px 0px" });
     io.observe(wrap);
@@ -48,7 +48,8 @@ export function VaultStage({ className = "" }: { className?: string }) {
 
   return (
     <div ref={wrapRef} className={`vault-stage ${className}`} aria-hidden="true">
-      <canvas ref={canvasRef} className="h-full w-full" />
+      <canvas ref={canvasRef} className="relative h-full w-full" />
+      <img src="/media/vault.webp" alt="" loading="lazy" className="vault-still" />
     </div>
   );
 }

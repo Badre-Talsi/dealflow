@@ -12,6 +12,7 @@ export function Lifecycle({ stages, soon }: { stages: Stage[]; soon: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const labelsRef = useRef<HTMLDivElement>(null);
+  const doorsRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
   const progress = () => {
@@ -25,7 +26,7 @@ export function Lifecycle({ stages, soon }: { stages: Stage[]; soon: string }) {
 
   useEffect(() => {
     let raf = 0;
-    const update = () => { raf = 0; setActive(Math.min(stages.length - 1, Math.floor(progress() * stages.length))); };
+    const update = () => { raf = 0; const p = progress(); setActive(Math.min(stages.length - 1, Math.floor(p * stages.length))); doorsRef.current?.style.setProperty("--g", (p * stages.length - 0.35).toFixed(3)); };
     const on = () => { if (!raf) raf = requestAnimationFrame(update); };
     raf = requestAnimationFrame(update);
     window.addEventListener("scroll", on, { passive: true });
@@ -37,7 +38,15 @@ export function Lifecycle({ stages, soon }: { stages: Stage[]; soon: string }) {
   return (
     <div ref={wrapRef} className="relative h-[460vh]">
       <div className="sticky top-0 h-svh overflow-hidden">
-        <canvas ref={canvasRef} className="fade-canvas absolute inset-0 h-full w-full" aria-hidden="true" />
+        {/* Sliding doors in plain CSS: always there, covered by the WebGL corridor when the computer can draw it */}
+        <div ref={doorsRef} className="doors" aria-hidden="true">
+          {stages.map((st, i) => (
+            <div key={st.k} className="door" style={{ ["--i" as string]: i, zIndex: stages.length - i }}>
+              <span className="door-leaf"><b /></span><span className="door-leaf"><b /></span><i />
+            </div>
+          ))}
+        </div>
+        <canvas ref={canvasRef} className="doors-canvas fade-canvas absolute inset-0 h-full w-full" aria-hidden="true" />
         <div ref={labelsRef} className="pointer-events-none absolute inset-0 hidden" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink-950 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink-950 to-transparent" />

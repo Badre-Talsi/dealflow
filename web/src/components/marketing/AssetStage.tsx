@@ -49,9 +49,15 @@ export function AssetStage({ t, lang }: { t: SiteCopy["stage"]; lang: string }) 
     <section ref={wrapRef} className="stage" data-tone={level >= LEVELS ? "day" : "night"} data-level={level}>
       <div className="stage-pin">
         <picture>
-          <source media="(max-width: 1023px)" srcSet={`/media/asset-${still ? level : 0}-mobile.webp`} />
-          <img src={`/media/asset-${still ? level : 0}.webp`} alt="" className="stage-still" fetchPriority="high" />
+          <source media="(max-width: 1023px)" srcSet="/media/asset-0-mobile.webp" />
+          <img src="/media/asset-0.webp" alt="" className="stage-still" fetchPriority="high" />
         </picture>
+        {still && [1, 2, 3, 4].map((n) => (
+          <picture key={n}>
+            <source media="(max-width: 1023px)" srcSet={`/media/asset-${n}-mobile.webp`} />
+            <img src={`/media/asset-${n}.webp`} alt="" className="stage-still stage-still-step" data-on={level >= n} />
+          </picture>
+        ))}
         <canvas ref={canvasRef} className="fade-canvas absolute inset-0 h-full w-full" aria-hidden="true" />
         <div className="stage-scrim" aria-hidden="true" />
 

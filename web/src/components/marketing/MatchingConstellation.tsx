@@ -20,7 +20,7 @@ export function MatchingConstellation({ matches }: { matches: { name: string; sc
   }, []);
   return (
     <div className="relative h-[320px] sm:h-[380px]" aria-hidden="true">
-      <canvas ref={canvasRef} className="fade-canvas absolute inset-0 h-full w-full" />
+      <canvas ref={canvasRef} className="optional fade-canvas absolute inset-0 h-full w-full" />
       <div ref={labelsRef} className="pointer-events-none absolute inset-0 overflow-hidden" />
     </div>
   );
