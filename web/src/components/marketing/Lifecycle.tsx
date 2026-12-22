@@ -35,28 +35,28 @@ export function Lifecycle({ stages, soon }: { stages: Stage[]; soon: string }) {
 
   const s = stages[active];
   return (
-    <div ref={wrapRef} className="relative h-[230vh]">
+    <div ref={wrapRef} className="relative h-[460vh]">
       <div className="sticky top-0 h-svh overflow-hidden">
         <canvas ref={canvasRef} className="fade-canvas absolute inset-0 h-full w-full" aria-hidden="true" />
-        <div ref={labelsRef} className="pointer-events-none absolute inset-0 max-md:hidden" aria-hidden="true" />
+        <div ref={labelsRef} className="pointer-events-none absolute inset-0 hidden" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink-950 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink-950 to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] bg-gradient-to-r from-ink-950 via-ink-950/80 to-transparent lg:block" />
 
         {/* Stage list (desktop) */}
-        <div className="relative mx-auto hidden h-full max-w-[1200px] items-center px-6 lg:flex">
-          <ol className="w-[380px] space-y-1">
+        <div className="relative mx-auto hidden h-full max-w-[1320px] items-center px-8 lg:flex">
+          <ol className="w-[430px] space-y-1">
             {stages.map((st, i) => {
               const on = i === active, done = i < active;
               return (
                 <li key={st.k} className={`rounded-lg border px-4 py-3 transition-all duration-500 ${on ? "border-brass/50 bg-ink-900/80 backdrop-blur" : "border-transparent"}`}>
                   <div className="flex items-center gap-3">
-                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-[10.5px] transition-colors duration-500 ${on || done ? "border-brass bg-brass text-ink-950" : "border-line-dark text-muted-dark"}`}>{st.k}</span>
-                    <span className={`text-[15px] transition-colors duration-500 ${on ? "text-paper" : done ? "text-paper/70" : "text-muted-dark/70"}`}>{st.title}</span>
-                    {st.soon && <span className="ml-auto rounded border border-line-dark px-1.5 py-0.5 text-[9.5px] uppercase tracking-[0.08em] text-muted-dark">{soon}</span>}
+                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[12px] tabular-nums transition-colors duration-500 ${on || done ? "border-brass bg-brass text-ink-950" : "border-line-dark text-muted-dark"}`}>{i + 1}</span>
+                    <span className={`text-[16.5px] transition-colors duration-500 ${on ? "text-paper" : done ? "text-paper/70" : "text-muted-dark/70"}`}>{st.title}</span>
+                    {st.soon && <span className="ml-auto text-[13px] text-muted-dark">{soon}</span>}
                   </div>
                   <div className={`grid transition-all duration-500 ${on ? "mt-2 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                    <p className="overflow-hidden pl-10 text-[13.5px] leading-6 text-muted-dark">{st.body}</p>
+                    <p className="overflow-hidden pl-10 text-[15px] leading-6 text-muted-dark">{st.body}</p>
                   </div>
                 </li>
               );
@@ -67,12 +67,12 @@ export function Lifecycle({ stages, soon }: { stages: Stage[]; soon: string }) {
         {/* Current stage (mobile) */}
         <div className="absolute inset-x-4 bottom-6 rounded-xl border border-brass/40 bg-ink-900/85 p-4 backdrop-blur lg:hidden">
           <div className="flex items-center gap-3">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brass font-mono text-[10.5px] text-ink-950">{s.k}</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brass text-[12px] tabular-nums text-ink-950">{active + 1}</span>
             <span className="text-[15px] text-paper">{s.title}</span>
-            <span className="ml-auto font-mono text-[11px] text-muted-dark">{active + 1}/{stages.length}</span>
+            <span className="ml-auto font-mono text-[11px] text-muted-dark">{active + 1} / {stages.length}</span>
           </div>
-          <p className="mt-2 text-[13.5px] leading-6 text-muted-dark">{s.body}</p>
-          {s.soon && <span className="mt-2 inline-block rounded border border-line-dark px-1.5 py-0.5 text-[10px] uppercase tracking-[0.08em] text-muted-dark">{soon}</span>}
+          <p className="mt-2 text-[15px] leading-6 text-muted-dark">{s.body}</p>
+          {s.soon && <span className="mt-2 inline-block text-[13px] text-brass">{soon}</span>}
           <div className="mt-3 h-0.5 overflow-hidden rounded bg-line-dark"><div className="h-full bg-brass transition-[width] duration-300" style={{ width: `${((active + 1) / stages.length) * 100}%` }} /></div>
         </div>
       </div>

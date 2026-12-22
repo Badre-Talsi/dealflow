@@ -1,0 +1,282 @@
+import type { Locale } from "./config";
+
+/**
+ * Copy for the public site. Every statement about the product must be true today or carry its
+ * "in development" label: institutional buyers verify these pages during due diligence.
+ */
+type Status = "live" | "dev" | "none";
+
+const es = {
+  meta: {
+    title: "Lacrion · Operaciones inmobiliarias fuera de mercado, bajo control",
+    description: "Espacio de trabajo confidencial para vender hoteles e inmobiliario comercial fuera de mercado: activos, mandatos, inversores y operaciones, con la identidad del propietario separada.",
+  },
+  nav: { product: "Producto", process: "Proceso", security: "Seguridad", pricing: "Precios", company: "Empresa", signIn: "Acceder", demo: "Solicitar demo", menu: "Menú", close: "Cerrar", skip: "Ir al contenido" },
+  stage: {
+    title: "Vende fuera de mercado sin desvelar quién vende.",
+    sub: "Lacrion es el espacio de trabajo confidencial para brokers hoteleros, boutiques de inversión y asesores de family offices. Activos, mandatos, inversores y operaciones, con la identidad del propietario separada del resto.",
+    demo: "Solicitar demo",
+    open: "Abrir un expediente",
+    levelsLabel: "Niveles de divulgación",
+    level: "Nivel", of: "de",
+    levels: [
+      { name: "Teaser público", body: "El mercado sabe que hay un hotel en venta en la zona. Nada que permita identificarlo." },
+      { name: "Inversor cualificado", body: "Quien demuestra encaje ve el tamaño y las cifras orientativas del activo." },
+      { name: "NDA firmado", body: "Con la confidencialidad firmada se abren el precio y la dirección exacta." },
+      { name: "Due diligence", body: "Solo la parte que compra llega al propietario y a la documentación completa." },
+    ],
+    file: {
+      title: "Expediente H-09", fictional: "Ejemplo ficticio",
+      rows: [
+        { k: "Tipología", v: "Hotel 4 estrellas", level: 1 },
+        { k: "Zona", v: "Costa del Sol", level: 1 },
+        { k: "Habitaciones", v: "112", level: 2 },
+        { k: "Ingresos 2025", v: "9,4 M€", level: 2 },
+        { k: "Precio", v: "38 M€", level: 3 },
+        { k: "Dirección", v: "Calle Ficticia 14, Málaga", level: 3 },
+        { k: "Propietario", v: "Inversiones Ejemplo, S.L.", level: 4 },
+      ],
+    },
+    note: "Hoy Lacrion ya aísla la capa confidencial y limita quién la ve en tu equipo. El acceso de inversores por nivel llegará con las salas de datos, en desarrollo.",
+    noteLink: "Ver el estado de cada función",
+  },
+  problem: {
+    title: "Una venta de treinta millones no debería depender de un Excel y un hilo de WhatsApp.",
+    body: "Los mandatos caducan sin aviso. El teaser lleva la dirección en los metadatos. Nadie recuerda qué versión recibió cada inversor. Lacrion reúne ese mosaico en un solo expediente.",
+    tools: ["Excel", "Correos", "WhatsApp", "Teasers en PDF", "Carpetas compartidas", "CRMs genéricos"],
+    unified: "Lacrion",
+  },
+  product: {
+    title: "Esta es la aplicación, tal y como funciona hoy.",
+    body: "Capturas reales con datos de demostración. Puedes cargar los mismos datos en tu cuenta de prueba.",
+    screens: [
+      { id: "panel", name: "Panel", body: "Cartera, vencimientos y valor en curso.", alt: "Panel de Lacrion con indicadores de cartera y operaciones por fase" },
+      { id: "cruce", name: "Cruce de inversores", body: "Quién encaja con cada activo y por qué.", alt: "Cruce de inversores con la puntuación y los motivos de cada encaje" },
+      { id: "operaciones", name: "Operaciones", body: "Cada venta en su fase, con honorarios previstos.", alt: "Tablero de operaciones por fase" },
+      { id: "activo", name: "Ficha del activo", body: "Datos comerciales y capa confidencial separada.", alt: "Ficha de un activo con su capa confidencial" },
+    ],
+    alsoTitle: "También incluye",
+    also: ["Mandatos con aviso de vencimiento", "Documentos PDF en almacén privado", "Importación de inversores desde Excel", "Equipo con cuatro roles", "Español e inglés"],
+    devTitle: "En desarrollo",
+    dev: ["Teasers ciegos redactados con IA", "Salas de datos para inversores"],
+  },
+  audience: {
+    title: "Para quienes responden de la discreción de otros.",
+    items: [
+      { t: "Brokers hoteleros y comerciales", d: "Sondea el mercado con operadores e inversores sin exponer al propietario ni la ubicación exacta." },
+      { t: "Boutiques de inversión", d: "Todo el equipo trabaja sobre el mismo expediente. Los correos reenviados dejan de ser la fuente." },
+      { t: "Asesores de family offices", d: "Registra los criterios de cada familia con su origen y su fecha, y comprueba el encaje antes de llamar." },
+    ],
+  },
+  trust: {
+    title: "Lo que un comité pregunta antes de firmar.",
+    rows: [
+      { q: "¿Dónde están los datos?", a: "Base de datos y documentos en Irlanda, dentro de la Unión Europea." },
+      { q: "¿Quién ve al propietario?", a: "Los administradores y las personas asignadas al activo. El resto del equipo trabaja sin ese dato." },
+      { q: "¿Qué queda registrado?", a: "Cada alta, cambio y baja, con autor y hora. El registro no se puede editar y nunca copia el contenido." },
+      { q: "¿Decide la IA qué se comparte?", a: "No. El cruce de inversores usa reglas que puedes leer. Cuando lleguen los teasers con IA, ninguno saldrá sin la aprobación de una persona." },
+      { q: "¿Cobráis comisión por operación?", a: "No. Lacrion cobra una suscripción. No intermedia, no compra y no contacta con tus inversores." },
+    ],
+    cta: "Leer la página de seguridad completa",
+  },
+  pricing: {
+    title: "Una suscripción por firma, sin comisiones por operación.",
+    sub: "14 días de prueba. Con pago anual, dos meses gratis. Precios de acceso anticipado, sin IVA.",
+    institutional: { name: "Institucional", body: "Para grupos, fondos y family offices que necesitan límites propios, revisión contractual y un alta acompañada.", points: ["Límites a medida de la cartera", "Contrato y encargo de tratamiento revisables", "Alta y carga de datos acompañadas"], price: "A medida", cta: "Hablar con nosotros" },
+    perMonth: "al mes",
+    laterLabel: "Previsto al publicarse",
+    plans: [
+      { name: "Starter", price: "79 €", desc: "Intermediario independiente", features: ["1 usuario", "15 activos en cartera", "300 inversores"], later: "2 salas de datos, 30 créditos de IA al mes" },
+      { name: "Professional", price: "199 €", desc: "Equipo de intermediación", features: ["3 usuarios", "75 activos en cartera", "2.000 inversores"], later: "10 salas de datos, 150 créditos de IA al mes" },
+      { name: "Agency", price: "449 €", desc: "Boutique consolidada", features: ["10 usuarios", "300 activos en cartera", "10.000 inversores"], later: "50 salas de datos, 600 créditos de IA al mes" },
+    ],
+    cta: "Solicitar demo",
+    note: "Los primeros clientes mantienen su precio durante 24 meses.",
+  },
+  demo: { title: "Trae un mandato. Te enseñamos cómo quedaría.", body: "Treinta minutos de trabajo sobre tu forma de operar, sin diapositivas. Puedes venir con un caso ficticio: no necesitamos datos reales.", points: ["Respuesta en un día laborable", "Sin compromiso ni tarjeta", "En español o en inglés"] },
+  footer: { tagline: "Operaciones privadas, bajo control.", product: "Producto", company: "Empresa", legal: "Legal", rights: "Todos los derechos reservados.", hosting: "Datos alojados en la Unión Europea" },
+
+  security: {
+    metaTitle: "Seguridad y confianza · Lacrion",
+    metaDescription: "Dónde se alojan los datos, quién puede leerlos, qué se registra y qué funciones de Lacrion están disponibles hoy.",
+    title: "Seguridad que puedes comprobar.",
+    intro: "Esta página describe cómo protege Lacrion la información de una operación. Incluye lo que ya funciona y lo que todavía no, para que tu equipo de cumplimiento no tenga que preguntarlo.",
+    updated: "Actualizada el 22 de diciembre de 2026",
+    sections: [
+      { h: "Aislamiento entre clientes", p: "Cada registro pertenece a una organización. La propia base de datos comprueba esa pertenencia en cada lectura y escritura mediante seguridad a nivel de fila (RLS), de modo que un fallo en la pantalla no abre datos ajenos. Lo verificamos con pruebas automáticas que intentan cruzar esa frontera." },
+      { h: "Capa confidencial del activo", p: "El propietario, la dirección exacta y las notas reservadas se guardan en una tabla distinta de la ficha comercial. Solo la leen los administradores y las personas asignadas a ese activo." },
+      { h: "Documentos", p: "Los PDF se guardan en un almacén privado, sin direcciones públicas. Cada apertura genera un enlace que caduca a los 60 segundos. De cada archivo se conserva su huella SHA-256, que permite comprobar que no se ha alterado." },
+      { h: "Registro de cambios", p: "Las altas, los cambios y las bajas quedan anotados con autor, fecha y campos afectados. Nadie puede editar ni borrar ese registro desde la aplicación, y nunca guarda los valores, para que no se convierta en otra vía de fuga." },
+      { h: "Acceso del equipo", p: "Hay cuatro roles: propietario, administrador, miembro y lector. Las invitaciones son personales y caducan a los siete días." },
+      { h: "Cifrado", p: "Las conexiones viajan cifradas con HTTPS. El proveedor de base de datos cifra la información almacenada con AES-256, según su documentación pública." },
+    ],
+    statusTitle: "Estado de cada función",
+    statusHead: ["Función", "Estado"],
+    status: [
+      ["Aislamiento por organización en base de datos", "live"], ["Capa confidencial con acceso por persona", "live"], ["Almacén privado de documentos con huella SHA-256", "live"],
+      ["Registro de altas, cambios y bajas", "live"], ["Cuatro roles de equipo", "live"], ["Registro de lecturas y descargas", "none"], ["Salas de datos por nivel de divulgación", "dev"],
+      ["Doble factor de autenticación (MFA)", "none"], ["Inicio de sesión corporativo (SSO)", "none"], ["Certificación propia ISO 27001 o SOC 2", "none"],
+    ] as [string, Status][],
+    statusLabels: { live: "Disponible", dev: "En desarrollo", none: "Todavía no" } as Record<Status, string>,
+    providersTitle: "Proveedores que tratan datos",
+    providersHead: ["Proveedor", "Para qué", "Dónde"],
+    providers: [["Supabase", "Base de datos, acceso y documentos", "Irlanda (AWS eu-west-1)"], ["Vercel", "Alojamiento de la web y la aplicación", "Servidores de la aplicación en Dublín; distribución de la web en su red global"]],
+    legalTitle: "Límites del servicio",
+    legal: "Lacrion es una herramienta de gestión. No presta asesoramiento jurídico y registrar un mandato o un NDA no acredita su validez. Los textos legales están pendientes de revisión por un profesional independiente.",
+    cta: "¿Tu equipo necesita un cuestionario de seguridad cumplimentado?", ctaLink: "Pídenoslo",
+  },
+  company: {
+    metaTitle: "Empresa · Lacrion",
+    metaDescription: "Quién está detrás de Lacrion, cómo gana dinero y en qué punto está el producto.",
+    title: "Del lacre que cerraba una carta al expediente que cierra una venta.",
+    intro: "Durante siglos, un sello de lacre decía dos cosas: quién respondía del contenido y que nadie lo había abierto antes de tiempo. Lacrion toma de ahí su nombre y su trabajo.",
+    principlesTitle: "Cómo trabajamos",
+    principles: [
+      { h: "No competimos con nuestros clientes", p: "Lacrion no intermedia, no compra activos y no cobra comisión por operación. Tu cartera y tus inversores son tuyos." },
+      { h: "Decidir es cosa de personas", p: "El cruce de inversores explica sus motivos y no contacta con nadie. Quien llama eres tú." },
+      { h: "Decimos lo que falta", p: "Publicamos qué funciona, qué está en desarrollo y qué todavía no existe." },
+    ],
+    stageTitle: "En qué punto estamos",
+    stage: "El producto está en funcionamiento y abrimos ahora el acceso a los primeros clientes en España y Portugal. Trabajamos con un grupo reducido para que cada firma tenga trato directo con quien construye la herramienta.",
+    entityTitle: "Datos de la sociedad",
+    entity: { name: "Denominación", cif: "NIF", address: "Domicilio", registry: "Registro" },
+    cta: "Hablemos de tu cartera", ctaLink: "Solicitar demo",
+  },
+};
+export type SiteCopy = typeof es;
+
+const en: SiteCopy = {
+  meta: {
+    title: "Lacrion · Off-market real estate deals, under control",
+    description: "The confidential workspace for selling hotels and commercial real estate off-market: assets, mandates, investors and deals, with the owner's identity kept separate.",
+  },
+  nav: { product: "Product", process: "Process", security: "Security", pricing: "Pricing", company: "Company", signIn: "Sign in", demo: "Request a demo", menu: "Menu", close: "Close", skip: "Skip to content" },
+  stage: {
+    title: "Sell off-market without revealing who is selling.",
+    sub: "Lacrion is the confidential workspace for hotel brokers, investment boutiques and family-office advisors. Assets, mandates, investors and deals, with the owner's identity kept apart from everything else.",
+    demo: "Request a demo",
+    open: "Open a file",
+    levelsLabel: "Disclosure levels",
+    level: "Level", of: "of",
+    levels: [
+      { name: "Public teaser", body: "The market knows there is a hotel for sale in the area. Nothing that could identify it." },
+      { name: "Qualified investor", body: "Investors who show a fit see the size and the indicative figures." },
+      { name: "Signed NDA", body: "Once confidentiality is signed, the price and the exact address open up." },
+      { name: "Due diligence", body: "Only the buying party reaches the owner and the complete documentation." },
+    ],
+    file: {
+      title: "File H-09", fictional: "Fictional example",
+      rows: [
+        { k: "Type", v: "4-star hotel", level: 1 }, { k: "Area", v: "Costa del Sol", level: 1 },
+        { k: "Keys", v: "112", level: 2 }, { k: "2025 revenue", v: "€9.4M", level: 2 },
+        { k: "Price", v: "€38M", level: 3 }, { k: "Address", v: "Calle Ficticia 14, Málaga", level: 3 },
+        { k: "Owner", v: "Inversiones Ejemplo, S.L.", level: 4 },
+      ],
+    },
+    note: "Today Lacrion already isolates the confidential layer and limits who on your team can read it. Investor access by level arrives with data rooms, in development.",
+    noteLink: "See the status of every feature",
+  },
+  problem: {
+    title: "A thirty-million sale should not depend on a spreadsheet and a WhatsApp thread.",
+    body: "Mandates expire without warning. The teaser carries the address in its metadata. Nobody remembers which version each investor received. Lacrion brings that patchwork into a single file.",
+    tools: ["Excel", "Email", "WhatsApp", "PDF teasers", "Shared folders", "Generic CRMs"],
+    unified: "Lacrion",
+  },
+  product: {
+    title: "This is the application, exactly as it works today.",
+    body: "Real screens with demo data, shown in Spanish. You can load the same data into your trial account.",
+    screens: [
+      { id: "panel", name: "Dashboard", body: "Portfolio, expiries and live value.", alt: "Lacrion dashboard with portfolio indicators and deals by stage" },
+      { id: "cruce", name: "Investor matching", body: "Who fits each asset, and why.", alt: "Investor matching with scores and the reasons for each fit" },
+      { id: "operaciones", name: "Deals", body: "Every sale at its stage, with expected fees.", alt: "Deal board by stage" },
+      { id: "activo", name: "Asset file", body: "Commercial data and a separate confidential layer.", alt: "Asset file with its confidential layer" },
+    ],
+    alsoTitle: "Also included",
+    also: ["Mandates with expiry alerts", "PDF documents in private storage", "Investor import from Excel", "Team access with four roles", "Spanish and English"],
+    devTitle: "In development",
+    dev: ["Blind teasers drafted with AI", "Data rooms for investors"],
+  },
+  audience: {
+    title: "For those who answer for other people's discretion.",
+    items: [
+      { t: "Hotel and commercial brokers", d: "Sound out operators and investors without exposing the owner or the exact location." },
+      { t: "Investment boutiques", d: "The whole team works on the same file. Forwarded emails stop being the source." },
+      { t: "Family-office advisors", d: "Record each family's criteria with their origin and date, and check the fit before you call." },
+    ],
+  },
+  trust: {
+    title: "What a committee asks before signing.",
+    rows: [
+      { q: "Where is the data?", a: "Database and documents in Ireland, inside the European Union." },
+      { q: "Who can see the owner?", a: "Administrators and the people assigned to the asset. The rest of the team works without it." },
+      { q: "What is recorded?", a: "Every creation, change and deletion, with author and time. The log cannot be edited and never copies the content." },
+      { q: "Does AI decide what is shared?", a: "No. Investor matching uses rules you can read. When AI teasers arrive, none will leave without a person's approval." },
+      { q: "Do you charge a success fee?", a: "No. Lacrion charges a subscription. It does not broker, buy or contact your investors." },
+    ],
+    cta: "Read the full security page",
+  },
+  pricing: {
+    title: "One subscription per firm, no success fees.",
+    sub: "14-day trial. Two months free when paid yearly. Early-access pricing, excluding VAT.",
+    institutional: { name: "Institutional", body: "For groups, funds and family offices that need their own limits, contract review and an assisted start.", points: ["Limits set to your portfolio", "Reviewable contract and data-processing agreement", "Assisted onboarding and data loading"], price: "Bespoke", cta: "Talk to us" },
+    perMonth: "per month",
+    laterLabel: "Planned on release",
+    plans: [
+      { name: "Starter", price: "€79", desc: "Independent intermediary", features: ["1 user", "15 assets", "300 investors"], later: "2 data rooms, 30 AI credits a month" },
+      { name: "Professional", price: "€199", desc: "Brokerage team", features: ["3 users", "75 assets", "2,000 investors"], later: "10 data rooms, 150 AI credits a month" },
+      { name: "Agency", price: "€449", desc: "Established boutique", features: ["10 users", "300 assets", "10,000 investors"], later: "50 data rooms, 600 AI credits a month" },
+    ],
+    cta: "Request a demo",
+    note: "The first clients keep their price for 24 months.",
+  },
+  demo: { title: "Bring a mandate. We will show you how it would look.", body: "Thirty working minutes on how you operate, no slides. You can bring a fictional case: we do not need real data.", points: ["Reply within one working day", "No commitment, no card", "In English or Spanish"] },
+  footer: { tagline: "Private deals, under control.", product: "Product", company: "Company", legal: "Legal", rights: "All rights reserved.", hosting: "Data hosted in the European Union" },
+  security: {
+    metaTitle: "Security and trust · Lacrion",
+    metaDescription: "Where data is hosted, who can read it, what is recorded and which Lacrion features are available today.",
+    title: "Security you can check.",
+    intro: "This page describes how Lacrion protects the information in a deal. It covers what already works and what does not yet, so your compliance team does not have to ask.",
+    updated: "Updated 22 December 2026",
+    sections: [
+      { h: "Isolation between clients", p: "Every record belongs to one organisation. The database itself checks that on every read and write through row-level security (RLS), so a fault on screen does not open someone else's data. We verify it with automated tests that try to cross that boundary." },
+      { h: "Confidential asset layer", p: "The owner, the exact address and reserved notes are stored in a separate table from the commercial file. Only administrators and the people assigned to that asset can read it." },
+      { h: "Documents", p: "PDFs are kept in private storage with no public addresses. Each opening creates a link that expires after 60 seconds. Every file keeps its SHA-256 fingerprint, which shows whether it has been altered." },
+      { h: "Change log", p: "Creations, changes and deletions are recorded with author, date and the fields affected. Nobody can edit or delete that log from the application, and it never stores the values, so it cannot become another leak." },
+      { h: "Team access", p: "There are four roles: owner, administrator, member and viewer. Invitations are personal and expire after seven days." },
+      { h: "Encryption", p: "Connections are encrypted with HTTPS. The database provider encrypts stored data with AES-256, according to its public documentation." },
+    ],
+    statusTitle: "Status of every feature",
+    statusHead: ["Feature", "Status"],
+    status: [
+      ["Per-organisation isolation in the database", "live"], ["Confidential layer with access per person", "live"], ["Private document storage with SHA-256 fingerprint", "live"],
+      ["Log of creations, changes and deletions", "live"], ["Four team roles", "live"], ["Log of reads and downloads", "none"], ["Data rooms by disclosure level", "dev"],
+      ["Two-factor authentication (MFA)", "none"], ["Corporate sign-in (SSO)", "none"], ["Own ISO 27001 or SOC 2 certification", "none"],
+    ],
+    statusLabels: { live: "Available", dev: "In development", none: "Not yet" },
+    providersTitle: "Providers that process data",
+    providersHead: ["Provider", "Purpose", "Location"],
+    providers: [["Supabase", "Database, sign-in and documents", "Ireland (AWS eu-west-1)"], ["Vercel", "Website and application hosting", "Application servers in Dublin; website delivered through its global network"]],
+    legalTitle: "Limits of the service",
+    legal: "Lacrion is a management tool. It does not provide legal advice, and recording a mandate or an NDA does not prove its validity. The legal texts are pending review by an independent professional.",
+    cta: "Does your team need a completed security questionnaire?", ctaLink: "Ask us for it",
+  },
+  company: {
+    metaTitle: "Company · Lacrion",
+    metaDescription: "Who is behind Lacrion, how it makes money and where the product stands.",
+    title: "From the wax that sealed a letter to the file that closes a sale.",
+    intro: "For centuries a wax seal said two things: who answered for the contents, and that nobody had opened them early. In Spanish that wax is called lacre. Lacrion takes its name and its work from it.",
+    principlesTitle: "How we work",
+    principles: [
+      { h: "We do not compete with our clients", p: "Lacrion does not broker, buy assets or charge a success fee. Your portfolio and your investors are yours." },
+      { h: "People make the decisions", p: "Investor matching explains its reasons and contacts nobody. You are the one who calls." },
+      { h: "We say what is missing", p: "We publish what works, what is in development and what does not exist yet." },
+    ],
+    stageTitle: "Where we are",
+    stage: "The product is live and we are now opening access to the first clients in Spain and Portugal. We work with a small group so that each firm deals directly with the people building the tool.",
+    entityTitle: "Company details",
+    entity: { name: "Name", cif: "Tax ID", address: "Registered address", registry: "Registry" },
+    cta: "Let us talk about your portfolio", ctaLink: "Request a demo",
+  },
+};
+
+export const getSite = (l: Locale): SiteCopy => (l === "es" ? es : en);

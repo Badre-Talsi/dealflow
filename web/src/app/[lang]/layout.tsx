@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { hasLocale, locales } from "@/i18n/config";
-import { getDictionary } from "@/i18n/dictionaries";
+import { getSite } from "@/i18n/site";
+import { pageMeta } from "@/lib/seo";
 import "../globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -21,13 +22,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const t = getDictionary(lang);
-  return {
-    title: t.meta.title,
-    description: t.meta.description,
-    alternates: { languages: { en: "/en", es: "/es" } },
-    openGraph: { title: t.meta.title, description: t.meta.description, type: "website" },
-  };
+  const t = getSite(lang).meta;
+  return pageMeta(lang, "", t.title, t.description);
 }
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {

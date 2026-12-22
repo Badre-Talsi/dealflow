@@ -1,34 +1,10 @@
 import type { Locale } from "./config";
 
 const en = {
-  meta: {
-    title: "Lacrion — The operating system for off-market real estate",
-    description:
-      "Mandates, investors, blind teasers and secure deal rooms in one confidential workspace for hotel and commercial real estate brokers.",
-  },
-  nav: { product: "Product", process: "Process", security: "Security", pricing: "Pricing", faq: "FAQ", signIn: "Sign in", demo: "Request a demo" },
-  hero: {
-    eyebrow: "Sell-side workspace for off-market real estate",
-    titleA: "Source, protect and close",
-    redacted: "off-market",
-    titleB: "deals with institutional discipline.",
-    sub: "Mandates, a qualified-investor CRM, explainable matching and controlled disclosure in one confidential environment — built for hotel and commercial real estate intermediaries.",
-    ctaPrimary: "Request a demo",
-    ctaSecondary: "See the deal lifecycle",
-    note: "For hotel and commercial brokers, investment boutiques and family-office advisors.",
-    trust: ["Encrypted in transit", "Isolated per organisation", "Data hosted in the EU"],
-    cards: {
-      fictional: "Fictional",
-      teaser: { tag: "Blind teaser · L1", title: "4★ hotel · Costa del Sol", rows: [["Keys", "c. 110"], ["2025 revenue", "c. €9.4M"], ["Guide price", "On request"]], owner: "Owner", address: "Address", status: "Pending approval before release" },
-      mandate: { tag: "Exclusive sell-side mandate", title: "Expires in", days: "23 days", bar: 78 },
-      match: { tag: "Investor match", title: "Family office · Madrid", score: 92, reasons: ["Hospitality", "Spain", "€20–60M", "Value-add"] },
-    },
-  },
-  lexicon: ["Sell-side mandates", "Off-market", "Exclusivity", "Blind teaser", "NDA", "Information memorandum", "Data room", "Letter of intent", "Competitive process", "Due diligence", "Family offices", "REITs", "Value-add", "Sale & leaseback", "Signing & closing"],
   lifecycle: {
     eyebrow: "Deal lifecycle",
     title: "From origination to closing, in one controlled sequence.",
-    body: "Every step leaves a record: who approved it, what was disclosed and to whom.",
+    body: "Eight doors between the first contact and the signature. Every deal keeps its history of changes.",
     soon: "In development",
     stages: [
       { k: "01", title: "Origination", body: "Capture the asset, the seller and the confidential layer." },
@@ -38,33 +14,13 @@ const en = {
       { k: "05", title: "NDA", body: "Confidentiality before the information memorandum.", soon: true },
       { k: "06", title: "Data room", body: "Per-investor access, watermarking, revocation.", soon: true },
       { k: "07", title: "Offers & LOI", body: "Track non-binding offers stage by stage." },
-      { k: "08", title: "Closing", body: "Due diligence, signing and the full audit trail." },
-    ],
-  },
-  problem: {
-    eyebrow: "The status quo",
-    title: "Confidential deals still run on tools that were never built for confidentiality.",
-    tools: ["Spreadsheets", "Email threads", "WhatsApp", "PDF teasers", "Shared folders", "Generic CRMs"],
-    unified: "Lacrion · one workspace",
-    body: "Mandates expire unnoticed. Teasers leak the address in the metadata. Nobody can say which investor received which version. Lacrion replaces the patchwork with one workspace and one audit trail.",
-  },
-  modules: {
-    eyebrow: "One workspace",
-    title: "Everything a private transaction needs. Nothing it doesn't.",
-    soon: "In development",
-    items: [
-      { k: "01", title: "Assets", body: "Hotels, offices, portfolios, land. Custom fields per category. Seller identity and exact location kept in a restricted layer." },
-      { k: "02", title: "Mandates", body: "Exclusivity, scope, commission and expiry alerts. Every mandate shows its verification status — a record is never presented as legal authority." },
-      { k: "03", title: "Investor CRM", body: "Ticket size, geographies, strategies — each criterion tagged with where it came from and when it was confirmed." },
-      { k: "04", title: "Matching", body: "Transparent compatibility scores that explain every match. Nobody is contacted until a person approves it." },
-      { k: "05", title: "Blind Deal Studio", body: "AI drafts teasers and executive summaries from your documents and flags identifying details before anything leaves the building.", soon: true },
-      { k: "06", title: "Deal Rooms", body: "Per-investor access levels, expiry, watermarking, download control, instant revocation and a full activity log.", soon: true },
+      { k: "08", title: "Closing", body: "Due diligence and signing, with the deal's change history." },
     ],
   },
   redaction: {
     eyebrow: "Blind Deal Studio · Preview",
-    title: "From seller pack to blind teaser — with every leak flagged.",
-    body: "Upload the information memorandum, P&L and photos. Lacrion drafts a teaser at the disclosure level you choose and lists every detail that could identify the asset. Nothing is shared until an authorised person approves it.",
+    title: "From seller pack to blind teaser, with every leak flagged.",
+    body: "You will upload the information memorandum and accounts. Lacrion will draft the teaser at the level you choose and mark every detail that could identify the asset. Nothing will leave without approval from an authorised person.",
     original: "Source document",
     blind: "Blind teaser · Level 1",
     fictional: "Fictional demo data",
@@ -87,7 +43,7 @@ const en = {
   },
   matching: {
     eyebrow: "Investor matching",
-    title: "Know who to call — and why.",
+    title: "Know who to call and why.",
     body: "Each asset is scored against recorded investor criteria. Every score comes with its reasons and the source of each criterion, so you can judge fit before you pick up the phone.",
     asset: "4★ hotel · Málaga · €38M · value-add",
     reasonsLabel: "Why it matches",
@@ -97,38 +53,6 @@ const en = {
       { name: "Private equity · London", score: 54, reasons: ["Hospitality", "Ticket below minimum"], src: "Inferred by user" },
     ],
     approve: "Approve for outreach",
-  },
-  security: {
-    eyebrow: "Security by design",
-    title: "Confidentiality is the product, not a feature.",
-    items: [
-      { title: "Strict tenant isolation", body: "Every record is protected by database-level row security, tested automatically on each release." },
-      { title: "Four disclosure levels", body: "Public teaser, qualified investor, NDA signed, due diligence. Each document and each investor has a ceiling." },
-      { title: "Human approval", body: "AI never decides what can be disclosed. External documents require an authorised approval, recorded with name and time." },
-      { title: "Audit trail", body: "Who created, changed, viewed or downloaded what — logged without copying the confidential content itself." },
-    ],
-    disclaimer: "Lacrion is a workflow tool and does not provide legal advice. Mandate, NDA and data-protection obligations remain the user's responsibility.",
-    stack: {
-      fictional: "Fictional example",
-      levels: ["Public teaser", "Qualified investor", "NDA signed", "Due diligence"],
-      level: "Level",
-      fields: [["Type", "4★ hotel"], ["Area", "Costa del Sol"], ["Revenue 2025", "c. €9.4M"], ["Address", "Calle Ficticia 14"], ["Owner", "Inversiones Ejemplo SL"]],
-    },
-  },
-  pricing: {
-    eyebrow: "Pricing",
-    title: "Priced for boutiques. Ready for institutions.",
-    sub: "14-day trial. Monthly or annual billing (two months free). Prices exclude VAT.",
-    perMonth: "/month",
-    plans: [
-      { name: "Starter", price: "€79", desc: "For independent intermediaries.", features: ["1 user", "15 active assets", "300 investors", "2 deal rooms", "30 AI credits / month"] },
-      { name: "Professional", price: "€199", desc: "For small brokerage teams.", features: ["3 users", "75 active assets", "2,000 investors", "10 deal rooms", "150 AI credits / month", "Investor matching"], featured: true },
-      { name: "Agency", price: "€449", desc: "For established boutiques.", features: ["10 users", "300 active assets", "10,000 investors", "50 deal rooms", "600 AI credits / month", "Roles & audit export"] },
-    ],
-    enterprise: { name: "Enterprise", desc: "Custom limits, SSO, data-residency and contractual terms.", cta: "Talk to us" },
-    cta: "Start with a demo",
-    popular: "Most chosen",
-    note: "Early-access pricing. Design partners keep their price for 24 months.",
   },
   demo: {
     eyebrow: "Early access",
@@ -146,61 +70,16 @@ const en = {
     unavailable: "Demo requests are not connected yet in this preview.",
     privacy: "We use your details only to answer this request. See our privacy notice.",
   },
-  audience: {
-    eyebrow: "Who it is for",
-    title: "Built for the people who carry confidential mandates.",
-    items: [
-      { k: "Hotel brokers", t: "Sell-side hospitality mandates", d: "Keep owner identity and exact location restricted while you test the market with qualified operators and investors." },
-      { k: "Investment boutiques", t: "Commercial and mixed portfolios", d: "One record per asset, mandate and investor, so the whole team works from the same file — not from forwarded emails." },
-      { k: "Family-office advisors", t: "Discreet buy-side and sell-side", d: "Record each principal's criteria with its source and date, and see which opportunities really fit before anyone is contacted." },
-    ],
-  },
-  faq: {
-    eyebrow: "Questions",
-    title: "What institutional clients ask first.",
-    items: [
-      { q: "Where is my data stored?", a: "In the European Union (Ireland). Each organisation's records are isolated at database level with row-level security, which is covered by automated tests on every release." },
-      { q: "Who can see the owner and the exact address of an asset?", a: "That information sits in a separate confidential layer. Only administrators and team members assigned to the asset can read it; other members see the asset without it." },
-      { q: "Does the AI decide what gets shared?", a: "No. Blind Deal Studio is still in development. When it ships, every external document will need approval from an authorised person, recorded with name and time." },
-      { q: "Can I import my investors from Excel?", a: "Yes. Upload an Excel or CSV file (up to 2,000 rows) and review a preview before anything is saved. Existing investors are not duplicated, and their criteria go straight into matching. Assets and mandates are entered manually for now." },
-      { q: "Is Lacrion legal advice?", a: "No. Lacrion is a workflow tool. Mandates, NDAs and data-protection obligations remain the responsibility of each firm and its advisors." },
-      { q: "How much does it cost?", a: "From €79 per month (excluding VAT), with a 14-day trial. Design partners keep their launch price for 24 months." },
-    ],
-  },
   footer: { tagline: "Where private deals become opportunities.", rights: "All rights reserved.", privacy: "Privacy", terms: "Terms", legal: "Legal notice", product: "Product", company: "Company", legalTitle: "Legal", signIn: "Sign in", hosting: "Data hosted in the EU" },
 };
 
 export type Dictionary = typeof en;
 
 const es: Dictionary = {
-  meta: {
-    title: "Lacrion — El sistema operativo para operaciones inmobiliarias off-market",
-    description:
-      "Mandatos, inversores, teasers ciegos y deal rooms seguras en un único espacio confidencial para brokers hoteleros e inmobiliarios.",
-  },
-  nav: { product: "Producto", process: "Proceso", security: "Seguridad", pricing: "Precios", faq: "Preguntas", signIn: "Acceder", demo: "Solicitar demo" },
-  hero: {
-    eyebrow: "Plataforma sell-side para inversión inmobiliaria off-market",
-    titleA: "Origina, protege y cierra operaciones",
-    redacted: "off-market",
-    titleB: "con rigor institucional.",
-    sub: "Mandatos, CRM de inversores cualificados, matching explicable y divulgación controlada en un único entorno confidencial, diseñado para la intermediación hotelera y de inmobiliario comercial.",
-    ctaPrimary: "Solicitar demo",
-    ctaSecondary: "Ver el ciclo de la operación",
-    note: "Para brokers hoteleros y de inmobiliario comercial, boutiques de inversión y asesores de family offices.",
-    trust: ["Cifrado en tránsito", "Aislamiento por organización", "Datos alojados en la UE"],
-    cards: {
-      fictional: "Ficticio",
-      teaser: { tag: "Teaser ciego · N1", title: "Hotel 4★ · Costa del Sol", rows: [["Habitaciones", "c. 110"], ["Ingresos 2025", "c. 9,4 M€"], ["Precio orientativo", "Bajo petición"]], owner: "Propietario", address: "Dirección", status: "Pendiente de aprobación antes de su difusión" },
-      mandate: { tag: "Mandato de venta en exclusiva", title: "Vence en", days: "23 días", bar: 78 },
-      match: { tag: "Matching de inversor", title: "Family office · Madrid", score: 92, reasons: ["Hotelero", "España", "20–60 M€", "Value-add"] },
-    },
-  },
-  lexicon: ["Mandatos sell-side", "Off-market", "Exclusividad", "Teaser ciego", "NDA", "Cuaderno de venta", "Data room", "Carta de intenciones", "Proceso competitivo", "Due diligence", "Family offices", "SOCIMIs", "Value-add", "Sale & leaseback", "Firma y cierre"],
   lifecycle: {
     eyebrow: "Ciclo de la operación",
     title: "De la originación al cierre, en una secuencia controlada.",
-    body: "Cada paso deja constancia: quién lo aprobó, qué se divulgó y a quién.",
+    body: "Ocho puertas entre el primer contacto y la firma. Cada operación conserva su historial de cambios.",
     soon: "En desarrollo",
     stages: [
       { k: "01", title: "Originación", body: "Alta del activo, del vendedor y de su capa confidencial." },
@@ -210,33 +89,13 @@ const es: Dictionary = {
       { k: "05", title: "NDA", body: "Confidencialidad antes del cuaderno de venta.", soon: true },
       { k: "06", title: "Data room", body: "Acceso por inversor, marca de agua y revocación.", soon: true },
       { k: "07", title: "Ofertas y LOI", body: "Seguimiento de ofertas no vinculantes por fase." },
-      { k: "08", title: "Cierre", body: "Due diligence, firma y trazabilidad completa." },
-    ],
-  },
-  problem: {
-    eyebrow: "La situación actual",
-    title: "Las operaciones confidenciales siguen gestionándose con herramientas que nunca se diseñaron para la confidencialidad.",
-    tools: ["Excel", "Correos", "WhatsApp", "Teasers en PDF", "Carpetas compartidas", "CRMs genéricos"],
-    unified: "Lacrion · un solo espacio",
-    body: "Los mandatos caducan sin que nadie lo note. El teaser filtra la dirección en los metadatos. Nadie sabe qué versión recibió cada inversor. Lacrion sustituye ese mosaico por un único espacio de trabajo y una única trazabilidad.",
-  },
-  modules: {
-    eyebrow: "Un único espacio",
-    title: "Todo lo que necesita una operación privada. Nada que no necesite.",
-    soon: "En desarrollo",
-    items: [
-      { k: "01", title: "Activos", body: "Hoteles, oficinas, carteras, suelo. Campos personalizados por categoría. Identidad del vendedor y ubicación exacta en una capa restringida." },
-      { k: "02", title: "Mandatos", body: "Exclusividad, alcance, honorarios y alertas de vencimiento. Cada mandato muestra su estado de verificación: un registro nunca se presenta como autorización legal." },
-      { k: "03", title: "CRM de inversores", body: "Ticket, geografías, estrategias — cada criterio indica de dónde procede y cuándo se confirmó." },
-      { k: "04", title: "Matching", body: "Puntuaciones de compatibilidad que explican cada coincidencia. No se contacta a nadie sin aprobación de una persona." },
-      { k: "05", title: "Blind Deal Studio", body: "La IA redacta teasers y resúmenes ejecutivos a partir de tus documentos y señala cualquier dato identificativo antes de que salga de la empresa.", soon: true },
-      { k: "06", title: "Deal Rooms", body: "Niveles de acceso por inversor, caducidad, marca de agua, control de descargas, revocación inmediata y registro completo de actividad.", soon: true },
+      { k: "08", title: "Cierre", body: "Due diligence y firma, con el historial de cambios de la operación." },
     ],
   },
   redaction: {
     eyebrow: "Blind Deal Studio · Vista previa",
-    title: "Del dossier del vendedor al teaser ciego — con cada filtración señalada.",
-    body: "Sube el cuaderno de venta, la cuenta de resultados y las fotos. Lacrion redacta un teaser en el nivel de divulgación que elijas y enumera cada dato que podría identificar el activo. Nada se comparte hasta que una persona autorizada lo aprueba.",
+    title: "Del dossier del vendedor al teaser ciego, con cada filtración señalada.",
+    body: "Subirás el cuaderno de venta y las cuentas. Lacrion redactará el teaser en el nivel que elijas y marcará cada dato que pueda identificar el activo. Nada saldrá sin la aprobación de una persona autorizada.",
     original: "Documento original",
     blind: "Teaser ciego · Nivel 1",
     fictional: "Datos ficticios de demostración",
@@ -259,7 +118,7 @@ const es: Dictionary = {
   },
   matching: {
     eyebrow: "Matching de inversores",
-    title: "Sabe a quién llamar — y por qué.",
+    title: "Sabe a quién llamar y por qué.",
     body: "Cada activo se compara con los criterios registrados de cada inversor. Cada puntuación incluye sus motivos y el origen de cada criterio, para que valores el encaje antes de descolgar el teléfono.",
     asset: "Hotel 4★ · Málaga · 38 M€ · value-add",
     reasonsLabel: "Por qué encaja",
@@ -269,38 +128,6 @@ const es: Dictionary = {
       { name: "Private equity · Londres", score: 54, reasons: ["Hospitality", "Ticket inferior al mínimo"], src: "Inferido por el usuario" },
     ],
     approve: "Aprobar contacto",
-  },
-  security: {
-    eyebrow: "Seguridad desde el diseño",
-    title: "La confidencialidad es el producto, no una funcionalidad.",
-    items: [
-      { title: "Aislamiento estricto entre clientes", body: "Cada registro está protegido por seguridad a nivel de fila en la base de datos, verificada con pruebas automáticas en cada versión." },
-      { title: "Cuatro niveles de divulgación", body: "Teaser público, inversor cualificado, NDA firmado, due diligence. Cada documento y cada inversor tienen un límite." },
-      { title: "Aprobación humana", body: "La IA nunca decide qué se puede divulgar. Los documentos externos requieren una aprobación autorizada, registrada con nombre y hora." },
-      { title: "Trazabilidad completa", body: "Quién creó, modificó, vio o descargó qué — registrado sin copiar el contenido confidencial." },
-    ],
-    disclaimer: "Lacrion es una herramienta de gestión y no presta asesoramiento jurídico. Las obligaciones sobre mandatos, NDAs y protección de datos corresponden al usuario.",
-    stack: {
-      fictional: "Ejemplo ficticio",
-      levels: ["Teaser público", "Inversor cualificado", "NDA firmado", "Due diligence"],
-      level: "Nivel",
-      fields: [["Tipología", "Hotel 4★"], ["Zona", "Costa del Sol"], ["Ingresos 2025", "c. 9,4 M€"], ["Dirección", "Calle Ficticia 14"], ["Propietario", "Inversiones Ejemplo SL"]],
-    },
-  },
-  pricing: {
-    eyebrow: "Precios",
-    title: "Pensado para boutiques. Preparado para instituciones.",
-    sub: "Prueba de 14 días. Facturación mensual o anual (dos meses gratis). Precios sin IVA.",
-    perMonth: "/mes",
-    plans: [
-      { name: "Starter", price: "79 €", desc: "Para intermediarios independientes.", features: ["1 usuario", "15 activos activos", "300 inversores", "2 deal rooms", "30 créditos IA / mes"] },
-      { name: "Professional", price: "199 €", desc: "Para equipos de brokerage pequeños.", features: ["3 usuarios", "75 activos activos", "2.000 inversores", "10 deal rooms", "150 créditos IA / mes", "Matching de inversores"], featured: true },
-      { name: "Agency", price: "449 €", desc: "Para boutiques consolidadas.", features: ["10 usuarios", "300 activos activos", "10.000 inversores", "50 deal rooms", "600 créditos IA / mes", "Roles y exportación de auditoría"] },
-    ],
-    enterprise: { name: "Enterprise", desc: "Límites a medida, SSO, residencia de datos y condiciones contractuales.", cta: "Hablemos" },
-    cta: "Empezar con una demo",
-    popular: "El más elegido",
-    note: "Precios de acceso anticipado. Los design partners mantienen su precio durante 24 meses.",
   },
   demo: {
     eyebrow: "Acceso anticipado",
@@ -317,27 +144,6 @@ const es: Dictionary = {
     error: "Algo ha fallado. Inténtalo de nuevo.",
     unavailable: "Las solicitudes de demo aún no están conectadas en esta versión preliminar.",
     privacy: "Usaremos tus datos solo para responder a esta solicitud. Consulta nuestra política de privacidad.",
-  },
-  audience: {
-    eyebrow: "Para quién",
-    title: "Hecho para quienes custodian mandatos confidenciales.",
-    items: [
-      { k: "Brokers hoteleros", t: "Mandatos de venta hoteleros", d: "Mantén restringidas la identidad del propietario y la ubicación exacta mientras sondeas el mercado con operadores e inversores cualificados." },
-      { k: "Boutiques de inversión", t: "Comercial y carteras mixtas", d: "Una sola ficha por activo, mandato e inversor, para que todo el equipo trabaje sobre el mismo expediente y no sobre correos reenviados." },
-      { k: "Asesores de family offices", t: "Compra y venta discretas", d: "Registra los criterios de cada principal con su origen y fecha, y comprueba qué oportunidades encajan antes de contactar a nadie." },
-    ],
-  },
-  faq: {
-    eyebrow: "Preguntas frecuentes",
-    title: "Lo primero que pregunta un cliente institucional.",
-    items: [
-      { q: "¿Dónde se guardan mis datos?", a: "En la Unión Europea (Irlanda). Los registros de cada organización están aislados en la propia base de datos mediante seguridad a nivel de fila, verificada con pruebas automáticas en cada versión." },
-      { q: "¿Quién puede ver el propietario y la dirección exacta de un activo?", a: "Esa información está en una capa confidencial separada. Solo pueden leerla los administradores y los miembros asignados al activo; el resto del equipo ve el activo sin esos datos." },
-      { q: "¿La IA decide qué se comparte?", a: "No. Blind Deal Studio está todavía en desarrollo. Cuando esté disponible, todo documento externo requerirá la aprobación de una persona autorizada, registrada con nombre y hora." },
-      { q: "¿Puedo importar mis inversores desde Excel?", a: "Sí. Subes un Excel o CSV (hasta 2.000 filas) y revisas una vista previa antes de guardar nada. Los inversores que ya tienes no se duplican y sus criterios entran directamente en el cruce. Los activos y mandatos se dan de alta a mano por ahora." },
-      { q: "¿Lacrion presta asesoramiento jurídico?", a: "No. Lacrion es una herramienta de gestión. Las obligaciones sobre mandatos, NDAs y protección de datos corresponden a cada firma y a sus asesores." },
-      { q: "¿Cuánto cuesta?", a: "Desde 79 € al mes (sin IVA), con 14 días de prueba. Los design partners mantienen su precio de lanzamiento durante 24 meses." },
-    ],
   },
   footer: { tagline: "Donde los deals privados se convierten en oportunidades.", rights: "Todos los derechos reservados.", privacy: "Privacidad", terms: "Condiciones", legal: "Aviso legal", product: "Producto", company: "Empresa", legalTitle: "Legal", signIn: "Acceder", hosting: "Datos alojados en la UE" },
 };

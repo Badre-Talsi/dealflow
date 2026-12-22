@@ -11,7 +11,7 @@ export function MatchingDemo({ t }: { t: Dictionary["matching"] }) {
     <div className="rounded-xl border border-line-dark bg-ink-900 p-5 sm:p-6">
       <div className="mb-4 flex items-center gap-3 rounded-lg border border-line-dark bg-ink-950/40 px-4 py-3">
         <span className="h-2 w-2 rounded-full bg-brass" />
-        <span className="text-[13px] text-paper">{t.asset}</span>
+        <span className="text-[15px] text-paper">{t.asset}</span>
       </div>
       <ul className="space-y-2.5">
         {t.rows.map((r, i) => {
@@ -19,23 +19,23 @@ export function MatchingDemo({ t }: { t: Dictionary["matching"] }) {
           return (
             <li key={r.name} onPointerEnter={() => focus(i)} onPointerLeave={() => focus(null)} className="rounded-lg border border-line-dark bg-ink-800 p-4 transition-colors hover:border-brass/50">
               <div className="flex flex-wrap items-center gap-3">
-                <span className={`font-mono text-2xl font-medium tabular-nums ${tone}`}>{r.score}</span>
+                <span className={`font-display text-[34px] leading-none tabular-nums ${tone}`}>{r.score}</span>
                 <div className="min-w-0 flex-1">
-                  <div className="text-[14px] text-paper">{r.name}</div>
-                  <div className="text-[11.5px] text-muted-dark">{r.src}</div>
+                  <div className="text-[16.5px] text-paper">{r.name}</div>
+                  <div className="text-[13.5px] text-muted-dark">{r.src}</div>
                 </div>
                 <button
                   onClick={() => setApproved((a) => ({ ...a, [i]: !a[i] }))}
                   aria-pressed={!!approved[i]}
-                  className={`rounded-md border px-3 py-1.5 text-[12px] transition ${approved[i] ? "border-verified bg-verified/15 text-paper" : "border-line-dark text-muted-dark hover:text-paper"}`}
+                  className={`rounded-md border px-3 py-2 max-sm:basis-full sm:py-1.5 text-[14px] transition ${approved[i] ? "border-verified bg-verified/15 text-paper" : "border-line-dark text-muted-dark hover:text-paper"}`}
                 >
                   {approved[i] ? "✓ " : ""}{t.approve}
                 </button>
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-[11px] text-muted-dark">{t.reasonsLabel}</span>
+                <span className="mr-1 text-[13px] text-muted-dark">{t.reasonsLabel}</span>
                 {r.reasons.map((x) => (
-                  <span key={x} className="rounded bg-ink-700 px-2 py-0.5 text-[11.5px] text-paper/85">{x}</span>
+                  <span key={x} className="rounded bg-ink-700 px-2 py-0.5 text-[13px] text-paper/85">{x}</span>
                 ))}
               </div>
             </li>

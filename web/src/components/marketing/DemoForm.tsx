@@ -25,27 +25,27 @@ export function DemoForm({ t, lang }: { t: Dictionary["demo"]; lang: string }) {
     }
   }
 
-  const field = "w-full rounded-md border border-line bg-white px-3 py-2.5 text-[14px] outline-none transition focus:border-ink-600 focus:ring-2 focus:ring-ink-600/15";
-  if (status === "ok") return <p className="rounded-lg bg-verified/10 p-5 text-[14px] text-ink-900">{t.success}</p>;
+  const field = "w-full rounded-md border border-line bg-white px-3 min-h-[46px] py-2.5 text-[16px] outline-none transition focus:border-ink-600 focus:ring-2 focus:ring-ink-600/15";
+  if (status === "ok") return <p className="rounded-lg bg-verified/10 p-6 text-[17px] text-ink-900">{t.success}</p>;
 
   return (
-    <form onSubmit={onSubmit} onInput={() => vaultSignal("key")} className="grid gap-3 sm:grid-cols-2">
-      <label className="grid gap-1.5 text-[12.5px] text-muted">{t.name}<input required name="name" autoComplete="name" maxLength={120} className={field} /></label>
-      <label className="grid gap-1.5 text-[12.5px] text-muted">{t.email}<input required type="email" name="email" autoComplete="email" maxLength={200} className={field} /></label>
-      <label className="grid gap-1.5 text-[12.5px] text-muted">{t.company}<input required name="company" autoComplete="organization" maxLength={160} className={field} /></label>
-      <label className="grid gap-1.5 text-[12.5px] text-muted">{t.role}
+    <form onSubmit={onSubmit} onInput={() => vaultSignal("key")} className="grid gap-4 sm:grid-cols-2">
+      <label className="grid gap-1.5 text-[14.5px] text-ink-800">{t.name}<input required name="name" autoComplete="name" maxLength={120} className={field} /></label>
+      <label className="grid gap-1.5 text-[14.5px] text-ink-800">{t.email}<input required type="email" name="email" autoComplete="email" maxLength={200} className={field} /></label>
+      <label className="grid gap-1.5 text-[14.5px] text-ink-800">{t.company}<input required name="company" autoComplete="organization" maxLength={160} className={field} /></label>
+      <label className="grid gap-1.5 text-[14.5px] text-ink-800">{t.role}
         <select name="role" className={field} defaultValue={t.roles[0]}>{t.roles.map((r) => <option key={r}>{r}</option>)}</select>
       </label>
       {/* Honeypot against bots */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-        <button disabled={status === "sending"} className="rounded-md bg-ink-900 px-5 py-2.5 text-[14px] font-medium text-paper transition hover:bg-ink-700 disabled:opacity-60">
+        <button disabled={status === "sending"} className="btn btn-dark disabled:opacity-60">
           {status === "sending" ? t.sending : t.submit}
         </button>
-        <a href={`/${lang}/legal/privacidad`} className="text-[12px] text-muted underline-offset-2 hover:underline">{t.privacy}</a>
+        <a href={`/${lang}/legal/privacidad`} className="text-[13.5px] leading-5 text-muted underline-offset-2 hover:underline">{t.privacy}</a>
       </div>
-      {status === "error" && <p className="text-[13px] text-danger sm:col-span-2">{t.error}</p>}
-      {status === "unavailable" && <p className="text-[13px] text-warning sm:col-span-2">{t.unavailable}</p>}
+      {status === "error" && <p className="text-[15px] text-danger sm:col-span-2">{t.error}</p>}
+      {status === "unavailable" && <p className="text-[15px] text-warning sm:col-span-2">{t.unavailable}</p>}
     </form>
   );
 }

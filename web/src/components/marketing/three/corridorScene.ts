@@ -3,7 +3,8 @@ import type { SceneApi } from "./useScene";
 
 /**
  * "Deal corridor": the eight stages of an operation as gates along a lit track.
- * A brass orb (the deal) travels through them as the visitor scrolls; passed gates light up.
+ * Each gate is closed by two sealed sliding doors that part as the deal (a brass orb) reaches them;
+ * passed gates stay open and lit.
  */
 export type CorridorStage = { k: string; title: string; soon?: boolean };
 
@@ -84,7 +85,35 @@ export function createCorridorScene(
   const barGeoH = track(new THREE.BoxGeometry(3.345, 0.045, 0.045));
   const portalGeo = track(new THREE.PlaneGeometry(3.3, 4.1));
   const padGeo = track(new THREE.BoxGeometry(3.6, 0.03, 0.5));
-  type Gate = { group: THREE.Group; mat: THREE.MeshBasicMaterial; portal: THREE.ShaderMaterial; on: number; soon: boolean; label?: HTMLElement; top: THREE.Vector3 };
+  const leafGeo = track(new THREE.PlaneGeometry(1.6, 4.05));
+  const makeLeaf = (sideSign: number, uOpen: { value: number }, uOn: { value: number }) => track(new THREE.ShaderMaterial({
+    uniforms: { uOpen, uOn, uSide: { value: sideSign } },
+    transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    vertexShader: `varying vec2 vUv; varying float vD; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.0); vD=-mv.z; gl_Position=projectionMatrix*mv; }`,
+    fragmentShader: `
+      uniform float uOpen; uniform float uOn; uniform float uSide; varying vec2 vUv; varying float vD;
+      float ln(float d, float w){ float a=fwidth(d); return 1.0-smoothstep(w, w+a*1.5, abs(d)); }
+      void main(){
+        // Distance to the seam between both doors, in world units
+        float x = (uSide > 0.0 ? vUv.x : 1.0 - vUv.x) * 1.6;
+        float y = (vUv.y - 0.5) * 4.05;
+        float rr = length(vec2(x, y));
+        vec3 brass = vec3(0.90, 0.70, 0.44);
+        vec3 base = mix(vec3(0.050,0.082,0.130), vec3(0.085,0.125,0.185), vUv.y) + 0.025 * smoothstep(0.75, 0.0, abs(fract(x*1.25+y*0.22)-0.5));
+        float ribs = ln(fract(x / 0.2) - 0.5, 0.012) * 0.16 * step(0.72, rr);
+        float border = max(max(ln(vUv.y - 0.012, 0.004), ln(vUv.y - 0.988, 0.004)), max(ln(x - 0.02, 0.012), ln(x - 1.58, 0.012)));
+        float ring = max(ln(rr - 0.62, 0.016), ln(rr - 0.52, 0.007));
+        float bar = step(abs(y), 0.055) * step(x, 0.44);
+        vec3 metal = mix(vec3(0.42,0.52,0.66), brass, max(uOn, 0.55));
+        vec3 col = base + ribs * vec3(0.35,0.45,0.6);
+        col = mix(col, metal, clamp(border * 0.7 + ring + bar, 0.0, 1.0));
+        col += brass * exp(-x * 3.2) * uOn * 0.38;
+        float a = mix(0.94, 0.30, uOpen);
+        float fog = smoothstep(10.0, 46.0, vD);
+        gl_FragColor = vec4(mix(col, vec3(0.0235,0.055,0.102), fog), a);
+      }`,
+  }));
+  type Gate = { leaves: THREE.Mesh[]; uOpen: { value: number }; uNear: { value: number }; group: THREE.Group; mat: THREE.MeshBasicMaterial; portal: THREE.ShaderMaterial; on: number; soon: boolean; label?: HTMLElement; top: THREE.Vector3 };
   const gates: Gate[] = [];
   opts.stages.forEach((s, i) => {
     const t = tAt(i);
@@ -117,9 +146,15 @@ export function createCorridorScene(
     }));
     const portalMesh = new THREE.Mesh(portalGeo, portal);
     portalMesh.position.set(0, 2.1, 0);
-    group.add(l, r, top, pad, portalMesh);
+    const uOpen = { value: 0 }, uNear = { value: 0 };
+    const leaves = [-1, 1].map((sd) => {
+      const m = new THREE.Mesh(leafGeo, makeLeaf(sd, uOpen, uNear));
+      m.position.set(sd * 0.8, 2.1, 0); m.renderOrder = 2;
+      return m;
+    });
+    group.add(l, r, top, pad, portalMesh, ...leaves);
     scene.add(group);
-    const gate: Gate = { group, mat, portal, on: 0, soon: !!s.soon, top: new THREE.Vector3() };
+    const gate: Gate = { leaves, uOpen, uNear, group, mat, portal, on: 0, soon: !!s.soon, top: new THREE.Vector3() };
     gate.top.copy(p).add(new THREE.Vector3(0, 4.55, 0));
     if (opts.labelsRoot) {
       const el = document.createElement("div");
@@ -213,6 +248,11 @@ export function createCorridorScene(
       const passed = g >= i - 0.02 ? 1 : 0;
       gt.on += (passed - gt.on) * (opts.reduced ? 1 : 0.1);
       gt.portal.uniforms.uOn.value = gt.on;
+      // Doors part while the deal approaches and are fully open before it crosses
+      const o = THREE.MathUtils.smoothstep(g, i - 0.78, i - 0.22);
+      gt.uOpen.value = o;
+      gt.uNear.value = THREE.MathUtils.smoothstep(g, i - 1.2, i - 0.5);
+      gt.leaves[0].position.x = -0.8 - o * 1.52; gt.leaves[1].position.x = 0.8 + o * 1.52;
       gt.mat.color.copy(gt.soon ? SOON : DIM).lerp(BRASS, gt.on * (gt.soon ? 0.6 : 1));
       if (gt.label) {
         v.copy(gt.top).project(camera);

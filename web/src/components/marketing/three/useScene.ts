@@ -19,7 +19,7 @@ type Factory = (canvas: HTMLCanvasElement, opts: { reduced: boolean; labelsRoot:
 export function useScene(
   canvasRef: RefObject<HTMLCanvasElement | null>,
   load: () => Promise<Factory>,
-  opts: { labelsRef?: RefObject<HTMLElement | null>; progress?: () => number; onReady?: (api: SceneApi) => void } = {},
+  opts: { labelsRef?: RefObject<HTMLElement | null>; progress?: () => number; onReady?: (api: SceneApi) => void; onFail?: () => void } = {},
 ) {
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -31,10 +31,14 @@ export function useScene(
     const start = () => {
       if (started) return;
       started = true;
-      load().then((factory) => {
+      // A blocked or dropped file must not leave the section empty: retry before giving up.
+      const attempt = (n: number): Promise<Factory> => load().catch((e) => {
+        if (n <= 0 || disposed) throw e;
+        return new Promise<void>((ok) => setTimeout(ok, 1500)).then(() => attempt(n - 1));
+      });
+      attempt(3).then((factory) => {
         if (disposed) return;
-        let api: SceneApi;
-        try { api = factory(canvas, { reduced, labelsRoot: opts.labelsRef?.current ?? null }); } catch { return; }
+        const api = factory(canvas, { reduced, labelsRoot: opts.labelsRef?.current ?? null }); // throws without WebGL
         canvas.dataset.webgl = "on";
         opts.onReady?.(api);
         const t0 = performance.now();
@@ -58,7 +62,7 @@ export function useScene(
           window.removeEventListener("pointermove", onMove);
           api.dispose();
         };
-      });
+      }).catch(() => { canvas.dataset.webgl = "off"; if (!disposed) opts.onFail?.(); });
     };
 
     const io = new IntersectionObserver(([e]) => {
