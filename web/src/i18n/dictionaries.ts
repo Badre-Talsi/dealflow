@@ -140,7 +140,7 @@ const es: Dictionary = {
     roles: ["Broker hotelero", "Broker comercial", "Boutique de inversión", "Asesor de family office", "Otro"],
     submit: "Solicitar demo",
     sending: "Enviando…",
-    success: "Gracias. Te responderemos en un día laborable.",
+    success: "Gracias. Te responderemos en un día laborable, en persona y a la dirección que nos has dado.",
     error: "Algo ha fallado. Inténtalo de nuevo.",
     unavailable: "Las solicitudes de demo aún no están conectadas en esta versión preliminar.",
     privacy: "Usaremos tus datos solo para responder a esta solicitud. Consulta nuestra política de privacidad.",

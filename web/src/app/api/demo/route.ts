@@ -10,6 +10,8 @@ import { isSupabaseConfigured, supabaseEnv } from "@/lib/supabase/env";
  *      DEMO_INBOX      — the address that receives demo requests
  *      DEMO_FROM       — optional; defaults to Resend's test sender, which can only email the
  *                        address the Resend account was created with
+ * 3. With DEMO_FROM on a verified domain, the visitor also receives a confirmation. Its text is fixed:
+ *    nothing typed in the form is repeated, so the form cannot be used to send messages to third parties.
  * Answers 503 only when neither storage nor email is available.
  */
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
@@ -46,6 +48,26 @@ async function notify(lead: Record<string, string>): Promise<"ok" | "failed" | "
   return res?.ok ? "ok" : "failed";
 }
 
+async function confirm(lead: Record<string, string>): Promise<void> {
+  const { RESEND_API_KEY, DEMO_FROM, DEMO_INBOX } = process.env;
+  if (!RESEND_API_KEY || !DEMO_FROM) return;
+  const es = lead.lang === "es";
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: DEMO_FROM,
+      to: [lead.email],
+      ...(DEMO_INBOX ? { reply_to: DEMO_INBOX } : {}),
+      subject: es ? "Hemos recibido tu solicitud de demo" : "We have received your demo request",
+      text: (es
+        ? ["Hola:", "", "Hemos recibido tu solicitud de demo de Lacrion. Te escribiremos en un día laborable para acordar la hora.", "", "Son treinta minutos sobre tu forma de trabajar. Puedes venir con un caso ficticio: no necesitamos datos reales.", "", "Si no has pedido esta demo, ignora este mensaje.", "", "Lacrion"]
+        : ["Hello,", "", "We have received your Lacrion demo request. We will write to you within one working day to agree a time.", "", "It takes thirty minutes and covers how you work. You can bring a fictional case: we do not need real data.", "", "If you did not request this demo, please ignore this message.", "", "Lacrion"]).join("\n"),
+    }),
+  }).catch(() => null);
+  if (!res?.ok) console.error("demo confirmation not sent", res?.status ?? "network");
+}
+
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try {
@@ -68,7 +90,8 @@ export async function POST(req: Request) {
 
   const stored = await store(lead);
   if (stored === "throttled") return NextResponse.json({ ok: true }); // already received recently
-  const emailed = await notify(lead);
+  const [emailed] = await Promise.all([notify(lead), stored === "ok" ? confirm(lead) : undefined]);
+  if (emailed === "failed") console.error("demo notification not sent");
   if (stored === "ok" || emailed === "ok") return NextResponse.json({ ok: true });
   if (stored === "off" && emailed === "off") return NextResponse.json({ error: "not_configured" }, { status: 503 });
   return NextResponse.json({ error: "delivery_failed" }, { status: 502 });
