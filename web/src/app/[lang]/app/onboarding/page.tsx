@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { getAppDictionary } from "@/i18n/app";
 import { requireUser } from "@/lib/session";
-import { Logo } from "@/components/marketing/Logo";
+import { LogoMark } from "@/components/marketing/Logo";
+import { appRoot } from "@/lib/app-font";
 import { OnboardingForm } from "@/components/app/OnboardingForm";
 import { Skeleton } from "@/components/ui/primitives";
 import { createOrganization } from "../actions";
@@ -19,12 +20,11 @@ export default async function Page({ params }: PageProps<"/[lang]/app/onboarding
   if (!hasLocale(lang)) notFound();
   const t = getAppDictionary(lang).onboarding;
   return (
-    <div className="min-h-screen bg-paper px-6 py-6">
-      <Logo />
-      <div className="mx-auto mt-16 max-w-[520px]">
-        <div className="mb-3 font-mono text-[12px] uppercase tracking-[0.12em] text-brass">1 / 1</div>
-        <h1 className="font-display text-[40px] leading-tight">{t.title}</h1>
-        <p className="mb-8 mt-2 text-[14.5px] leading-6 text-muted">{t.sub}</p>
+    <div className={`${appRoot} min-h-screen px-4 py-4 sm:px-8`}>
+      <span className="flex items-center gap-2 text-[18px] font-semibold"><LogoMark className="h-7 w-7" />Lacrion</span>
+      <div className="mx-auto mt-10 max-w-[520px] rounded-md border border-line bg-white p-5">
+        <h1>{t.title}</h1>
+        <p className="mb-5 text-[13px] text-muted">{t.sub}</p>
         <Suspense fallback={<Skeleton className="h-72 w-full" />}><Gate lang={lang} /></Suspense>
       </div>
     </div>

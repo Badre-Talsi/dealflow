@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 import { registerDocument } from "@/app/[lang]/app/(workspace)/documents/actions";
 import type { ModuleDictionary } from "@/i18n/modules";
 import { fileSize as fmtSize } from "@/lib/format";
+import { Button, Card, Select } from "@/components/ui/primitives";
 
 const MAX = 50 * 1024 * 1024;
 type Item = { key: string; name: string; size: number; state: "uploading" | "done" | "error"; msg?: string };
@@ -67,57 +68,41 @@ export function DocumentUploader({ lang, orgId, assets, t }: {
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
+    <div className="grid min-w-0 gap-4 lg:grid-cols-[1fr_300px]">
       <div
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); void handle(e.dataTransfer.files); }}
-        className={`drop3d relative flex items-center overflow-hidden rounded-2xl border bg-ink-950 px-8 py-9 text-paper transition ${over ? "is-over border-brass" : "border-line-dark"}`}
+        className={`rounded-md border border-dashed bg-white p-5 transition ${over ? "border-ink-800 bg-mist" : "border-field"}`}
         data-testid="dropzone"
       >
-        <div className="ledger-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-        <div className="relative flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
-          <div className="doc-stack" aria-hidden="true">
-            <span /><span /><span><b>PDF</b><i /><i /><i /></span>
-          </div>
-          <div>
-            <p className="font-display text-[26px] leading-tight">{t.drop}</p>
-            <p className="mt-1 text-[13.5px] text-muted-dark">
-              {t.or}{" "}
-              <button type="button" onClick={() => input.current?.click()} className="font-medium text-brass underline-offset-4 hover:underline">{t.browse}</button>
-            </p>
-            <p className="mt-3 inline-flex items-center gap-1.5 text-[11.5px] text-muted-dark">
-              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-brass" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4" /></svg>
-              {t.hint}
-            </p>
-          </div>
-        </div>
+        <p className="font-semibold">{t.drop}</p>
+        <p className="mb-2 text-[12px] text-muted">{t.hint}</p>
+        <Button type="button" variant="secondary" onClick={() => input.current?.click()}>{t.browse}</Button>
         <input ref={input} type="file" accept="application/pdf,.pdf" multiple className="sr-only" aria-label={t.uploadCta}
           onChange={(e) => { void handle(e.currentTarget.files); e.currentTarget.value = ""; }} />
       </div>
 
-      <div className="rounded-2xl border border-line bg-white p-5">
-        <label className="text-[12px] font-medium uppercase tracking-[0.06em] text-muted" htmlFor="doc-asset">{t.asset}</label>
-        <select id="doc-asset" value={asset} onChange={(e) => setAsset(e.target.value)} disabled={busy}
-          className="mt-2 w-full rounded-md border border-line bg-white px-3 py-2 text-[13.5px] outline-none focus:border-ink-600">
+      <Card className="p-3">
+        <label className="mb-1 block text-[12px] font-medium" htmlFor="doc-asset">{t.asset}</label>
+        <Select id="doc-asset" value={asset} onChange={(e) => setAsset(e.target.value)} disabled={busy}>
           <option value="">{t.noAsset}</option>
           {assets.map((a) => <option key={a.id} value={a.id}>{a.label}</option>)}
-        </select>
-        <ul className="mt-4 grid gap-2" aria-live="polite">
+        </Select>
+        <ul className="mt-2 divide-y divide-line text-[12px]" aria-live="polite">
           {items.map((i) => (
-            <li key={i.key} className="rounded-md border border-line px-3 py-2 text-[12.5px]">
+            <li key={i.key} className="py-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="truncate font-medium">{i.name}</span>
-                <span className={i.state === "done" ? "text-verified" : i.state === "error" ? "text-danger" : "text-muted"}>
-                  {i.state === "done" ? `✓ ${t.uploaded}` : i.state === "error" ? "✕" : fmtSize(i.size)}
+                <span className={`shrink-0 ${i.state === "done" ? "text-verified" : i.state === "error" ? "text-danger" : "text-muted"}`}>
+                  {i.state === "done" ? `✓ ${t.uploaded}` : i.state === "error" ? "✕" : `${t.uploading} ${fmtSize(i.size)}`}
                 </span>
               </div>
-              {i.state === "uploading" && <div className="upload-bar mt-1.5" aria-label={t.uploading} />}
-              {i.msg && <p className="mt-1 text-danger">{i.msg}</p>}
+              {i.msg && <p className="text-danger">{i.msg}</p>}
             </li>
           ))}
         </ul>
-      </div>
+      </Card>
     </div>
   );
 }

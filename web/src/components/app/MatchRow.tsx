@@ -1,26 +1,17 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { explain } from "@/lib/match-explain";
 import type { MatchReason } from "@/lib/matching";
-import { Badge } from "@/components/ui/primitives";
 
-/** Circular fit gauge (CSS only). */
-export function ScoreRing({ score, size = 46 }: { score: number; size?: number }) {
-  const tone = score >= 80 ? "#2f8f6b" : score >= 60 ? "#b8925a" : "#94a3b8";
+/** Plain-language reasons in two aligned columns. Those that do not fit carry a gold "!". */
+export function Reasons({ reasons, lang, cats, strat, className = "lg:grid-cols-2" }: { reasons: MatchReason[]; lang: string; cats: Record<string, string>; strat?: Record<string, string>; className?: string }) {
   return (
-    <span className="score-ring" style={{ "--s": score, "--c": tone, width: size, height: size } as CSSProperties} aria-label={`${score}/100`}>
-      <span>{score}</span>
-    </span>
-  );
-}
-
-export function Reasons({ reasons, lang, cats, strat }: { reasons: MatchReason[]; lang: string; cats: Record<string, string>; strat?: Record<string, string> }) {
-  return (
-    <ul className="mt-1.5 grid gap-1">
+    <ul className={`grid gap-x-6 gap-y-0.5 ${className}`}>
       {reasons.map((r, i) => (
-        <li key={r.key + i} className="flex gap-2 text-[12.5px] leading-5 text-ink-800">
-          <span className={`mt-[3px] grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full text-[9px] font-bold text-white ${r.ok ? "bg-verified" : "bg-warning"}`} aria-hidden="true">{r.ok ? "✓" : "!"}</span>
-          {explain(r, lang, cats, strat)}
+        <li key={r.key + i} className="flex gap-1.5 text-[12px] leading-[18px] text-muted">
+          <svg viewBox="0 0 12 12" className={`mt-[3px] h-3 w-3 shrink-0 ${r.ok ? "text-verified" : "text-brass"}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d={r.ok ? "m2.5 6.4 2.3 2.3 4.7-5" : "M6 1.8v5M6 10v.1"} />
+          </svg>
+          <span>{explain(r, lang, cats, strat)}</span>
         </li>
       ))}
     </ul>
@@ -33,12 +24,12 @@ export function MatchRow({ score, title, href, sub, badges, reasons, lang, cats,
   reasons: MatchReason[]; lang: string; cats: Record<string, string>; strat?: Record<string, string>;
 }) {
   return (
-    <li className="flex gap-4 py-4" data-testid="match-row">
-      <ScoreRing score={score} />
+    <li className="flex gap-3 px-3 py-2" data-testid="match-row">
+      <span className="w-9 shrink-0 text-right text-[18px] font-semibold leading-5 tabular-nums" aria-label={`${score}/100`}>{score}</span>
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <Link href={href} className="text-[14.5px] font-medium hover:underline">{title}</Link>
-          {sub && <span className="text-[13px] text-muted">· {sub}</span>}
+        <div className="mb-0.5 flex flex-wrap items-baseline gap-x-3">
+          <Link href={href} className="text-[13px] font-medium hover:underline">{title}</Link>
+          {sub && <span className="text-[12px] text-muted">{sub}</span>}
           {badges}
         </div>
         <Reasons reasons={reasons} lang={lang} cats={cats} strat={strat} />
@@ -46,5 +37,3 @@ export function MatchRow({ score, title, href, sub, badges, reasons, lang, cats,
     </li>
   );
 }
-
-export { Badge };

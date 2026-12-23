@@ -7,7 +7,7 @@ export function DeleteDocument({ id, label, confirm, action }: { id: string; lab
   return (
     <form action={act} onSubmit={(e) => { if (!window.confirm(confirm)) e.preventDefault(); }} className="inline">
       <input type="hidden" name="id" value={id} />
-      <button disabled={pending} className="text-[12.5px] text-muted hover:text-danger disabled:opacity-50">{pending ? "…" : label}</button>
+      <button disabled={pending} className="text-[12px] text-danger hover:underline disabled:opacity-50">{pending ? "…" : label}</button>
       {s?.error && <span className="ml-1 text-[12px] text-danger">!</span>}
     </form>
   );

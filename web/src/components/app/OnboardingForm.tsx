@@ -15,7 +15,7 @@ export function OnboardingForm({ t, lang, errors, action }: { t: AppDictionary["
   const [slug, setSlug] = useState("");
   const [touched, setTouched] = useState(false);
   return (
-    <form action={formAction} className="grid gap-4">
+    <form action={formAction} className="grid gap-3">
       {state?.error && <Alert>{state.error === "taken" ? t.taken : errors.generic}</Alert>}
       <Field label={t.name}>
         <Input name="name" required minLength={2} maxLength={120} value={name} onChange={(e) => { setName(e.target.value); if (!touched) setSlug(slugify(e.target.value)); }} />
@@ -27,7 +27,7 @@ export function OnboardingForm({ t, lang, errors, action }: { t: AppDictionary["
         <Field label={t.country}><Select name="country" defaultValue="ES">{COUNTRIES.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</Select></Field>
         <Field label={t.language}><Select name="locale" defaultValue={lang}><option value="es">Español</option><option value="en">English</option></Select></Field>
       </div>
-      <Button type="submit" disabled={pending} className="mt-2 py-2.5">{pending ? "…" : t.submit}</Button>
+      <Button type="submit" disabled={pending} className="mt-1">{pending ? "…" : t.submit}</Button>
     </form>
   );
 }

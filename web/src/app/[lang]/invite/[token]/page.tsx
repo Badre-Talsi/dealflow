@@ -5,9 +5,10 @@ import { hasLocale, type Locale } from "@/i18n/config";
 import { getAppDictionary } from "@/i18n/app";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { Logo } from "@/components/marketing/Logo";
+import { LogoMark } from "@/components/marketing/Logo";
+import { appRoot } from "@/lib/app-font";
 import { AcceptInvite } from "@/components/app/AcceptInvite";
-import { Skeleton } from "@/components/ui/primitives";
+import { buttonClass, Skeleton } from "@/components/ui/primitives";
 import { acceptInvitation } from "../../app/actions";
 
 async function InviteAction({ lang, token }: { lang: Locale; token: string }) {
@@ -21,8 +22,8 @@ async function InviteAction({ lang, token }: { lang: Locale; token: string }) {
   if (!email) {
     return (
       <div className="flex gap-3">
-        <Link href={`/${lang}/login?next=${next}`} className="flex-1 rounded-md bg-ink-900 px-4 py-2.5 text-center text-[14px] font-medium text-paper">{t.login}</Link>
-        <Link href={`/${lang}/signup?next=${next}`} className="flex-1 rounded-md border border-line px-4 py-2.5 text-center text-[14px] font-medium">{t.signup}</Link>
+        <Link href={`/${lang}/login?next=${next}`} className={buttonClass("primary", "flex-1")}>{t.login}</Link>
+        <Link href={`/${lang}/signup?next=${next}`} className={buttonClass("secondary", "flex-1")}>{t.signup}</Link>
       </div>
     );
   }
@@ -42,11 +43,11 @@ export default async function Page({ params }: PageProps<"/[lang]/invite/[token]
   if (!hasLocale(lang) || !/^[a-f0-9]{64}$/.test(token)) notFound();
   const t = getAppDictionary(lang).invite;
   return (
-    <div className="min-h-screen bg-paper px-6 py-6">
-      <Logo />
-      <div className="mx-auto mt-24 max-w-[440px]">
-        <h1 className="font-display text-[38px] leading-tight">{t.title}</h1>
-        <p className="mb-8 mt-2 text-[14.5px] leading-6 text-muted">{t.sub}</p>
+    <div className={`${appRoot} min-h-screen px-4 py-4 sm:px-8`}>
+      <span className="flex items-center gap-2 text-[18px] font-semibold"><LogoMark className="h-7 w-7" />Lacrion</span>
+      <div className="mx-auto mt-10 max-w-[440px] rounded-md border border-line bg-white p-5">
+        <h1>{t.title}</h1>
+        <p className="mb-5 text-[13px] text-muted">{t.sub}</p>
         <Suspense fallback={<Skeleton className="h-11 w-full" />}><InviteAction lang={lang} token={token} /></Suspense>
       </div>
     </div>

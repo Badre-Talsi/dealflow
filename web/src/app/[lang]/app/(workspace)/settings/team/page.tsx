@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { getAppDictionary } from "@/i18n/app";
 import { requireOrg } from "@/lib/session";
-import { Badge, Card, Skeleton } from "@/components/ui/primitives";
+import { Badge, Button, Panel, Select, Skeleton } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/app/PageHeader";
 import { InviteForm } from "@/components/app/InviteForm";
 import { changeRole, inviteMember, removeMember, revokeInvitation } from "../../../actions";
 
@@ -26,42 +27,37 @@ async function Team({ lang }: { lang: Locale }) {
   const fmt = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short" });
 
   return (
-    <div className="space-y-6">
+    <div className="grid gap-4">
       {isAdmin ? (
-        <Card className="p-6">
-          <h2 className="mb-4 text-[15px] font-medium">{t.team.invite}</h2>
+        <Panel title={t.team.invite}><div className="p-3">
           <InviteForm t={t.team} generic={t.common.error} action={inviteMember.bind(null, lang, org.id, org.name)} />
-        </Card>
+        </div></Panel>
       ) : (
         <p className="text-[13px] text-muted">{t.team.adminOnly}</p>
       )}
 
-      <Card>
-        <div className="border-b border-line px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.08em] text-muted">{t.team.members} · {members?.length ?? 0}</div>
+      <Panel title={<>{t.team.members} <span className="font-normal text-muted">{members?.length ?? 0}</span></>}>
         <ul>
           {(members ?? []).map((m: Member) => {
             const p = byId.get(m.user_id);
             const self = m.user_id === userId;
             const canEdit = isAdmin && !self && (m.role !== "owner" || isOwner);
             return (
-              <li key={m.user_id} className="flex flex-wrap items-center gap-3 border-b border-line px-6 py-3.5 last:border-0">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink-900 text-[12px] font-medium text-paper">
-                  {(p?.full_name ?? p?.email ?? "?").slice(0, 1).toUpperCase()}
-                </span>
+              <li key={m.user_id} className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line px-3 py-2 last:border-0">
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-[14px] font-medium">{p?.full_name ?? p?.email ?? "—"} {self && <span className="text-muted">({t.team.you})</span>}</div>
-                  <div className="truncate text-[12.5px] text-muted">{p?.email}</div>
+                  <div className="truncate text-[13px] font-medium">{p?.full_name ?? p?.email ?? "—"} {self && <span className="text-muted">({t.team.you})</span>}</div>
+                  <div className="truncate text-[12px] text-muted">{p?.email}</div>
                 </div>
                 {canEdit ? (
                   <form action={changeRole} className="flex items-center gap-2">
                     <input type="hidden" name="org_id" value={org.id} /><input type="hidden" name="user_id" value={m.user_id} />
-                    <select name="role" defaultValue={m.role} className="rounded-md border border-line bg-white px-2 py-1 text-[12.5px]">
+                    <Select name="role" defaultValue={m.role} className="w-auto">
                       {(isOwner ? ["owner", "admin", "member", "viewer"] : ["admin", "member", "viewer"]).map((r) => <option key={r} value={r}>{t.team.roles[r]}</option>)}
-                    </select>
-                    <button className="text-[12px] text-muted underline">{t.common.save}</button>
+                    </Select>
+                    <Button variant="secondary">{t.common.save}</Button>
                   </form>
                 ) : (
-                  <Badge tone={m.role === "owner" ? "brass" : "neutral"}>{t.team.roles[m.role]}</Badge>
+                  <Badge>{t.team.roles[m.role]}</Badge>
                 )}
                 {canEdit && (
                   <form action={removeMember}>
@@ -73,17 +69,16 @@ async function Team({ lang }: { lang: Locale }) {
             );
           })}
         </ul>
-      </Card>
+      </Panel>
 
       {isAdmin && (
-        <Card>
-          <div className="border-b border-line px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.08em] text-muted">{t.team.invitations}</div>
+        <Panel title={t.team.invitations}>
           {(invites ?? []).length === 0 ? (
-            <p className="px-6 py-5 text-[13px] text-muted">{t.team.none}</p>
+            <p className="px-3 py-2.5 text-[13px] text-muted">{t.team.none}</p>
           ) : (
             <ul>
               {(invites ?? []).map((i: Invitation) => (
-                <li key={i.id} className="flex flex-wrap items-center gap-3 border-b border-line px-6 py-3 last:border-0 text-[13.5px]">
+                <li key={i.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line px-3 py-2 last:border-0 text-[13px]">
                   <span className="flex-1">{i.email}</span>
                   <Badge>{t.team.roles[i.role]}</Badge>
                   <span className="text-[12px] text-muted">{t.team.expires} {fmt.format(new Date(i.expires_at))}</span>
@@ -92,7 +87,7 @@ async function Team({ lang }: { lang: Locale }) {
               ))}
             </ul>
           )}
-        </Card>
+        </Panel>
       )}
     </div>
   );
@@ -104,8 +99,7 @@ export default async function Page({ params }: PageProps<"/[lang]/app/settings/t
   const t = getAppDictionary(lang).team;
   return (
     <div>
-      <h1 className="font-display text-[34px] leading-tight">{t.title}</h1>
-      <p className="mb-8 mt-1 text-[14px] text-muted">{t.sub}</p>
+      <PageHeader title={t.title} sub={t.sub} />
       <Suspense fallback={<Skeleton className="h-96 w-full" />}><Team lang={lang} /></Suspense>
     </div>
   );

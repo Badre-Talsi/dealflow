@@ -15,7 +15,7 @@ type Props = {
 };
 
 /** Form bound to a server action: shows pending state and translated errors. */
-export function ActionForm({ action, errors, submit, children, className = "grid gap-5", resetOnOk, cancelHref, cancelLabel }: Props) {
+export function ActionForm({ action, errors, submit, children, className = "grid gap-4", resetOnOk, cancelHref, cancelLabel }: Props) {
   const [state, formAction, pending] = useActionState(action, null);
   const ref = useRef<HTMLFormElement>(null);
   useEffect(() => { if (resetOnOk && state?.ok) ref.current?.reset(); }, [state, resetOnOk]);

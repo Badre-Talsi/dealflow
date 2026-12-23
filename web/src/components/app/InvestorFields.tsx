@@ -1,7 +1,7 @@
 import type { ModuleDictionary } from "@/i18n/modules";
 import { COUNTRY_OPTIONS } from "@/i18n/modules";
 import { INVESTOR_TYPES, RELATIONSHIP } from "@/lib/forms";
-import { Card, Field, Input, Select } from "@/components/ui/primitives";
+import { Card, Field, Input, Select, Textarea } from "@/components/ui/primitives";
 
 export type InvestorRow = {
   name?: string; company?: string | null; investor_type?: string | null; country_code?: string | null; website?: string | null;
@@ -13,7 +13,7 @@ export function InvestorFields({ t, i = {} }: { t: ModuleDictionary; i?: Investo
   const f = t.investors.f;
   return (
     <>
-      <Card className="grid gap-4 p-6 sm:grid-cols-2">
+      <Card className="grid gap-x-4 gap-y-3 p-3 sm:grid-cols-2">
         <Field label={`${f.name} *`}><Input name="name" required maxLength={160} defaultValue={i.name} /></Field>
         <Field label={f.company}><Input name="company" maxLength={160} defaultValue={i.company ?? ""} /></Field>
         <Field label={f.type}><Select name="investor_type" defaultValue={i.investor_type ?? "family_office"}>{INVESTOR_TYPES.map((x) => <option key={x} value={x}>{t.investorType[x]}</option>)}</Select></Field>
@@ -26,7 +26,7 @@ export function InvestorFields({ t, i = {} }: { t: ModuleDictionary; i?: Investo
         <Field label={f.followup}><Input name="next_follow_up_at" type="date" defaultValue={i.next_follow_up_at?.slice(0, 10) ?? ""} /></Field>
         <div className="sm:col-span-2"><Field label={f.source}><Input name="source" maxLength={160} defaultValue={i.source ?? ""} placeholder="SIMA 2026, LinkedIn, referido…" /></Field></div>
         <div className="sm:col-span-2"><Field label={f.notes}>
-          <textarea name="internal_notes" rows={3} maxLength={4000} defaultValue={i.internal_notes ?? ""} className="w-full rounded-md border border-line bg-white px-3 py-2 text-[14px] outline-none focus:border-ink-600" />
+          <Textarea name="internal_notes" rows={3} maxLength={4000} defaultValue={i.internal_notes ?? ""} />
         </Field></div>
       </Card>
       <p className="text-[12px] text-muted">{t.investors.gdpr}</p>

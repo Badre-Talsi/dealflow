@@ -8,7 +8,7 @@ export function AcceptInvite({ label, invalid, action }: { label: string; invali
   return (
     <form action={formAction} className="grid gap-3">
       {state?.error && <Alert>{invalid}</Alert>}
-      <Button type="submit" disabled={pending} className="py-2.5">{pending ? "…" : label}</Button>
+      <Button type="submit" disabled={pending}>{pending ? "…" : label}</Button>
     </form>
   );
 }

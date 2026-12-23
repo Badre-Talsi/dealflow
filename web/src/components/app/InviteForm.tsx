@@ -13,7 +13,7 @@ export function InviteForm({ t, generic, action }: { t: AppDictionary["team"]; g
       {state?.link && (
         <Alert tone="info">
           {t.copyLink}
-          <input readOnly value={state.link} onFocus={(e) => e.currentTarget.select()} className="mt-2 w-full rounded border border-line bg-white px-2 py-1.5 font-mono text-[12px]" />
+          <input readOnly value={state.link} onFocus={(e) => e.currentTarget.select()} className="mt-1.5 h-8 w-full rounded-md border border-field bg-white px-2 text-[12px] text-ink-900" />
         </Alert>
       )}
       <div className="grid gap-3 sm:grid-cols-[1fr_160px_auto] sm:items-end">

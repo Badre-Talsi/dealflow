@@ -5,8 +5,8 @@ import { hasLocale, type Locale } from "@/i18n/config";
 import { getModuleDictionary } from "@/i18n/modules";
 import { requireOrg } from "@/lib/session";
 import { day } from "@/lib/format";
-import { Badge, Card, Input, Skeleton } from "@/components/ui/primitives";
-import { PageHeader, primaryLink, td, th } from "@/components/app/PageHeader";
+import { Badge, Button, Card, Input, Skeleton } from "@/components/ui/primitives";
+import { PageHeader, primaryLink, secondaryLink, td, th, tr } from "@/components/app/PageHeader";
 
 async function List({ lang, searchParams }: { lang: Locale; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const t = getModuleDictionary(lang);
@@ -19,20 +19,20 @@ async function List({ lang, searchParams }: { lang: Locale; searchParams: Promis
   const rows = data ?? [];
   return (
     <>
-      <form className="mb-4 flex gap-2" role="search">
+      <form className="mb-3 flex gap-2" role="search">
         <Input name="q" defaultValue={q} placeholder={t.common.search} className="max-w-[300px]" />
-        <button className="rounded-md border border-line bg-white px-3 text-[13px] hover:border-ink-600">{t.common.filter}</button>
+        <Button variant="secondary">{t.common.filter}</Button>
       </form>
       {rows.length === 0 ? (
-        <Card className="p-10 text-center"><p className="text-[14px] text-muted">{q ? "0" : t.investors.empty}</p>
+        <Card className="p-8 text-center"><p className="text-muted">{q ? "0" : t.investors.empty}</p>
           {!q && <Link href={`/${lang}/app/investors/new`} className={`${primaryLink} mt-4`}>{t.investors.newTitle}</Link>}</Card>
       ) : (
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[640px]">
-            <thead className="border-b border-line"><tr>{Object.values(t.investors.cols).map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+            <thead><tr>{Object.values(t.investors.cols).map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id} className="border-b border-line last:border-0 hover:bg-mist/50">
+                <tr key={r.id} className={`${tr} hover:bg-mist`}>
                   <td className={td}><Link href={`/${lang}/app/investors/${r.id}`} className="font-medium hover:underline">{r.name}</Link>{r.company && <div className="text-[12px] text-muted">{r.company}</div>}</td>
                   <td className={td}>{t.investorType[r.investor_type ?? "other"] ?? r.investor_type}</td>
                   <td className={td}>{r.country_code ?? "—"}</td>
@@ -54,7 +54,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[lang]/
   const t = getModuleDictionary(lang);
   return (
     <div>
-      <PageHeader title={t.investors.title} sub={t.investors.sub} action={<div className="flex flex-wrap gap-2"><Link href={`/${lang}/app/investors/import`} className="inline-flex items-center gap-2 rounded-md border border-line bg-white px-3.5 py-2 text-[13.5px] font-medium transition hover:border-ink-600">↑ {t.importer.cta}</Link><Link href={`/${lang}/app/investors/new`} className={primaryLink}>+ {t.investors.newTitle}</Link></div>} />
+      <PageHeader title={t.investors.title} sub={t.investors.sub} action={<div className="flex flex-wrap gap-2"><Link href={`/${lang}/app/investors/import`} className={secondaryLink}>↑ {t.importer.cta}</Link><Link href={`/${lang}/app/investors/new`} className={primaryLink}>+ {t.investors.newTitle}</Link></div>} />
       <Suspense fallback={<Skeleton className="h-72 w-full" />}><List lang={lang} searchParams={searchParams} /></Suspense>
     </div>
   );

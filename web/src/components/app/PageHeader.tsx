@@ -1,14 +1,15 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { buttonClass } from "@/components/ui/primitives";
 
-export function PageHeader({ title, sub, action, back }: { title: string; sub?: string; action?: ReactNode; back?: { href: string; label: string } }) {
+export function PageHeader({ title, sub, action, back }: { title: string; sub?: ReactNode; action?: ReactNode; back?: { href: string; label: string } }) {
   return (
-    <div className="mb-7">
-      {back && <Link href={back.href} className="mb-3 inline-block text-[13px] text-muted hover:text-ink-900">← {back.label}</Link>}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-[34px] leading-tight">{title}</h1>
-          {sub && <p className="mt-1 text-[14px] text-muted">{sub}</p>}
+    <div className="mb-4">
+      {back && <Link href={back.href} className="mb-1 inline-block text-[12px] text-muted hover:text-ink-900">← {back.label}</Link>}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+        <div className="min-w-0">
+          <h1 className="break-words">{title}</h1>
+          {sub && <p className="text-[13px] text-muted">{sub}</p>}
         </div>
         {action}
       </div>
@@ -16,11 +17,10 @@ export function PageHeader({ title, sub, action, back }: { title: string; sub?: 
   );
 }
 
-export const primaryLink = "inline-flex items-center gap-2 rounded-md bg-ink-900 px-3.5 py-2 text-[13.5px] font-medium text-paper transition hover:bg-ink-700";
-export const th = "px-4 py-2.5 text-left text-[11.5px] font-medium uppercase tracking-[0.06em] text-muted";
-export const td = "px-4 py-3 text-[13.5px]";
-
-/** Small extruded "PDF" chip used in document lists. */
-export function PdfIcon({ className = "" }: { className?: string }) {
-  return <span className={`pdf-chip ${className}`} aria-hidden="true"><span>PDF</span></span>;
-}
+export const primaryLink = buttonClass("primary");
+export const secondaryLink = buttonClass("secondary");
+export const quietLink = "text-[12px] text-muted hover:text-ink-900 hover:underline";
+/* Tables: one line per row, 36 px; the first and last columns align with the panel title. */
+export const th = "h-8 whitespace-nowrap border-b border-rule px-3 text-left text-[12px] font-medium text-muted";
+export const td = "h-9 px-3 py-1.5 text-[13px]";
+export const tr = "border-b border-line last:border-0";

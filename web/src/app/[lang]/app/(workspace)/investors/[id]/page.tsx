@@ -6,24 +6,17 @@ import { COUNTRY_OPTIONS, getModuleDictionary } from "@/i18n/modules";
 import { requireOrg } from "@/lib/session";
 import { day, money } from "@/lib/format";
 import { CATEGORIES, CRITERIA_SOURCE, STRATEGIES } from "@/lib/forms";
-import { Badge, Card, Field, Input, Select, Skeleton } from "@/components/ui/primitives";
+import { Badge, Card, CheckOption, Field, Input, Panel, Select, Skeleton } from "@/components/ui/primitives";
 import { ActionForm, ConfirmButton } from "@/components/app/ActionForm";
-import { PageHeader, primaryLink } from "@/components/app/PageHeader";
+import { PageHeader, secondaryLink } from "@/components/app/PageHeader";
 import { addCriteria, deleteCriteria, deleteInvestor } from "../../module-actions";
 import { loadMatching } from "@/lib/match-data";
 import { MatchRow } from "@/components/app/MatchRow";
 
 const Checks = ({ legend, name, options }: { legend: string; name: string; options: [string, string][] }) => (
   <fieldset>
-  <legend className="mb-1.5 text-[12.5px] font-medium text-ink-800">{legend}</legend>
-  <div className="flex flex-wrap gap-1.5">
-    {options.map(([v, label]) => (
-      <label key={v} className="relative cursor-pointer">
-        <input type="checkbox" name={name} value={v} className="peer sr-only" />
-        <span className="inline-block rounded-full border border-line bg-white px-2.5 py-1 text-[12.5px] transition peer-checked:border-ink-900 peer-checked:bg-ink-900 peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-ink-600/30">{label}</span>
-      </label>
-    ))}
-  </div>
+    <legend className="mb-1 text-[12px] font-medium text-ink-800">{legend}</legend>
+    <div className="flex flex-wrap gap-1">{options.map(([v, label]) => <CheckOption key={v} name={name} value={v} label={label} />)}</div>
   </fieldset>
 );
 
@@ -40,33 +33,30 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
   ]);
   if (!i) notFound();
   const fits = (await loadMatching(lang)).pairs.filter((p) => p.investor_id === id).sort((x, y) => y.score - x.score);
-  const kv = (k: string, v: React.ReactNode) => <div><dt className="text-[11.5px] uppercase tracking-[0.06em] text-muted">{k}</dt><dd className="mt-1 break-words text-[14px]">{v || "—"}</dd></div>;
+  const kv = (k: string, v: React.ReactNode) => <div className="min-w-0"><dt className="text-[12px] text-muted">{k}</dt><dd className="break-words">{v || "—"}</dd></div>;
   const c = t.investors.c;
   return (
     <>
       <PageHeader title={i.name} sub={[i.company, t.investorType[i.investor_type ?? "other"]].filter(Boolean).join(" · ")}
         back={{ href: `/${lang}/app/investors`, label: t.investors.title }}
-        action={<Link href={`/${lang}/app/investors/${id}/edit`} className={primaryLink}>{t.common.edit}</Link>} />
-      <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
-        <div className="grid content-start gap-5">
-          <Card className="p-6">
-            <div className="mb-4"><Badge tone={i.relationship_status === "do_not_contact" ? "warning" : "neutral"}>{t.relationship[i.relationship_status]}</Badge></div>
-            <dl className="grid grid-cols-2 gap-5 sm:grid-cols-3">
+        action={<Link href={`/${lang}/app/investors/${id}/edit`} className={secondaryLink}>{t.common.edit}</Link>} />
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="grid min-w-0 gap-4">
+          <Card className="p-3">
+            <div className="mb-2"><Badge tone={i.relationship_status === "do_not_contact" ? "warning" : "neutral"}>{t.relationship[i.relationship_status]}</Badge></div>
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
               {kv(t.investors.f.contact, i.contact_person)}{kv(t.investors.f.email, i.email)}{kv(t.investors.f.phone, i.phone_e164)}
               {kv(t.investors.f.country, i.country_code)}{kv(t.investors.f.source, i.source)}{kv(t.investors.f.followup, day(i.next_follow_up_at, lang))}
             </dl>
-            {i.internal_notes && <p className="mt-5 whitespace-pre-wrap border-t border-line pt-4 text-[13.5px] text-muted">{i.internal_notes}</p>}
+            {i.internal_notes && <p className="mt-3 whitespace-pre-wrap border-t border-line pt-2.5 text-muted">{i.internal_notes}</p>}
           </Card>
-          <Card className="p-6">
-            <h2 className="text-[15px] font-medium">{t.investors.criteria}</h2>
-            {(criteria ?? []).length === 0 ? <p className="mt-3 text-[13.5px] text-muted">{t.investors.noCriteria}</p> : (
-              <ul className="mt-3 divide-y divide-line">
+          <Panel title={t.investors.criteria}>
+            {(criteria ?? []).length === 0 ? <p className="px-3 py-2.5 text-muted">{t.investors.noCriteria}</p> : (
+              <ul className="divide-y divide-line">
                 {criteria!.map((k) => (
-                  <li key={k.id} className="grid gap-2 py-3 text-[13.5px]">
-                    <div className="flex flex-wrap gap-1">
-                      {(k.categories as string[]).map((x) => <Badge key={x}>{t.categories[x]}</Badge>)}
-                      {(k.countries as string[]).map((x) => <Badge key={x}>{x}</Badge>)}
-                      {(k.strategies as string[]).map((x) => <Badge key={x}>{t.strategies[x] ?? x}</Badge>)}
+                  <li key={k.id} className="grid gap-0.5 px-3 py-2">
+                    <div className="font-medium">
+                      {[(k.categories as string[]).map((x) => t.categories[x]), k.countries as string[], (k.strategies as string[]).map((x) => t.strategies[x] ?? x)].map((g) => g.join(", ")).filter(Boolean).join(" · ")}
                     </div>
                     <div className="text-muted">
                       {c.min}: {money(k.min_ticket, lang)} · {c.max}: {money(k.max_ticket, lang)}
@@ -74,19 +64,18 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
                       {(k.regions as string[] | null)?.length ? <> · {c.regions}: {(k.regions as string[]).join(", ")}</> : null}
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[12px]"><Badge tone={k.source === "stated_by_investor" ? "verified" : "brass"}>{t.criteriaSource[k.source]}</Badge>{k.evidence && <span className="ml-2 text-muted">{k.evidence}</span>}</span>
+                      <span className="text-[12px]"><Badge >{t.criteriaSource[k.source]}</Badge>{k.evidence && <span className="ml-2 text-muted">{k.evidence}</span>}</span>
                       <form action={deleteCriteria}><input type="hidden" name="id" value={k.id} /><ConfirmButton label={t.common.delete} confirm={t.common.deleteConfirm} className="text-[12px]" /></form>
                     </div>
                   </li>
                 ))}
               </ul>
             )}
-          </Card>
-          <Card className="p-6">
-            <h2 className="text-[15px] font-medium">{t.matching.fitsTitle}</h2>
-            <p className="mt-1 text-[12.5px] text-muted">{t.matching.disclaimer}</p>
-            {i.relationship_status === "do_not_contact" ? <p className="mt-3 text-[13.5px] text-muted">{t.matching.doNotContact}</p>
-              : fits.length === 0 ? <p className="mt-3 text-[13.5px] text-muted">{(criteria ?? []).length ? t.matching.noFits : t.investors.noCriteria}</p> : (
+          </Panel>
+          <Panel title={t.matching.fitsTitle}>
+            <p className="px-3 pt-2 text-[12px] text-muted">{t.matching.disclaimer}</p>
+            {i.relationship_status === "do_not_contact" ? <p className="px-3 py-2.5 text-muted">{t.matching.doNotContact}</p>
+              : fits.length === 0 ? <p className="px-3 py-2.5 text-muted">{(criteria ?? []).length ? t.matching.noFits : t.investors.noCriteria}</p> : (
               <ul className="divide-y divide-line">
                 {fits.slice(0, 8).map((p) => (
                   <MatchRow key={p.asset.id} score={p.score} title={p.asset.name} sub={`${p.asset.reference} · ${money(p.asset.asking_price, lang)}`}
@@ -94,12 +83,11 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
                 ))}
               </ul>
             )}
-          </Card>
+          </Panel>
           {isAdmin && <form action={deleteInvestor.bind(null, lang)} className="px-1"><input type="hidden" name="id" value={id} /><ConfirmButton label={t.common.delete} confirm={t.common.deleteConfirm} /></form>}
         </div>
-        <Card className="h-fit p-6">
-          <h2 className="mb-4 text-[15px] font-medium">{t.investors.addCriteria}</h2>
-          <ActionForm action={addCriteria.bind(null, org.id, id)} errors={t.common.errors} submit={t.investors.addCriteria} className="grid gap-4" resetOnOk>
+        <Panel title={t.investors.addCriteria}><div className="p-3">
+          <ActionForm action={addCriteria.bind(null, org.id, id)} errors={t.common.errors} submit={t.investors.addCriteria} className="grid gap-3" resetOnOk>
             <Checks legend={c.categories} name="categories" options={CATEGORIES.map((x) => [x, t.categories[x]])} />
             <Checks legend={c.countries} name="countries" options={COUNTRY_OPTIONS} />
             <div className="grid grid-cols-2 gap-3">
@@ -117,7 +105,7 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
             </Select></Field>
             <Field label={c.evidence} hint={c.evidenceHint}><Input name="evidence" maxLength={300} /></Field>
           </ActionForm>
-        </Card>
+        </div></Panel>
       </div>
     </>
   );

@@ -5,6 +5,7 @@ import { normalizeSheet } from "@/lib/investor-import";
 import type { ImportResult } from "@/app/[lang]/app/(workspace)/investors/import/actions";
 import { getModuleDictionary, type ModuleDictionary } from "@/i18n/modules";
 import type { Locale } from "@/i18n/config";
+import { Button, buttonClass, Card, Figures } from "@/components/ui/primitives";
 
 type T = ModuleDictionary["importer"];
 type Cats = Record<string, string>;
@@ -85,78 +86,69 @@ export function InvestorImport({ lang, importAction }: {
 
   if (result?.ok) {
     return (
-      <div className="rounded-2xl border border-verified/40 bg-white p-8 text-center" role="status">
-        <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-full bg-verified text-[22px] text-white">✓</div>
-        <p className="text-[17px] font-medium">{result.created ? t.done(result.created, result.withCriteria) : t.nothingNew}</p>
-        {(result.duplicates > 0 || result.invalid > 0) && <p className="mt-1 text-[13.5px] text-muted">{t.skipped(result.duplicates, result.invalid)}</p>}
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <Link href={`/${lang}/app/matching`} className="rounded-md bg-ink-900 px-4 py-2 text-[13.5px] font-medium text-paper hover:bg-ink-700">{t.viewMatching}</Link>
-          <Link href={`/${lang}/app/investors`} className="rounded-md border border-line bg-white px-4 py-2 text-[13.5px] hover:border-ink-600">{t.viewInvestors}</Link>
-          <button type="button" onClick={() => { setFile(null); setResult(null); }} className="px-3 py-2 text-[13px] text-muted underline">{t.restart}</button>
+      <div className="rounded-md border border-line bg-white p-5" role="status">
+        <p className="flex items-center gap-2 text-[18px] font-semibold"><span className="h-2 w-2 rounded-full bg-verified" aria-hidden="true" />{result.created ? t.done(result.created, result.withCriteria) : t.nothingNew}</p>
+        {(result.duplicates > 0 || result.invalid > 0) && <p className="text-muted">{t.skipped(result.duplicates, result.invalid)}</p>}
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={`/${lang}/app/matching`} className={buttonClass()}>{t.viewMatching}</Link>
+          <Link href={`/${lang}/app/investors`} className={buttonClass("secondary")}>{t.viewInvestors}</Link>
+          <Button type="button" variant="ghost" onClick={() => { setFile(null); setResult(null); }}>{t.restart}</Button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="grid gap-5">
-      <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
+    <div className="grid gap-4">
+      <div className="grid gap-4 lg:grid-cols-[320px_1fr]">
         <div
           onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
           onDrop={(e) => { e.preventDefault(); setOver(false); void load(e.dataTransfer.files[0]); }}
-          className={`drop3d relative flex items-center overflow-hidden rounded-2xl border bg-ink-950 px-8 py-8 text-paper transition ${over ? "is-over border-brass" : "border-line-dark"}`}
+          className={`flex items-center rounded-md border border-dashed bg-white p-5 transition ${over ? "border-ink-800 bg-mist" : "border-field"}`}
         >
-          <div className="ledger-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-          <div className="relative flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
-            <div className="doc-stack" aria-hidden="true"><span /><span /><span><b style={{ background: "#2f8f6b" }}>XLSX</b><i /><i /><i /></span></div>
-            <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-brass">{t.step2}</p>
-              <p className="mt-1 font-display text-[26px] leading-tight">{t.drop}</p>
-              <button type="button" onClick={() => input.current?.click()} className="mt-1 text-[13.5px] font-medium text-brass underline-offset-4 hover:underline">{t.browse}</button>
-              <p className="mt-3 text-[11.5px] text-muted-dark">{busy ? t.reading : t.hint}</p>
-            </div>
+          <div>
+            <p className="font-semibold">{t.step2}</p>
+            <p>{t.drop}</p>
+            <p className="mb-2 text-[12px] text-muted">{busy ? t.reading : t.hint}</p>
+            <Button type="button" variant="secondary" onClick={() => input.current?.click()}>{t.browse}</Button>
           </div>
           <input ref={input} type="file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="sr-only" aria-label={t.drop}
             onChange={(e) => { void load(e.currentTarget.files?.[0]); e.currentTarget.value = ""; }} />
         </div>
-        <div className="rounded-2xl border border-line bg-white p-5">
-          <p className="text-[12px] font-medium uppercase tracking-[0.06em] text-muted">{t.step1}</p>
-          <p className="mt-2 text-[13px] leading-6 text-muted">{t.step1Body}</p>
-          <a href={`/plantillas/${lang === "es" ? "inversores-lacrion.xlsx" : "investors-lacrion.xlsx"}`} download className="mt-4 inline-flex items-center gap-2 rounded-md border border-line px-3 py-2 text-[13px] font-medium hover:border-ink-600">↓ {t.template}</a>
-        </div>
+        <Card className="order-first p-3">
+          <p className="font-semibold">{t.step1}</p>
+          <p className="mb-2 text-[12px] text-muted">{t.step1Body}</p>
+          <a href={`/plantillas/${lang === "es" ? "inversores-lacrion.xlsx" : "investors-lacrion.xlsx"}`} download className={buttonClass("secondary")}>↓ {t.template}</a>
+        </Card>
       </div>
 
-      {fileErr && <p role="alert" className="rounded-lg border border-danger/40 bg-danger/5 px-4 py-3 text-[13.5px] text-danger">{t.badFile}</p>}
+      {fileErr && <p role="alert" className="rounded-md border border-danger/40 bg-white px-3 py-2 text-danger">{t.badFile}</p>}
 
       {sheet && file && (
-        <section className="rounded-2xl border border-line bg-white p-6" data-testid="import-preview">
+        <section className="rounded-md border border-line bg-white p-3" data-testid="import-preview">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-[15px] font-medium">{t.step3}</h2>
-            <span className="text-[12.5px] text-muted">{t.file}: <b className="font-medium text-ink-900">{file.name}</b> · {sheet.total} {t.rows}</span>
+            <h2 className="text-[13px] font-semibold">{t.step3}</h2>
+            <span className="text-[12px] text-muted">{t.file}: <b className="font-medium text-ink-900">{file.name}</b> · {sheet.total} {t.rows}</span>
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {([[t.counts.ready, ready.length, "text-verified"], [t.counts.criteria, withCriteria, "text-ink-900"], [t.counts.errors, errors, errors ? "text-danger" : "text-ink-900"], [t.counts.duplicates, dups, "text-ink-900"]] as const).map(([k, v, c]) => (
-              <div key={k} className="rounded-xl border border-line p-3">
-                <div className="text-[11px] uppercase tracking-[0.06em] text-muted">{k}</div>
-                <div className={`mt-1 text-[24px] font-medium tabular-nums ${c}`}>{v}</div>
-              </div>
-            ))}
-          </div>
-          {sheet.map.name === undefined && <p role="alert" className="mt-4 text-[13.5px] text-danger">{t.noName}</p>}
-          {sheet.unknown.length > 0 && <p className="mt-4 text-[12.5px] text-muted">{t.unknownCols} {sheet.unknown.join(", ")}</p>}
-          {sheet.truncated && <p className="mt-2 text-[12.5px] text-warning">{t.truncated}</p>}
+          <div className="mt-3"><Figures items={[
+            { label: t.counts.ready, value: ready.length }, { label: t.counts.criteria, value: withCriteria },
+            { label: t.counts.errors, value: <span className={errors ? "text-danger" : ""}>{errors}</span> }, { label: t.counts.duplicates, value: dups },
+          ]} /></div>
+          {sheet.map.name === undefined && <p role="alert" className="mt-4 text-[13px] text-danger">{t.noName}</p>}
+          {sheet.unknown.length > 0 && <p className="mt-4 text-[12px] text-muted">{t.unknownCols} {sheet.unknown.join(", ")}</p>}
+          {sheet.truncated && <p className="mt-2 text-[12px] text-warning">{t.truncated}</p>}
 
-          <div className="mt-4 max-h-[440px] overflow-auto rounded-lg border border-line">
-            <table className="w-full min-w-[720px] text-[12.5px]">
+          <div className="mt-3 max-h-[440px] overflow-auto rounded-md border border-line">
+            <table className="w-full min-w-[720px] text-[12px]">
               <thead className="sticky top-0 bg-mist"><tr>
-                {[t.cols.line, t.cols.investor, t.cols.criteria, t.cols.status].map((h) => <th key={h} className="px-3 py-2 text-left text-[11px] font-medium uppercase tracking-[0.06em] text-muted">{h}</th>)}
+                {[t.cols.line, t.cols.investor, t.cols.criteria, t.cols.status].map((h) => <th key={h} className="h-8 px-3 text-left font-medium text-muted">{h}</th>)}
               </tr></thead>
               <tbody>
                 {sheet.results.slice(0, PREVIEW).map((r) => {
                   const c = r.row?.criteria;
                   return (
-                    <tr key={r.line} className={`border-t border-line align-top ${!r.row ? "bg-danger/5" : r.duplicate ? "bg-mist/60" : ""}`} data-testid="import-row">
-                      <td className="px-3 py-2 font-mono text-muted">{r.line}</td>
+                    <tr key={r.line} className={`border-t border-line align-top ${!r.row ? "" : r.duplicate ? "bg-mist" : ""}`} data-testid="import-row">
+                      <td className="px-3 py-2 tabular-nums text-muted">{r.line}</td>
                       <td className="px-3 py-2">
                         <div className="font-medium">{r.row?.investor.name ?? r.label ?? "—"}</div>
                         {r.row && <div className="text-muted">{[r.row.investor.company, r.row.investor.email].filter(Boolean).join(" · ")}</div>}
@@ -183,17 +175,16 @@ export function InvestorImport({ lang, importAction }: {
           </div>
           {sheet.results.length > PREVIEW && <p className="mt-2 text-[12px] text-muted">{t.showing(PREVIEW, sheet.results.length)}</p>}
 
-          <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-lg bg-mist/60 p-4 text-[13px] leading-5">
-            <input type="checkbox" checked={lawful} onChange={(e) => setLawful(e.target.checked)} className="mt-0.5 h-4 w-4 accent-ink-900" />
+          <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-md border border-line p-3">
+            <input type="checkbox" checked={lawful} onChange={(e) => setLawful(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-ink-800" />
             <span>{t.lawful}<span className="mt-1 block text-[12px] text-muted">{t.legalNote}</span></span>
           </label>
-          {result && !result.ok && <p role="alert" className="mt-3 text-[13.5px] text-danger">{t.err[result.error]}{result.error === "limit" && result.room !== undefined ? ` ${t.room(result.room)}` : ""}</p>}
+          {result && !result.ok && <p role="alert" className="mt-3 text-[13px] text-danger">{t.err[result.error]}{result.error === "limit" && result.room !== undefined ? ` ${t.room(result.room)}` : ""}</p>}
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <button type="button" onClick={submit} disabled={!lawful || pending || ready.length === 0}
-              className="rounded-md bg-ink-900 px-4 py-2.5 text-[13.5px] font-medium text-paper transition hover:bg-ink-700 disabled:cursor-not-allowed disabled:opacity-50">
+            <Button type="button" onClick={submit} disabled={!lawful || pending || ready.length === 0}>
               {pending ? t.importing : t.submit(ready.length)}
-            </button>
-            <button type="button" onClick={() => setFile(null)} className="text-[13px] text-muted underline">{t.restart}</button>
+            </Button>
+            <Button type="button" variant="ghost" onClick={() => setFile(null)}>{t.restart}</Button>
           </div>
         </section>
       )}

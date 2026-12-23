@@ -1,11 +1,10 @@
 "use client";
 import Link from "next/link";
-import { useActionState, useEffect, startTransition } from "react";
+import { useActionState, startTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import type { AuthState } from "@/app/[lang]/(auth)/actions";
 import type { AppDictionary } from "@/i18n/app";
 import { Alert, Button, Field, Input } from "@/components/ui/primitives";
-import { vaultSignal } from "@/components/app/VaultStage";
 
 type Mode = "login" | "signup" | "reset" | "update";
 type Props = {
@@ -22,8 +21,6 @@ export function AuthForm({ mode, lang, t, action }: Props) {
   const linkError = search.get("error") === "link";
   const copy = { login: t.login, signup: t.signup, reset: t.reset, update: t.update }[mode];
   const q = next ? `?next=${encodeURIComponent(next)}` : "";
-  // Let the 3D vault react: bolts slide back in when the attempt fails.
-  useEffect(() => { if (state?.error) vaultSignal("lock"); }, [state]);
 
   if (state?.message === "checkEmail") return <Alert tone="success">{t.signup.checkEmail}</Alert>;
   if (state?.message === "sent") return (
@@ -32,19 +29,17 @@ export function AuthForm({ mode, lang, t, action }: Props) {
 
   return (
     <div>
-      <h1 className="font-display text-[38px] leading-tight">{copy.title}</h1>
-      {"sub" in copy && <p className="mt-2 text-[14px] text-muted">{copy.sub}</p>}
+      <h1>{copy.title}</h1>
+      {"sub" in copy && <p className="text-[13px] text-muted">{copy.sub}</p>}
       <form
         action={formAction}
-        onInput={() => vaultSignal("key")}
         onSubmit={(e) => {
           // Submit manually so the fields keep their values if sign-in fails (React resets form actions).
           e.preventDefault();
-          vaultSignal("unlock");
           const fd = new FormData(e.currentTarget);
           startTransition(() => formAction(fd));
         }}
-        className="mt-8 grid gap-4"
+        className="mt-5 grid gap-3"
       >
         <input type="hidden" name="next" value={next} />
         {linkError && <Alert>{t.errors.link}</Alert>}
@@ -56,9 +51,9 @@ export function AuthForm({ mode, lang, t, action }: Props) {
             <Input name="password" type="password" required minLength={mode === "login" ? 1 : 10} autoComplete={mode === "login" ? "current-password" : "new-password"} />
           </Field>
         )}
-        <Button type="submit" disabled={pending} className="mt-2 py-2.5">{pending ? "…" : copy.submit}</Button>
+        <Button type="submit" disabled={pending} className="mt-1">{pending ? "…" : copy.submit}</Button>
       </form>
-      <div className="mt-6 space-y-2 text-[13px] text-muted">
+      <div className="mt-4 space-y-1 text-[13px] text-muted">
         {mode === "login" && (<>
           <p><Link className="underline hover:text-ink-900" href={`/${lang}/reset-password`}>{t.login.forgot}</Link></p>
           <p>{t.login.noAccount} <Link className="font-medium text-ink-900 underline" href={`/${lang}/signup${q}`}>{t.login.signupLink}</Link></p>

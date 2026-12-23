@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { AppDictionary } from "@/i18n/app";
-import { Logo } from "@/components/marketing/Logo";
+import { LogoMark } from "@/components/marketing/Logo";
 
 type Item = { key: keyof AppDictionary["nav"]; href?: string; icon: string };
 const items: Item[] = [
@@ -18,33 +18,34 @@ const items: Item[] = [
 ];
 
 function Icon({ d }: { d: string }) {
-  return <svg viewBox="0 0 24 24" className="h-[17px] w-[17px] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
+  return <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 }
 
 export function Sidebar({ lang, t }: { lang: string; t: AppDictionary["nav"] }) {
   const path = usePathname();
   const base = `/${lang}/app`;
   const link = (active: boolean) =>
-    `relative flex items-center gap-2.5 rounded-md px-2.5 py-[8px] text-[13.5px] transition ${active ? "bg-ink-800 font-medium text-paper ring-1 ring-line-dark before:absolute before:-left-3 before:top-1.5 before:h-[calc(100%-12px)] before:w-[3px] before:rounded-r before:bg-brass [&_svg]:text-brass" : "text-muted-dark hover:bg-ink-900 hover:text-paper"}`;
+    `flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition ${active ? "bg-line-dark font-medium text-white [&_svg]:text-gold" : "text-muted-dark hover:bg-line-dark hover:text-white"}`;
   return (
-    <aside className="sticky top-0 hidden h-screen w-[236px] shrink-0 flex-col border-r border-line-dark bg-ink-950 px-3 py-4 text-paper lg:flex">
-      <Link href={base} className="mb-7 px-2 pt-1" aria-label="Lacrion"><Logo inverted /></Link>
+    <aside className="on-navy sticky top-0 hidden h-screen w-[212px] shrink-0 flex-col overflow-y-auto bg-ink-950 px-2 py-2.5 lg:flex">
+      <Link href={base} className="mb-2.5 flex h-8 w-fit items-center gap-2 rounded-md px-1.5 text-[18px] font-semibold text-white" aria-label="Lacrion"><LogoMark inverted className="h-6 w-6" />Lacrion</Link>
       <nav className="grid gap-0.5">
-        {items.map((it) =>
-          it.href !== undefined ? (
-            <Link key={it.key} href={`${base}${it.href ? "/" + it.href : ""}`} className={link(it.href ? path.startsWith(`${base}/${it.href}`) : path === base)}>
+        {items.filter((it) => it.href !== undefined).map((it) => {
+          const active = it.href ? path.startsWith(`${base}/${it.href}`) : path === base;
+          return (
+            <Link key={it.key} href={`${base}${it.href ? "/" + it.href : ""}`} className={link(active)} aria-current={active ? "page" : undefined}>
               <Icon d={it.icon} />{t[it.key]}
             </Link>
-          ) : (
-            <span key={it.key} className="flex cursor-default items-center gap-2.5 rounded-md px-2.5 py-[8px] text-[13.5px] text-muted-dark/50" aria-disabled="true">
-              <Icon d={it.icon} />{t[it.key]}
-              <span className="ml-auto rounded border border-line-dark px-1.5 py-px text-[9.5px] uppercase tracking-wide">{t.soon}</span>
-            </span>
-          ),
-        )}
+          );
+        })}
       </nav>
-      <div className="mt-auto grid gap-0.5 border-t border-line-dark pt-3">
-        <Link href={`${base}/settings/team`} className={link(path.startsWith(`${base}/settings`))}>
+      <div className="mt-3 grid gap-0.5 border-t border-line-dark pt-3">
+        {items.filter((it) => it.href === undefined).map((it) => (
+          <span key={it.key} className="flex h-8 cursor-default items-center gap-2.5 px-2.5 text-[12px] text-[#7f8ca0]" aria-disabled="true">
+            <Icon d={it.icon} />{t[it.key]}<span className="ml-auto">{t.soon}</span>
+          </span>
+        ))}
+        <Link href={`${base}/settings/team`} className={link(path.startsWith(`${base}/settings`))} aria-current={path.startsWith(`${base}/settings`) ? "page" : undefined}>
           <Icon d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
           {t.team}
         </Link>
@@ -63,9 +64,9 @@ export function MobileNav({ lang, t }: { lang: string; t: AppDictionary["nav"] }
     { href: `${base}/settings/team`, label: t.team, active: path.startsWith(`${base}/settings`) },
   ];
   return (
-    <nav className="flex gap-1 overflow-x-auto border-b border-line-dark bg-ink-950 px-4 py-2 lg:hidden">
+    <nav className="on-navy flex gap-0.5 overflow-x-auto bg-ink-950 px-3 py-1.5 lg:hidden">
       {links.map((l) => (
-        <Link key={l.href} href={l.href} className={`whitespace-nowrap rounded-md px-3 py-1.5 text-[13px] ${l.active ? "bg-ink-800 font-medium text-paper ring-1 ring-brass/50" : "text-muted-dark"}`}>{l.label}</Link>
+        <Link key={l.href} href={l.href} aria-current={l.active ? "page" : undefined} className={`flex h-9 items-center whitespace-nowrap rounded-md px-3 text-[13px] ${l.active ? "bg-line-dark font-medium text-white underline decoration-gold decoration-2 underline-offset-[6px]" : "text-muted-dark"}`}>{l.label}</Link>
       ))}
     </nav>
   );
