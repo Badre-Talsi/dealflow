@@ -50,7 +50,7 @@ export function visibleNames(nodes: Placed<Item & { name: string }>[], size: num
   ];
   const shown = new Set<string>();
   for (const p of nodes) {
-    const w = Math.min(160, p.name.length * 6.6) / 2 + 2, y = p.y < 0 ? p.y - size / 2 - 22 : p.y + size / 2 + 4;
+    const w = Math.min(230, p.name.length * 6.1) / 2 + 2, y = p.y < 0 ? p.y - size / 2 - 22 : p.y + size / 2 + 4;
     const box = { x0: p.x - w, y0: y, x1: p.x + w, y1: y + 18 };
     if (box.x0 < -width / 2 || box.x1 > width / 2 || taken.some((b) => hit(b, box))) continue;
     taken.push(box); shown.add(p.id);

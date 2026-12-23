@@ -119,7 +119,7 @@ export function MatchMap({ lang, t, hidden, assets, asset, nodes, total, deals, 
                           style={{ left: n.x, top: n.y, width: hit, height: hit }}>
                           {on && <span aria-hidden="true" className="absolute -inset-1.5 rounded-md border-2 border-brass" />}
                           {n.score}
-                          {named && <span aria-hidden="true" className={`pointer-events-none absolute left-1/2 max-w-[160px] -translate-x-1/2 truncate whitespace-nowrap bg-white/90 px-0.5 font-medium leading-4 text-ink-900 ${n.y < 0 ? "bottom-full mb-1.5" : "top-full mt-1.5"}`}>{n.name}</span>}
+                          {named && <span aria-hidden="true" className={`pointer-events-none absolute left-1/2 max-w-[230px] -translate-x-1/2 truncate whitespace-nowrap bg-white/90 px-0.5 font-medium leading-4 text-ink-900 ${n.y < 0 ? "bottom-full mb-1.5" : "top-full mt-1.5"}`}>{n.name}</span>}
                         </button>
                       );
                     })}
