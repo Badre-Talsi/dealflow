@@ -7,12 +7,14 @@ import { requireOrg } from "@/lib/session";
 import { money } from "@/lib/format";
 import { Button, Card, Field, Figures, Input, Panel, Select, Skeleton } from "@/components/ui/primitives";
 import { ActionForm } from "@/components/app/ActionForm";
+import { Spotlight } from "@/components/app/Spotlight";
 import { PageHeader } from "@/components/app/PageHeader";
 import { createDeal, moveDeal } from "../module-actions";
 
 type Stage = { id: string; name: Record<string, string>; position: number; kind: string };
 
-async function Board({ lang }: { lang: Locale }) {
+async function Board({ lang, searchParams }: { lang: Locale; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const focus = (await searchParams).deal; // set when arriving from the matching map
   const t = getModuleDictionary(lang);
   const { supabase, org } = await requireOrg(lang);
   const [{ data: stages }, { data: deals }, { data: assets }] = await Promise.all([
@@ -46,7 +48,8 @@ async function Board({ lang }: { lang: Locale }) {
                   {col.map((d) => {
                     const asset = (Array.isArray(d.asset) ? d.asset[0] : d.asset) as { id: string; name: string } | null;
                     return (
-                      <Card key={d.id} className="min-w-0 p-2.5">
+                      <Card key={d.id} className={d.id === focus ? "min-w-0 !border-brass p-2.5" : "min-w-0 p-2.5"}>
+                        {d.id === focus && <><span id="deal-focus" className="mb-1 block text-[12px] font-medium text-warning">{t.pipeline.opened}</span><Spotlight id="deal-focus" /></>}
                         <div className="text-[13px] font-medium">{d.title}</div>
                         {asset && <Link href={`/${lang}/app/assets/${asset.id}`} className="text-[12px] text-muted hover:underline">{asset.name}</Link>}
                         <div className="text-[13px] tabular-nums">{money(d.deal_value, lang, d.currency)}</div>
@@ -81,14 +84,14 @@ async function Board({ lang }: { lang: Locale }) {
   );
 }
 
-export default async function Page({ params }: PageProps<"/[lang]/app/pipeline">) {
+export default async function Page({ params, searchParams }: PageProps<"/[lang]/app/pipeline">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = getModuleDictionary(lang);
   return (
     <div>
       <PageHeader title={t.pipeline.title} sub={t.pipeline.sub} />
-      <Suspense fallback={<Skeleton className="h-96 w-full" />}><Board lang={lang} /></Suspense>
+      <Suspense fallback={<Skeleton className="h-96 w-full" />}><Board lang={lang} searchParams={searchParams} /></Suspense>
     </div>
   );
 }

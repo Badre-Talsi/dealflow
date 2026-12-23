@@ -129,7 +129,7 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
                 })}
               </ul>
             )}
-            {!canWrite ? (deals ?? []).length === 0 && <p className={empty}>—</p> : <div className="border-t border-line p-3">
+            {!canWrite ? (deals ?? []).length === 0 && <p className={empty}>—</p> : <div id="operacion" className="scroll-mt-16 border-t border-line p-3">
               <p className="mb-2 font-medium">{t.assets.createDeal}</p>
               <ActionForm action={createDeal.bind(null, lang, org.id)} errors={t.common.errors} submit={t.pipeline.newDeal} className="grid gap-3">
                 <input type="hidden" name="asset_id" value={id} />

@@ -80,7 +80,7 @@ const es = {
     c: { categories: "Tipos de activo", countries: "Países", min: "Ticket mínimo (€)", max: "Ticket máximo (€)", strategies: "Estrategias", source: "Origen del criterio", evidence: "Evidencia", evidenceHint: "P. ej. «Email del 2 nov. 2026» o «Reunión en SIMA».", minYield: "Rentabilidad mínima (%)", regions: "Regiones preferidas", regionsHint: "Separadas por comas. P. ej. «Andalucía, Madrid»." },
     gdpr: "Base jurídica: interés legítimo (contacto profesional B2B). Respeta siempre su derecho de oposición.",
   },
-  pipeline: {
+  pipeline: { opened: "Abierta desde Cruce",
     title: "Pipeline", sub: "Operaciones en curso por fase.", empty: "Sin operaciones.", newDeal: "Nueva operación",
     f: { title: "Nombre de la operación", asset: "Activo", value: "Valor estimado (€)", commission: "Honorarios (%)", close: "Cierre previsto" },
     move: "Mover", total: "Valor en pipeline", fees: "Honorarios previstos",
@@ -110,6 +110,12 @@ const es = {
     viewInvestors: "Ver inversores", viewMatching: "Ver el cruce",
   },
   matching: {
+    map: {
+      tab: "Mapa", asset: "Activo", fits: "Encaja", near: "Casi encaja", hint: "Más cerca = más puntuación. El ángulo no significa nada.", none: "Ningún inversor encaja con los criterios registrados.",
+      hidden: "Se muestran los {shown} con más puntuación; faltan {left}.", noWebgl: "Este navegador no puede mostrar el mapa. La lista tiene la misma información.", toList: "Ver la lista", loading: "Cargando mapa…",
+      why: "Por qué encaja", whyNear: "Por qué casi encaja", of100: "sobre 100", group: "Inversores, de mayor a menor puntuación",
+      deal: "Operación de este activo", deals: "Operaciones de este activo", noDeal: "Este activo no tiene ninguna operación en el pipeline.", openDeal: "Abrir operación", createDeal: "Crear operación", openInvestor: "Ver ficha del inversor",
+    },
     title: "Cruce de inversores", sub: "Qué inversores de tu CRM encajan con cada activo en venta, y por qué. Solo usa los criterios que has registrado.",
     byAsset: "Por activo", byInvestor: "Por inversor", found: (n: number) => `${n} ${n === 1 ? "cruce encontrado" : "cruces encontrados"}`,
     stats: { assets: "Activos en venta", withCriteria: "Inversores con criterios", pairs: "Cruces encontrados", near: "Casi encajan" },
@@ -248,7 +254,7 @@ const en: ModuleDictionary = {
     c: { categories: "Asset types", countries: "Countries", min: "Minimum ticket (€)", max: "Maximum ticket (€)", strategies: "Strategies", source: "Source of criteria", evidence: "Evidence", evidenceHint: "E.g. “Email of 2 Nov 2026” or “Meeting at MIPIM”.", minYield: "Minimum yield (%)", regions: "Preferred regions", regionsHint: "Comma-separated. E.g. “Andalusia, Madrid”." },
     gdpr: "Legal basis: legitimate interest (B2B professional contact). Always respect their right to object.",
   },
-  pipeline: {
+  pipeline: { opened: "Opened from matching",
     title: "Pipeline", sub: "Deals in progress by stage.", empty: "No deals.", newDeal: "New deal",
     f: { title: "Deal name", asset: "Asset", value: "Estimated value (€)", commission: "Fee (%)", close: "Expected close" },
     move: "Move", total: "Pipeline value", fees: "Expected fees",
@@ -278,6 +284,12 @@ const en: ModuleDictionary = {
     viewInvestors: "View investors", viewMatching: "View matching",
   },
   matching: {
+    map: {
+      tab: "Map", asset: "Asset", fits: "Fits", near: "Near match", hint: "Closer = higher score. The angle has no meaning.", none: "No investor fits the recorded criteria.",
+      hidden: "Showing the {shown} highest scores; {left} more not shown.", noWebgl: "This browser cannot display the map. The list has the same information.", toList: "See the list", loading: "Loading map…",
+      why: "Why it fits", whyNear: "Why it nearly fits", of100: "out of 100", group: "Investors, highest score first",
+      deal: "Deal for this asset", deals: "Deals for this asset", noDeal: "This asset has no deal in the pipeline.", openDeal: "Open deal", createDeal: "Create deal", openInvestor: "Open investor record",
+    },
     title: "Investor matching", sub: "Which investors in your CRM fit each asset on the market, and why. Only criteria you have recorded are used.",
     byAsset: "By asset", byInvestor: "By investor", found: (n: number) => `${n} ${n === 1 ? "match" : "matches"} found`,
     stats: { assets: "Assets on the market", withCriteria: "Investors with criteria", pairs: "Matches found", near: "Near matches" },

@@ -8,17 +8,19 @@ import { loadMatching } from "@/lib/match-data";
 import { Badge, buttonClass, Card, Figures, Skeleton } from "@/components/ui/primitives";
 import { PageHeader } from "@/components/app/PageHeader";
 import { MatchRow } from "@/components/app/MatchRow";
+import { MapView } from "./MapView";
 
 async function Matching({ lang, searchParams }: { lang: Locale; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const t = getModuleDictionary(lang);
   const mt = t.matching;
-  const view = (await searchParams).view === "investor" ? "investor" : "asset";
+  const q = await searchParams;
+  const view = q.view === "investor" || q.view === "map" ? q.view : "asset";
   const d = await loadMatching(lang);
   const cats = t.categories;
   const srcBadge = (s: string) => <Badge>{t.criteriaSource[s]}</Badge>;
   const stats = ([[mt.stats.assets, d.assets.length], [mt.stats.withCriteria, d.withCriteria], [mt.stats.pairs, d.pairs.length], [mt.stats.near, d.nearPairs.length]] as [string, number][]).map(([label, value]) => ({ label, value }));
   const tab = (v: string, label: string) => (
-    <Link href={`/${lang}/app/matching${v === "investor" ? "?view=investor" : ""}`} aria-current={view === v ? "page" : undefined}
+    <Link href={`/${lang}/app/matching${v === "asset" ? "" : `?view=${v}`}`} aria-current={view === v ? "page" : undefined}
       className={buttonClass(view === v ? "primary" : "secondary")}>{label}</Link>
   );
 
@@ -37,12 +39,13 @@ async function Matching({ lang, searchParams }: { lang: Locale; searchParams: Pr
         </div>
       )}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <div className="flex gap-1">{tab("asset", mt.byAsset)}{tab("investor", mt.byInvestor)}</div>
+        <div className="flex gap-1">{tab("asset", mt.byAsset)}{tab("investor", mt.byInvestor)}{tab("map", mt.map.tab)}</div>
         <p className="text-[12px] text-muted">{mt.disclaimer}{d.blocked > 0 ? ` ${mt.doNotContact}` : ""}</p>
       </div>
 
       {d.assets.length === 0 ? <Card className="mt-4 p-8 text-center text-muted">{mt.noAssets}</Card>
         : d.withCriteria === 0 ? <Card className="mt-4 p-8 text-center text-muted">{mt.noInvestors}</Card>
+        : view === "map" ? <MapView lang={lang} data={d} assetId={typeof q.asset === "string" ? q.asset : undefined} />
         : view === "asset" ? (
           <div className="mt-4 grid gap-3">
             {d.byAsset.map(({ asset: a, good, near }) => (

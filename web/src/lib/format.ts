@@ -5,7 +5,9 @@ export function money(v: number | string | null | undefined, lang: string, curre
   if (!Number.isFinite(n)) return "—";
   const compact = Math.abs(n) >= 1_000_000;
   return new Intl.NumberFormat(lang === "es" ? "es-ES" : "en-GB", {
-    style: "currency", currency, notation: compact ? "compact" : "standard", maximumFractionDigits: compact ? 1 : 0,
+    style: "currency", currency, notation: compact ? "compact" : "standard",
+    // Both limits are explicit: without the minimum, the server writes "5,0 M €" and the browser "5 M €".
+    minimumFractionDigits: compact ? 1 : 0, maximumFractionDigits: compact ? 1 : 0,
   }).format(n);
 }
 export const pct = (v: number | string | null | undefined, lang: string) =>
