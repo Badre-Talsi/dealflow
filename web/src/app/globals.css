@@ -324,4 +324,11 @@ canvas[data-webgl="off"] ~ .canvas-still { opacity: 1; }
 .app .on-navy :focus-visible { outline-color: var(--color-gold); }
 /* iOS zooms the page when a field's text is under 16 px. */
 @media (max-width: 639px) { .app :is(input:not([type="checkbox"]), select, textarea) { font-size: 16px; min-height: 40px; } }
+/* Asset: internal → shareable. The confidential layer, already empty, lifts towards the reader and vanishes. */
+.app .blank { display: inline-block; width: min(180px, 70%); height: .8em; border-radius: 2px; background: var(--color-field); vertical-align: middle; }
+.app .peeling { overflow-x: clip; perspective: 900px; pointer-events: none; }
+.app .peeling [data-layer] { animation: layer-off 240ms ease-in forwards; }
+.app .peeling [data-rest] { animation: rest-off 240ms ease-in forwards; }
+@keyframes layer-off { to { transform: translateY(-28px) translateZ(240px) rotateX(-10deg); opacity: 0; } }
+@keyframes rest-off { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .app *, .app *::before, .app *::after { animation: none !important; transition: none !important; } }

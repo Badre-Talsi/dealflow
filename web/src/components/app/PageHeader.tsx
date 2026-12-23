@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { buttonClass } from "@/components/ui/primitives";
 
-export function PageHeader({ title, sub, action, back }: { title: string; sub?: ReactNode; action?: ReactNode; back?: { href: string; label: string } }) {
+export function PageHeader({ title, sub, action, back }: { title: ReactNode; sub?: ReactNode; action?: ReactNode; back?: { href: string; label: string } }) {
   return (
     <div className="mb-4">
       {back && <Link href={back.href} className="mb-1 inline-block text-[12px] text-muted hover:text-ink-900">← {back.label}</Link>}

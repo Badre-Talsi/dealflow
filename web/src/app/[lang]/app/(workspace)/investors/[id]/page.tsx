@@ -78,7 +78,7 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
               : fits.length === 0 ? <p className="px-3 py-2.5 text-muted">{(criteria ?? []).length ? t.matching.noFits : t.investors.noCriteria}</p> : (
               <ul className="divide-y divide-line">
                 {fits.slice(0, 8).map((p) => (
-                  <MatchRow key={p.asset.id} score={p.score} title={p.asset.name} sub={`${p.asset.reference} · ${money(p.asset.asking_price, lang)}`}
+                  <MatchRow narrow key={p.asset.id} score={p.score} title={p.asset.name} sub={`${p.asset.reference} · ${money(p.asset.asking_price, lang)}`}
                     href={`/${lang}/app/assets/${p.asset.id}`} reasons={p.reasons} lang={lang} cats={t.categories} strat={t.strategies} />
                 ))}
               </ul>

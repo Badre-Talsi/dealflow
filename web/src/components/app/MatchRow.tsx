@@ -19,9 +19,9 @@ export function Reasons({ reasons, lang, cats, strat, className = "lg:grid-cols-
 }
 
 /** One investor ↔ asset pair with its score and plain-language reasons. */
-export function MatchRow({ score, title, href, sub, badges, reasons, lang, cats, strat }: {
+export function MatchRow({ score, title, href, sub, badges, reasons, lang, cats, strat, narrow }: {
   score: number; title: string; href: string; sub?: string | null; badges?: React.ReactNode;
-  reasons: MatchReason[]; lang: string; cats: Record<string, string>; strat?: Record<string, string>;
+  reasons: MatchReason[]; lang: string; cats: Record<string, string>; strat?: Record<string, string>; narrow?: boolean;
 }) {
   return (
     <li className="flex gap-3 px-3 py-2" data-testid="match-row">
@@ -32,7 +32,7 @@ export function MatchRow({ score, title, href, sub, badges, reasons, lang, cats,
           {sub && <span className="text-[12px] text-muted">{sub}</span>}
           {badges}
         </div>
-        <Reasons reasons={reasons} lang={lang} cats={cats} strat={strat} />
+        <Reasons reasons={reasons} lang={lang} cats={cats} strat={strat} className={narrow ? "" : undefined} />
       </div>
     </li>
   );

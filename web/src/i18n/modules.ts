@@ -122,6 +122,15 @@ const es = {
     disclaimer: "Encaje según criterios registrados en tu CRM. No significa que el inversor haya mostrado interés por este activo.",
     source: "Origen del criterio", topTitle: "Mejores cruces", viewAll: "Ver el cruce completo",
   },
+  share: {
+    internal: "Interna", shareable: "Compartible", tab: "Vista compartible", teamOnly: "Solo para tu equipo", facts: "Datos del activo", notes: "Notas internas",
+    preview: "Vista previa para tu equipo: todavía no hay enlace para enviarla fuera.",
+    title: (category: string, place: string) => `${category} en ${place}`,
+    f: { price: "Precio orientativo", yield: "Rentabilidad", units: "Habitaciones / unidades", surface: "Superficie" },
+    under: "Menos de", profile: "Perfil del activo", type: "Tipo", area: "Zona", strategy: "Estrategia",
+    note: "Las cifras son tramos orientativos. La identidad del activo, la propiedad y la ubicación exacta no forman parte de esta vista.",
+    notFound: "Este activo no existe o no pertenece a tu organización.",
+  },
   documents: {
     title: "Documentos", sub: "Dosieres, teasers, cuentas y contratos que recibes, guardados en el almacén privado de tu organización.",
     drop: "Arrastra aquí tus PDF", or: "o", browse: "Elegir archivos", hint: "Solo PDF · máx. 50 MB por archivo · se guardan en la UE (Irlanda)",
@@ -280,6 +289,15 @@ const en: ModuleDictionary = {
     why: "Why", score: "Fit", investor: "Investor", doNotContact: "Marked “Do not contact”: not shown as a recommendation.",
     disclaimer: "Fit based on criteria recorded in your CRM. It does not mean the investor has shown interest in this asset.",
     source: "Source of criteria", topTitle: "Top matches", viewAll: "See full matching",
+  },
+  share: {
+    internal: "Internal", shareable: "Shareable", tab: "Shareable view", teamOnly: "For your team only", facts: "Asset details", notes: "Internal notes",
+    preview: "Preview for your team: there is no link to send it outside yet.",
+    title: (category: string, place: string) => `${category} in ${place}`,
+    f: { price: "Indicative price", yield: "Yield", units: "Keys / units", surface: "Floor area" },
+    under: "Under", profile: "Asset profile", type: "Type", area: "Area", strategy: "Strategy",
+    note: "Figures are indicative ranges. The asset's identity, its ownership and its exact location are not part of this view.",
+    notFound: "This asset does not exist or does not belong to your organisation.",
   },
   documents: {
     title: "Documents", sub: "Dossiers, teasers, accounts and contracts you receive, stored in your organisation's private vault.",
