@@ -10,6 +10,8 @@ import { hasLocale } from "@/i18n/config";
  * everything on the server before the file is registered:
  * path shape and organisation, that the object really exists, its size and type,
  * and it stamps the uploader from the verified session, never from the browser.
+ * Since migration 0007 the database stamps author and date itself and does not let
+ * anyone change them, the fingerprint or the file afterwards.
  */
 const MAX_PDF_BYTES = 50 * 1024 * 1024;
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
@@ -24,8 +26,8 @@ export async function registerDocument(input: RegisterInput): Promise<RegisterRe
 
   const m = new RegExp(`^${org.id}/(${UUID})/([A-Za-z0-9._-]{1,120}\\.pdf)$`).exec(input.path);
   const name = String(input.name ?? "").trim().slice(0, 200);
-  const sha = /^[0-9a-f]{64}$/.test(input.sha256) ? input.sha256 : null;
-  if (!m || !name || !Number.isInteger(input.size) || input.size <= 0 || input.size > MAX_PDF_BYTES) return { ok: false, error: "invalid" };
+  // Without a fingerprint the document could never be checked later, so it is not registered.
+  if (!m || !/^[0-9a-f]{64}$/.test(input.sha256) || !name || !Number.isInteger(input.size) || input.size <= 0 || input.size > MAX_PDF_BYTES) return { ok: false, error: "invalid" };
 
   // The object must exist in this organisation's folder, with the declared size and type.
   const { data: listed, error: listErr } = await supabase.storage.from("documents").list(`${org.id}/${m[1]}`, { limit: 5 });
@@ -43,7 +45,7 @@ export async function registerDocument(input: RegisterInput): Promise<RegisterRe
 
   const { error } = await supabase.from("documents").insert({
     org_id: org.id, asset_id: assetId, name, storage_path: input.path,
-    mime_type: "application/pdf", size_bytes: input.size, sha256: sha, uploaded_by: userId,
+    mime_type: "application/pdf", size_bytes: input.size, sha256: input.sha256, uploaded_by: userId,
   });
   if (error) return { ok: false, error: error.code === "42501" ? "forbidden" : "generic" };
   refresh();

@@ -3,7 +3,7 @@ import type { Locale } from "./config";
 const en = {
   auth: {
     sideTitle: "Confidential until you decide otherwise.",
-    sideBody: "Mandates, investors, blind teasers and deal rooms in one workspace — with an audit trail for every disclosure.",
+    sideBody: "Assets, mandates, investors and documents in one workspace, with access according to each person’s role.",
     email: "Work email",
     password: "Password",
     passwordHint: "At least 10 characters.",
@@ -94,7 +94,7 @@ export type AppDictionary = typeof en;
 const es: AppDictionary = {
   auth: {
     sideTitle: "Confidencial hasta que tú decidas lo contrario.",
-    sideBody: "Mandatos, inversores, teasers ciegos y deal rooms en un único espacio — con trazabilidad de cada información compartida.",
+    sideBody: "Activos, mandatos, inversores y documentos en un único espacio, con acceso según el rol de cada persona.",
     email: "Email profesional",
     password: "Contraseña",
     passwordHint: "Mínimo 10 caracteres.",

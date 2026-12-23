@@ -105,7 +105,7 @@ const es = {
     sections: [
       { h: "Aislamiento entre clientes", p: "Cada registro pertenece a una organización. La propia base de datos comprueba esa pertenencia en cada lectura y escritura mediante seguridad a nivel de fila (RLS), de modo que un fallo en la pantalla no abre datos ajenos. Lo verificamos con pruebas automáticas que intentan cruzar esa frontera." },
       { h: "Capa confidencial del activo", p: "El propietario, la dirección exacta y las notas reservadas se guardan en una tabla distinta de la ficha comercial. Solo la leen los administradores y las personas asignadas a ese activo." },
-      { h: "Documentos", p: "Los PDF se guardan en un almacén privado, sin direcciones públicas. Cada apertura genera un enlace que caduca a los 60 segundos. De cada archivo se conserva su huella SHA-256, que permite comprobar que no se ha alterado." },
+      { h: "Documentos", p: "Los PDF se guardan en un almacén privado, sin direcciones públicas. Cada apertura genera un enlace que caduca a los 60 segundos. De cada archivo se conserva su huella SHA-256, con la que se puede comprobar si el PDF guardado es idéntico al que se registró." },
       { h: "Registro de cambios", p: "Las altas, los cambios y las bajas quedan anotados con autor, fecha y campos afectados. Nadie puede editar ni borrar ese registro desde la aplicación, y nunca guarda los valores, para que no se convierta en otra vía de fuga." },
       { h: "Acceso del equipo", p: "Hay cuatro roles: propietario, administrador, miembro y lector. Las invitaciones son personales y caducan a los siete días." },
       { h: "Cifrado", p: "Las conexiones viajan cifradas con HTTPS. El proveedor de base de datos cifra la información almacenada con AES-256, según su documentación pública." },
@@ -240,7 +240,7 @@ const en: SiteCopy = {
     sections: [
       { h: "Isolation between clients", p: "Every record belongs to one organisation. The database itself checks that on every read and write through row-level security (RLS), so a fault on screen does not open someone else's data. We verify it with automated tests that try to cross that boundary." },
       { h: "Confidential asset layer", p: "The owner, the exact address and reserved notes are stored in a separate table from the commercial file. Only administrators and the people assigned to that asset can read it." },
-      { h: "Documents", p: "PDFs are kept in private storage with no public addresses. Each opening creates a link that expires after 60 seconds. Every file keeps its SHA-256 fingerprint, which shows whether it has been altered." },
+      { h: "Documents", p: "PDFs are kept in private storage with no public addresses. Each opening creates a link that expires after 60 seconds. Every file keeps its SHA-256 fingerprint, which lets you check whether the stored PDF is identical to the one that was registered." },
       { h: "Change log", p: "Creations, changes and deletions are recorded with author, date and the fields affected. Nobody can edit or delete that log from the application, and it never stores the values, so it cannot become another leak." },
       { h: "Team access", p: "There are four roles: owner, administrator, member and viewer. Invitations are personal and expire after seven days." },
       { h: "Encryption", p: "Connections are encrypted with HTTPS. The database provider encrypts stored data with AES-256, according to its public documentation." },
