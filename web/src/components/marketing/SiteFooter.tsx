@@ -15,14 +15,14 @@ export function SiteFooter({ lang }: { lang: Locale }) {
     </div>
   );
   return (
-    <footer className="bg-ink-950 text-paper">
-      <div className="mx-auto max-w-[1320px] px-5 pb-8 pt-20 sm:px-8">
+    <footer className="bg-ink-900 text-paper">
+      <div className="mx-auto max-w-[1240px] px-5 pb-8 pt-20 sm:px-8">
         <div className="grid gap-12 md:grid-cols-[1.7fr_1fr_1fr_1fr]">
           <div>
             <Logo inverted />
-            <p className="mt-6 max-w-[14em] font-display text-[30px] leading-[1.1]">{s.footer.tagline}</p>
+            <p className="mt-6 max-w-[14em] text-[22px] font-semibold leading-[1.2]">{s.footer.tagline}</p>
           </div>
-          {col(s.footer.product, [[`${home}#product`, s.nav.product], [`${home}#process`, s.nav.process], [`${home}#pricing`, s.nav.pricing], [`${home}/login`, s.nav.signIn]])}
+          {col(s.footer.product, [[`${home}#product`, s.nav.product], [`${home}#pasaporte`, s.nav.passport], [`${home}#cruce`, s.nav.matching], [`${home}#process`, s.nav.process], [`${home}#pricing`, s.nav.pricing], [`${home}/login`, s.nav.signIn]])}
           {col(s.footer.company, [[`${home}/empresa`, s.nav.company], [`${home}/seguridad`, s.nav.security], [`${home}#demo`, s.nav.demo]])}
           {col(s.footer.legal, [[`${home}/legal/aviso-legal`, f.legal], [`${home}/legal/privacidad`, f.privacy], [`${home}/legal/condiciones`, f.terms], [`${home}/legal/cookies`, "Cookies"]])}
         </div>

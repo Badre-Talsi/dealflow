@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getAppDictionary } from "@/i18n/app";
 import { LogoMark } from "@/components/marketing/Logo";
+import { Seal } from "@/components/marketing/Seal";
 import { appRoot } from "@/lib/app-font";
 
 export default async function AuthLayout({ children, params }: LayoutProps<"/[lang]">) {
@@ -22,8 +23,8 @@ export default async function AuthLayout({ children, params }: LayoutProps<"/[la
         </p>
       </div>
       <aside className="hidden flex-col justify-end bg-ink-950 p-10 text-white lg:flex">
-        <img src="/media/vault.webp" alt="" className="my-auto w-full max-w-[460px] self-center" />
-        <p className="max-w-[460px] font-display text-[28px] leading-8">{t.sideTitle}</p>
+        <Seal className="my-auto max-w-[280px] self-center" />
+        <p className="max-w-[460px] text-[24px] font-semibold leading-8">{t.sideTitle}</p>
         <p className="mt-2 max-w-[460px] text-[13px] text-muted-dark">{t.sideBody}</p>
       </aside>
     </div>

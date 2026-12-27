@@ -117,7 +117,7 @@ export function MatchMap({ lang, t, hidden, assets, asset, nodes, total, deals, 
                           onClick={() => pick(n.id)} onMouseEnter={() => setOver(n.id)} onMouseLeave={() => setOver(null)} onFocus={() => setOver(n.id)} onBlur={() => setOver(null)}
                           className={`absolute grid -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-md text-[12px] font-semibold tabular-nums ${n.near ? "text-ink-900" : "text-white"} ${over === n.id ? "z-20" : on ? "z-10" : ""}`}
                           style={{ left: n.x, top: n.y, width: hit, height: hit }}>
-                          {on && <span aria-hidden="true" className="absolute -inset-1.5 rounded-md border-2 border-brass" />}
+                          {on && <span aria-hidden="true" className="absolute -inset-1.5 rounded-md border-2 border-ink-600" />}
                           {n.score}
                           {named && <span aria-hidden="true" className={`pointer-events-none absolute left-1/2 max-w-[230px] -translate-x-1/2 truncate whitespace-nowrap bg-white/90 px-0.5 font-medium leading-4 text-ink-900 ${n.y < 0 ? "bottom-full mb-1.5" : "top-full mt-1.5"}`}>{n.name}</span>}
                         </button>

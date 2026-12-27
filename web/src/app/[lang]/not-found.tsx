@@ -10,7 +10,7 @@ export default function NotFound() {
         <h1 className="h-hero">Este expediente no existe o ya no está disponible.</h1>
         <p className="lead mt-6 !text-muted-dark" lang="en">This file does not exist or is no longer available.</p>
         <div className="mt-10 flex flex-wrap gap-3">
-          <Link href="/es" className="btn btn-brass">Volver al inicio</Link>
+          <Link href="/es" className="btn btn-light">Volver al inicio</Link>
           <Link href="/en" className="btn btn-ghost" lang="en">Back to home</Link>
         </div>
       </div>

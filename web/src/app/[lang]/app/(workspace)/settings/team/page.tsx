@@ -24,7 +24,7 @@ async function Team({ lang }: { lang: Locale }) {
   const { data: invites } = isAdmin
     ? await supabase.from("invitations").select("id, email, role, expires_at").eq("org_id", org.id).is("accepted_at", null).is("revoked_at", null).gt("expires_at", new Date().toISOString()).order("created_at")
     : { data: [] };
-  const fmt = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short" });
+  const fmt = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", timeZone: "Europe/Madrid" });
 
   return (
     <div className="grid gap-4">

@@ -51,7 +51,7 @@ export default async function Page({ params }: PageProps<"/[lang]/legal/[doc]">)
             </Link>
           ))}
         </nav>
-        <h1 className="font-display text-[44px] leading-tight">{page.title}</h1>
+        <h1 className="h-display">{page.title}</h1>
         <p className="mt-2 text-[13px] text-muted">{L.updated}: {ENTITY.updated}</p>
         {isDraft() && <p className="mt-6 rounded-md border border-warning/30 bg-warning/10 px-4 py-3 text-[13px] text-ink-800">{L.draft}</p>}
         {page.intro && <p className="mt-8 text-[15.5px] leading-7 text-ink-800"><Text chunks={page.intro} pending={L.pending} /></p>}

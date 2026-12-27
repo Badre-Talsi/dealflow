@@ -25,7 +25,7 @@ export function Sidebar({ lang, t }: { lang: string; t: AppDictionary["nav"] }) 
   const path = usePathname();
   const base = `/${lang}/app`;
   const link = (active: boolean) =>
-    `flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition ${active ? "bg-line-dark font-medium text-white [&_svg]:text-gold" : "text-muted-dark hover:bg-line-dark hover:text-white"}`;
+    `flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition ${active ? "bg-line-dark font-medium text-white [&_svg]:text-sky" : "text-muted-dark hover:bg-line-dark hover:text-white"}`;
   return (
     <aside className="on-navy sticky top-0 hidden h-screen w-[212px] shrink-0 flex-col overflow-y-auto bg-ink-950 px-2 py-2.5 lg:flex">
       <Link href={base} className="mb-2.5 flex h-8 w-fit items-center gap-2 rounded-md px-1.5 text-[18px] font-semibold text-white" aria-label="Lacrion"><LogoMark inverted className="h-6 w-6" />Lacrion</Link>
@@ -66,7 +66,7 @@ export function MobileNav({ lang, t }: { lang: string; t: AppDictionary["nav"] }
   return (
     <nav className="on-navy flex gap-0.5 overflow-x-auto bg-ink-950 px-3 py-1.5 lg:hidden">
       {links.map((l) => (
-        <Link key={l.href} href={l.href} aria-current={l.active ? "page" : undefined} className={`flex h-9 items-center whitespace-nowrap rounded-md px-3 text-[13px] ${l.active ? "bg-line-dark font-medium text-white underline decoration-gold decoration-2 underline-offset-[6px]" : "text-muted-dark"}`}>{l.label}</Link>
+        <Link key={l.href} href={l.href} aria-current={l.active ? "page" : undefined} className={`flex h-9 items-center whitespace-nowrap rounded-md px-3 text-[13px] ${l.active ? "bg-line-dark font-medium text-white underline decoration-sky decoration-2 underline-offset-[6px]" : "text-muted-dark"}`}>{l.label}</Link>
       ))}
     </nav>
   );

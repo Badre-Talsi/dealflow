@@ -11,7 +11,7 @@ export function pageMeta(lang: Locale, path: string, title: string, description:
     metadataBase: new URL(SITE_URL),
     title, description,
     alternates: { canonical: `/${lang}${path}`, languages: { es: `/es${path}`, en: `/en${path}` } },
-    openGraph: { title, description, type: "website", siteName: "Lacrion", locale: lang === "es" ? "es_ES" : "en_GB", url: `/${lang}${path}`, images: [{ url: `/media/og-${lang}.jpg`, width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title, description, images: [`/media/og-${lang}.jpg`] },
+    openGraph: { title, description, type: "website", siteName: "Lacrion", locale: lang === "es" ? "es_ES" : "en_GB", url: `/${lang}${path}`, images: [{ url: `/media/share-${lang}.jpg`, width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title, description, images: [`/media/share-${lang}.jpg`] },
   };
 }

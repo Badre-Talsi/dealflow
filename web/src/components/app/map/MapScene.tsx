@@ -5,7 +5,7 @@ import { BufferGeometry, Float32BufferAttribute, type Group } from "three";
 import { radiusFor, RINGS, type Placed } from "@/lib/match-map";
 
 type Node = Placed<{ id: string; score: number; near: boolean }>;
-const INK = "#0b1628", INK_SIDE = "#1a2a42", GOLD = "#c29b5f", FIT = "#1e3a5f", FIT_SIDE = "#12233b", NEAR = "#4f5d70", RULE = "#d5dbe4", WHITE = "#ffffff";
+const INK = "#0b1628", INK_SIDE = "#1a2a42", MARK = "#9cc0ff", FIT = "#1e3a5f", FIT_SIDE = "#12233b", NEAR = "#4f5d70", RULE = "#d5dbe4", WHITE = "#ffffff";
 const SETTLE_MS = 220;
 
 /** Flat strips between two points, as one mesh: solid lines for fits, dashes for near matches. */
@@ -59,7 +59,7 @@ export default function MapScene({ nodes, size, scale, still, onReady, onFail }:
         ))}
         <Lines nodes={nodes.filter((n) => !n.near)} dashed={false} color={FIT} />
         <Lines nodes={nodes.filter((n) => n.near)} dashed color={NEAR} />
-        <mesh position-z={8}><boxGeometry args={[50, 50, 16]} /><meshBasicMaterial color={GOLD} /></mesh>
+        <mesh position-z={8}><boxGeometry args={[50, 50, 16]} /><meshBasicMaterial color={MARK} /></mesh>
         <mesh position-z={18}>
           <boxGeometry args={[47, 47, 36]} />
           {[0, 1, 2, 3, 4, 5].map((i) => <meshBasicMaterial key={i} attach={`material-${i}`} color={i === 4 ? INK : INK_SIDE} />)}

@@ -1,7 +1,6 @@
 "use client";
 import { useState, type FormEvent } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { vaultSignal } from "@/components/app/VaultStage";
 
 type Status = "idle" | "sending" | "ok" | "error" | "unavailable";
 
@@ -10,7 +9,6 @@ export function DemoForm({ t, lang }: { t: Dictionary["demo"]; lang: string }) {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    vaultSignal("unlock");
     setStatus("sending");
     const data = Object.fromEntries(new FormData(e.currentTarget));
     try {
@@ -25,15 +23,15 @@ export function DemoForm({ t, lang }: { t: Dictionary["demo"]; lang: string }) {
     }
   }
 
-  const field = "w-full rounded-md border border-line bg-white px-3 min-h-[46px] py-2.5 text-[16px] outline-none transition focus:border-ink-600 focus:ring-2 focus:ring-ink-600/15";
+  const field = "w-full rounded-[3px] border border-muted bg-white px-3 min-h-[46px] py-2.5 text-[16px] font-normal";
   if (status === "ok") return <p className="rounded-lg bg-verified/10 p-6 text-[17px] text-ink-900">{t.success}</p>;
 
   return (
-    <form onSubmit={onSubmit} onInput={() => vaultSignal("key")} className="grid gap-4 sm:grid-cols-2">
-      <label className="grid gap-1.5 text-[14.5px] text-ink-800">{t.name}<input required name="name" autoComplete="name" maxLength={120} className={field} /></label>
-      <label className="grid gap-1.5 text-[14.5px] text-ink-800">{t.email}<input required type="email" name="email" autoComplete="email" maxLength={200} className={field} /></label>
-      <label className="grid gap-1.5 text-[14.5px] text-ink-800">{t.company}<input required name="company" autoComplete="organization" maxLength={160} className={field} /></label>
-      <label className="grid gap-1.5 text-[14.5px] text-ink-800">{t.role}
+    <form onSubmit={onSubmit} className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[repeat(2,minmax(0,1fr))]">
+      <label className="grid content-start gap-1.5 [&>*]:min-w-0 text-[15px] font-semibold">{t.name}<input required name="name" autoComplete="name" maxLength={120} className={field} /></label>
+      <label className="grid content-start gap-1.5 [&>*]:min-w-0 text-[15px] font-semibold">{t.email}<input required type="email" name="email" autoComplete="email" maxLength={200} className={field} /></label>
+      <label className="grid content-start gap-1.5 [&>*]:min-w-0 text-[15px] font-semibold">{t.company}<input required name="company" autoComplete="organization" maxLength={160} className={field} /></label>
+      <label className="grid content-start gap-1.5 [&>*]:min-w-0 text-[15px] font-semibold">{t.role}
         <select name="role" className={field} defaultValue={t.roles[0]}>{t.roles.map((r) => <option key={r}>{r}</option>)}</select>
       </label>
       {/* Honeypot against bots */}

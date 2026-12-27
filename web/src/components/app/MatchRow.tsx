@@ -2,13 +2,13 @@ import Link from "next/link";
 import { explain } from "@/lib/match-explain";
 import type { MatchReason } from "@/lib/matching";
 
-/** Plain-language reasons in two aligned columns. Those that do not fit carry a gold "!". */
+/** Plain-language reasons in two aligned columns. Those that do not fit carry an amber "!". */
 export function Reasons({ reasons, lang, cats, strat, className = "lg:grid-cols-2" }: { reasons: MatchReason[]; lang: string; cats: Record<string, string>; strat?: Record<string, string>; className?: string }) {
   return (
     <ul className={`grid gap-x-6 gap-y-0.5 ${className}`}>
       {reasons.map((r, i) => (
         <li key={r.key + i} className="flex gap-1.5 text-[12px] leading-[18px] text-muted">
-          <svg viewBox="0 0 12 12" className={`mt-[3px] h-3 w-3 shrink-0 ${r.ok ? "text-verified" : "text-brass"}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 12 12" className={`mt-[3px] h-3 w-3 shrink-0 ${r.ok ? "text-verified" : "text-wax"}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d={r.ok ? "m2.5 6.4 2.3 2.3 4.7-5" : "M6 1.8v5M6 10v.1"} />
           </svg>
           <span>{explain(r, lang, cats, strat)}</span>

@@ -79,7 +79,7 @@ export function Figures({ items, className = "sm:grid-cols-4" }: { items: { labe
   );
 }
 
-const dot = { brass: "bg-brass", verified: "bg-verified", warning: "bg-brass", danger: "bg-danger" };
+const dot = { wax: "bg-wax", verified: "bg-verified", warning: "bg-warning", danger: "bg-danger" };
 /** Status in plain text; a dot is added only when the status means something to act on or to trust. */
 export function Badge({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | keyof typeof dot }) {
   return (

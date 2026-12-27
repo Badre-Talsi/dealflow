@@ -34,7 +34,7 @@ async function Matching({ lang, searchParams }: { lang: Locale; searchParams: Pr
       <Figures items={stats} />
       {d.withoutCriteria > 0 && (
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-md border border-line bg-white px-3 py-2">
-          <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brass" aria-hidden="true" />{mt.missing(d.withoutCriteria)}</span>
+          <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-warning" aria-hidden="true" />{mt.missing(d.withoutCriteria)}</span>
           <span className="flex gap-4"><Link href={`/${lang}/app/investors/import`} className="font-medium hover:underline">{t.importer.cta}</Link><Link href={`/${lang}/app/investors`} className="font-medium hover:underline">{mt.missingCta}</Link></span>
         </div>
       )}

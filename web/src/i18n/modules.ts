@@ -165,13 +165,21 @@ const es = {
     recent: "Documentos recientes", viewAll: "Ver todos", uploadCta: "Subir PDF",
   },
   dashboard: {
+    today: {
+      expired: (n: number) => n === 1 ? "Un mandato ha vencido." : `${n} mandatos han vencido.`,
+      soon: (n: number) => n === 1 ? "Un mandato vence en menos de 30 días." : `${n} mandatos vencen en menos de 30 días.`,
+      missing: (n: number) => n === 1 ? "Un activo está a la venta sin mandato." : `${n} activos están a la venta sin mandato.`,
+      calm: "Nada urgente hoy.", start: "Empieza por tu primer activo.", plain: "Hoy",
+      renew: (a: string) => `Renovar el mandato de ${a}`, register: (a: string) => `Registrar el mandato de ${a}`,
+      expiredOn: (r: string, d: string) => `${r}, venció el ${d}`, expiresOn: (r: string, d: string) => `${r}, vence el ${d}`, noMandate: "Está en comercialización sin mandato",
+      days: (n: number) => n === 0 ? "Hoy" : n === 1 ? "1 día" : `${n} días`, tagExpired: "Vencido", tagMissing: "Falta",
+      open: "Ver activo", add: "Registrar mandato", list: "Pendiente", more: (n: number) => `Ver ${n} más`,
+      calmBody: "Ningún mandato vence en los próximos 60 días y todos los activos en venta tienen el suyo.", viewer: "Tu rol no incluye los mandatos, así que aquí no aparecen sus vencimientos.",
+    },
     kpis: { assets: "Activos en comercialización", mandates: "Mandatos vigentes", expiring: "Mandatos por vencer", investors: "Inversores", deals: "Operaciones abiertas", pipeline: "Valor en pipeline" },
-    alertsTitle: "Mandatos que requieren atención", noAlerts: "Ningún mandato vence en los próximos 60 días.",
-    cols: { state: "Situación", stage: "Fase", count: "N.º", value: "Valor", compare: "Comparación", control: "Control", status: "Estado", reason: "Motivo principal" },
+    cols: { reason: "Motivo principal" },
     demo: { title: "Datos de demostración", body: "Carga activos, mandatos, inversores y operaciones ficticios para enseñar Lacrion a un cliente. Todo queda marcado como DEMO y se borra con un clic.", load: "Cargar datos de demostración", clear: "Borrar datos de demostración", loaded: "Datos de demostración cargados.", cleared: "Datos de demostración borrados.", exists: "Los datos de demostración ya están cargados.", forbidden: "Solo un administrador puede hacerlo.", generic: "No se ha podido completar. Inténtalo de nuevo.", confirm: "¿Borrar todos los datos marcados como DEMO?" },
-    pipelineTitle: "Pipeline por fase", pipelineEmpty: "Aún no hay operaciones abiertas.", pipelineCta: "Ver pipeline",
-    securityTitle: "Estado de seguridad",
-    security: { members: "Personas con acceso", isolation: "Aislamiento por organización", isolationOn: "Activo", region: "Región de los datos", regionValue: "UE · Irlanda", transport: "Conexión", transportValue: "Cifrada (HTTPS)" },
+    pipelineTitle: (v: string, n: number) => `${v} en ${n} ${n === 1 ? "operación abierta" : "operaciones abiertas"}`, pipelineEmpty: "Aún no hay operaciones abiertas.", pipelineCta: "Ver pipeline",
   },
 };
 
@@ -339,13 +347,21 @@ const en: ModuleDictionary = {
     recent: "Recent documents", viewAll: "View all", uploadCta: "Upload PDF",
   },
   dashboard: {
+    today: {
+      expired: (n: number) => n === 1 ? "One mandate has expired." : `${n} mandates have expired.`,
+      soon: (n: number) => n === 1 ? "One mandate expires within 30 days." : `${n} mandates expire within 30 days.`,
+      missing: (n: number) => n === 1 ? "One asset is on the market without a mandate." : `${n} assets are on the market without a mandate.`,
+      calm: "Nothing urgent today.", start: "Start with your first asset.", plain: "Today",
+      renew: (a: string) => `Renew the mandate for ${a}`, register: (a: string) => `Record the mandate for ${a}`,
+      expiredOn: (r: string, d: string) => `${r}, expired on ${d}`, expiresOn: (r: string, d: string) => `${r}, expires on ${d}`, noMandate: "On the market without a mandate",
+      days: (n: number) => n === 0 ? "Today" : n === 1 ? "1 day" : `${n} days`, tagExpired: "Expired", tagMissing: "Missing",
+      open: "Open asset", add: "Record mandate", list: "Pending", more: (n: number) => `See ${n} more`,
+      calmBody: "No mandate expires in the next 60 days and every asset on the market has one.", viewer: "Your role does not include mandates, so their expiries are not shown here.",
+    },
     kpis: { assets: "Assets on the market", mandates: "Current mandates", expiring: "Mandates expiring", investors: "Investors", deals: "Open deals", pipeline: "Pipeline value" },
-    alertsTitle: "Mandates needing attention", noAlerts: "No mandate expires in the next 60 days.",
-    cols: { state: "Status", stage: "Stage", count: "No.", value: "Value", compare: "Comparison", control: "Control", status: "Status", reason: "Main reason" },
+    cols: { reason: "Main reason" },
     demo: { title: "Demo data", body: "Load fictional assets, mandates, investors and deals to show Lacrion to a client. Everything is marked DEMO and is removed with one click.", load: "Load demo data", clear: "Remove demo data", loaded: "Demo data loaded.", cleared: "Demo data removed.", exists: "Demo data is already loaded.", forbidden: "Only an administrator can do this.", generic: "Could not complete. Please try again.", confirm: "Remove all records marked DEMO?" },
-    pipelineTitle: "Pipeline by stage", pipelineEmpty: "No open deals yet.", pipelineCta: "Open pipeline",
-    securityTitle: "Security status",
-    security: { members: "People with access", isolation: "Per-organisation isolation", isolationOn: "Active", region: "Data region", regionValue: "EU · Ireland", transport: "Connection", transportValue: "Encrypted (HTTPS)" },
+    pipelineTitle: (v: string, n: number) => `${v} in ${n} open ${n === 1 ? "deal" : "deals"}`, pipelineEmpty: "No open deals yet.", pipelineCta: "Open pipeline",
   },
 };
 

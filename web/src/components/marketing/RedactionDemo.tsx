@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { Tilt } from "./Tilt";
 
 type Props = { t: Dictionary["redaction"] };
 
@@ -13,9 +12,9 @@ function Segments({ parts, mode }: { parts: string[]; mode: "source" | "blind" }
         i % 2 === 0 ? (
           <span key={i}>{p}</span>
         ) : mode === "source" ? (
-          <mark key={i} className="rounded-sm bg-danger/10 px-0.5 text-danger underline decoration-danger/40 decoration-dotted underline-offset-4">{p}</mark>
+          <mark key={i} className="bg-wax-soft px-0.5 text-wax underline decoration-danger/40 decoration-dotted underline-offset-4">{p}</mark>
         ) : (
-          <mark key={i} className="rounded-sm bg-brass-soft px-0.5 text-ink-900">{p}</mark>
+          <mark key={i} className="rounded-sm bg-[#dfe6f1] px-0.5 text-ink-900">{p}</mark>
         ),
       )}
     </p>
@@ -26,17 +25,17 @@ export function RedactionDemo({ t }: Props) {
   const [mode, setMode] = useState<"source" | "blind">("source");
   const sevColor: Record<number, string> = { 0: "bg-danger", 1: "bg-danger", 2: "bg-danger", 3: "bg-warning", 4: "bg-muted" };
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_380px]">
-      <Tilt max={3} className="scan-doc rounded-xl border border-line bg-white p-5 shadow-[0_30px_80px_-40px_rgb(10_22_40/0.35)] sm:p-7">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="border-2 border-ink-900 bg-white p-5 sm:p-7">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div role="tablist" aria-label="Document version" className="inline-flex rounded-lg bg-mist p-1 text-[14.5px]">
+          <div role="group" className="inline-flex border-2 border-ink-900 text-[15px]">
             {(["source", "blind"] as const).map((m) => (
               <button
                 key={m}
-                role="tab"
-                aria-selected={mode === m}
+                type="button"
+                aria-pressed={mode === m}
                 onClick={() => setMode(m)}
-                className={`whitespace-nowrap rounded-md px-2.5 py-1.5 transition sm:px-3 ${mode === m ? "bg-white font-medium text-ink-900 shadow-sm" : "text-muted hover:text-ink-900"}`}
+                className={`min-h-11 px-2.5 py-1 sm:px-4 ${mode === m ? "bg-ink-900 font-semibold text-white" : "hover:bg-mist"}`}
               >
                 {m === "source" ? t.original : t.blind}
               </button>
@@ -47,9 +46,9 @@ export function RedactionDemo({ t }: Props) {
         <div key={mode} className="min-h-[120px] animate-[fadein_.4s_ease]">
           <Segments parts={mode === "source" ? t.sourceText[0] : t.blindText[0]} mode={mode} />
         </div>
-      </Tilt>
-      <aside className="rounded-xl border border-line bg-white p-5">
-        <div className="text-[16px] font-medium">{t.findingsTitle}</div>
+      </div>
+      <aside className="border border-line bg-white p-5">
+        <div className="text-[18px] font-semibold">{t.findingsTitle}</div>
         <ul className="mt-3 space-y-2.5">
           {t.findings.map((f, i) => (
             <li key={f.label} className="flex items-center gap-2.5 text-[15px]">
@@ -59,7 +58,7 @@ export function RedactionDemo({ t }: Props) {
             </li>
           ))}
         </ul>
-        <div className="mt-5 rounded-lg bg-mist p-3 text-[14px] leading-6 text-ink-800">
+        <div className="mt-5 bg-mist p-3 text-[14px] leading-6 text-ink-800">
           <span className="font-medium">{t.approval}</span>
         </div>
         <p className="mt-3 text-[13.5px] leading-5 text-muted">{t.disclaimer}</p>

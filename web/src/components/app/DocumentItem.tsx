@@ -85,7 +85,7 @@ export function DocumentItem({ doc, lang, t, remove }: { doc: DocumentInfo; lang
         {v && (
           <div className="border-t border-line px-3 py-2" data-testid="verdict" data-result={v.result}>
             <p className="flex items-center gap-1.5 font-medium">
-              <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${v.result === "match" ? "bg-verified" : v.result === "error" ? "bg-brass" : "bg-danger"}`} aria-hidden="true" />{t.verdict[v.result]}
+              <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${v.result === "match" ? "bg-verified" : v.result === "error" ? "bg-warning" : "bg-danger"}`} aria-hidden="true" />{t.verdict[v.result]}
             </p>
             <p className="text-[12px] text-muted">{t.verdictBody[v.result]} {t.checkedAt} <LocalTime iso={v.at} lang={lang} />.</p>
           </div>

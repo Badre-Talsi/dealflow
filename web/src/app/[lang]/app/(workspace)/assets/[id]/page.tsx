@@ -61,7 +61,7 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
         <p className="text-[12px] text-muted">{t.share.teamOnly}</p>
       </div>
 
-      <div data-layer className="mb-4 rounded-md border border-brass bg-white p-3">
+      <div data-layer className="mb-4 rounded-md border border-wax bg-white p-3">
         <h2 className="mb-1.5 flex items-center gap-2 font-semibold"><Lock />{t.assets.sections.confidential}</h2>
         {canSee ? (
           <dl className="grid gap-x-4 gap-y-2.5 sm:grid-cols-3">

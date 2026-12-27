@@ -9,7 +9,7 @@ const q = (sql) => execSync(`docker exec supabase_db_dealflow psql -U postgres -
   const submit = async () => {
     await p.goto('http://localhost:3100/es?r=' + Math.random() + '#demo');
     await p.fill('#demo input[name=name]', 'Lucía Prueba'); await p.fill('#demo input[name=email]', email);
-    await p.fill('#demo input[name=company]', 'Boutique Ficticia SL'); await p.click('#demo button');
+    await p.fill('#demo input[name=company]', 'Boutique Ficticia SL'); await p.selectOption('#demo select[name=role]', 'Broker hotelero'); await p.click('#demo button');
   };
   await submit();
   check('visitor sees confirmation', await p.getByText('Gracias. Te responderemos').waitFor({ timeout: 10000 }).then(() => true, () => false));

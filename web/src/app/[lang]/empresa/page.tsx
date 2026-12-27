@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SealStage } from "@/components/marketing/SealStage";
+import { Seal } from "@/components/marketing/Seal";
 import { SiteFooter } from "@/components/marketing/SiteFooter";
 import { SiteLink } from "@/components/marketing/SiteLink";
 import { SiteNav } from "@/components/marketing/SiteNav";
@@ -31,7 +31,7 @@ export default async function Page({ params }: PageProps<"/[lang]/empresa">) {
               <h1 className="h-hero">{t.title}</h1>
               <p className="lead mt-7 !text-paper/80">{t.intro}</p>
             </div>
-            <SealStage className="h-[320px] w-full sm:h-[420px] lg:h-[540px]" />
+            <Seal className="max-w-[200px] sm:max-w-[260px] lg:max-w-[340px] lg:justify-self-end" />
           </div>
         </section>
 
@@ -41,7 +41,7 @@ export default async function Page({ params }: PageProps<"/[lang]/empresa">) {
             <div className="divide-y divide-line">
               {t.principles.map((x) => (
                 <div key={x.h} className="py-8 first:pt-0 last:pb-0 lg:py-10">
-                  <h3 className="font-display text-[28px] leading-tight lg:text-[34px]">{x.h}</h3>
+                  <h3 className="text-[22px] font-semibold leading-tight lg:text-[26px]">{x.h}</h3>
                   <p className="mt-3 max-w-[36em] text-[17px] leading-8 text-ink-800">{x.p}</p>
                 </div>
               ))}
@@ -57,7 +57,7 @@ export default async function Page({ params }: PageProps<"/[lang]/empresa">) {
               <SiteLink href={`/${lang}#demo`} className="btn btn-dark mt-9">{t.ctaLink}</SiteLink>
             </div>
             <div>
-              <h2 className="text-[18px] font-medium">{t.entityTitle}</h2>
+              <h2 className="text-[18px] font-semibold">{t.entityTitle}</h2>
               <dl className="mt-5 border-t border-ink-900 text-[16px]">
                 {entity.map(([k, v]) => (
                   <div key={k} className="grid gap-1 border-b border-ink-900/10 py-4 sm:grid-cols-[9em_1fr]">

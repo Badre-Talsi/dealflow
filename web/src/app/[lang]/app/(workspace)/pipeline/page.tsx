@@ -48,7 +48,7 @@ async function Board({ lang, searchParams }: { lang: Locale; searchParams: Promi
                   {col.map((d) => {
                     const asset = (Array.isArray(d.asset) ? d.asset[0] : d.asset) as { id: string; name: string } | null;
                     return (
-                      <Card key={d.id} className={d.id === focus ? "min-w-0 !border-brass p-2.5" : "min-w-0 p-2.5"}>
+                      <Card key={d.id} className={d.id === focus ? "min-w-0 !border-ink-600 p-2.5" : "min-w-0 p-2.5"}>
                         {d.id === focus && <><span id="deal-focus" className="mb-1 block text-[12px] font-medium text-warning">{t.pipeline.opened}</span><Spotlight id="deal-focus" /></>}
                         <div className="text-[13px] font-medium">{d.title}</div>
                         {asset && <Link href={`/${lang}/app/assets/${asset.id}`} className="text-[12px] text-muted hover:underline">{asset.name}</Link>}
