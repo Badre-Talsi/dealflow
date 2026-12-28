@@ -18,6 +18,7 @@ async function home(b) {
   const m = p.getByTestId('sample-match'); check('matching explains a failed criterion', /Casi encaja/.test((await m.allInnerTexts()).join()) );
   const before = await m.first().innerText(); await p.getByRole('button', { name: /Castellana/ }).click(); check('another asset, other investors', await m.first().innerText() !== before);
   await p.getByRole('tab', { name: /Operaciones/ }).click(); check('screens change with the tab', await p.getByRole('tabpanel').getByRole('img').getAttribute('alt') === 'Tablero de operaciones por fase');
+  check('each plan and the box for groups lead to the form', await p.locator('.prices a[href="#demo"]').count() === 3 && /A medida/.test(await p.getByTestId('institutional').innerText()));
   const ids = await p.evaluate(() => [...document.querySelectorAll('a[href*="#"]')].map((a) => a.getAttribute('href').split('#')[1]).filter((id) => !document.getElementById(id)));
   check('every section link has its section', ids.length === 0, ids.join());
   await p.route('**/api/demo', (r) => { p.lead = r.request().postDataJSON(); r.fulfill({ json: { ok: true } }); });
@@ -69,6 +70,9 @@ async function today(b) {
   const ok = asset('A-OK'); mandate(ok, 'M-OK', 200); mandate(ok, 'M-VIEJO', -100);
   const sold = asset('A-VENDIDO', 'sold'); mandate(sold, 'M-VENDIDO', -5);
   await p.goto(`${APP}/es/app`); check('all in order: says so', (await h1()) === 'Nada urgente hoy.' && !(await p.locator('main').innerText()).includes('M-VIEJO'));
+  const paused = asset('A-PAUSA', 'on_hold'), draft = asset('A-BORRADOR', 'draft'); await p.reload(); check('a draft or paused asset without mandate is not an alert', (await h1()) === 'Nada urgente hoy.');
+  mandate(paused, 'M-PAUSA', 12); mandate(draft, 'M-BORRADOR', -3); await p.reload(); const early = await p.getByTestId('agenda').innerText(); check('but its mandate does warn before expiring', early.includes('A-PAUSA') && early.includes('A-BORRADOR') && await kinds() === 'expired,soon', early);
+  sql(`delete from assets where id in ('${paused}','${draft}')`);
   const none = asset('A-SIN'); await p.reload(); check('missing mandate', (await h1()) === 'Un activo está a la venta sin mandato.');
   await p.getByRole('link', { name: /Registrar mandato/ }).click(); await p.waitForURL(/mandates\/new/); await p.locator('select[name=asset_id]').waitFor(); check('the form opens with that asset chosen', await p.locator('select[name=asset_id]').inputValue() === none);
   mandate(asset('A-45'), 'M-45', 45); mandate(asset('A-0'), 'M-0', 0); mandate(asset('A-30'), 'M-30', 30);

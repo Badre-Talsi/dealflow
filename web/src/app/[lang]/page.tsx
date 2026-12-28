@@ -144,6 +144,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <tbody>
                 <tr className="prices-main"><th scope="row">{s.pricing.price[0]}</th>{s.pricing.price.slice(1).map((v) => <td key={v}>{v}</td>)}</tr>
                 {s.pricing.rows.map(([k, ...v]) => <tr key={k}><th scope="row">{k}</th>{v.map((x) => <td key={x}>{x}</td>)}</tr>)}
+                <tr className="prices-cta"><td />{s.pricing.plans.map((p) => <td key={p.name}><a href="#demo" className="btn btn-line" aria-label={`${s.nav.demo}: ${p.name}`}>{s.nav.demo}</a></td>)}</tr>
               </tbody>
               <tbody className="text-muted">
                 <tr><th scope="colgroup" colSpan={4} className="!pt-7">{s.pricing.laterTitle}</th></tr>
@@ -151,9 +152,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </tbody>
             </table>
             <p className="mt-4 text-[14px] text-muted">{s.pricing.note}</p>
-            <div className="mt-9 flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
-              <p className="max-w-[62ch]"><strong className="font-semibold">{s.pricing.institutional.title}</strong> {s.pricing.institutional.body}</p>
-              <a href="#demo" className="btn btn-line">{s.pricing.institutional.cta}</a>
+            <div className="mt-12 grid gap-x-12 gap-y-6 border-2 border-ink-900 p-6 sm:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_auto] lg:items-center" data-testid="institutional">
+              <div><h3 className="text-[26px] font-semibold leading-tight">{s.pricing.institutional.title}</h3><p className="mt-2 text-[20px]">{s.pricing.institutional.price}</p></div>
+              <ul className="grid gap-1.5">{s.pricing.institutional.points.map((x) => <li key={x}>{x}</li>)}</ul>
+              <a href="#demo" className="btn btn-dark">{s.pricing.institutional.cta}</a>
             </div>
           </div>
         </section>

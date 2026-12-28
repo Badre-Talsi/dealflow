@@ -1,12 +1,14 @@
 /**
  * What needs attention today. Pure function, so the rules can be read and tested on their own.
- * It only looks at assets still for sale; a sold or withdrawn asset never asks for a renewal.
+ * A sold or withdrawn asset never asks for a renewal. A draft or paused one still warns when its mandate
+ * is about to expire, but a missing mandate is only reported for assets already on the market.
  */
 export type AgendaAsset = { id: string; name: string; status: string };
 export type AgendaMandate = { id: string; reference: string; end_date: string | null; asset_id: string };
 export type AgendaItem = { key: string; kind: "expired" | "soon" | "later" | "missing"; assetId: string; asset: string; reference?: string; end?: string; days?: number };
 
-const FOR_SALE = new Set(["active", "under_offer"]);
+const ON_MARKET = new Set(["active", "under_offer"]);
+const CLOSED = new Set(["sold", "withdrawn"]);
 const RANK = { expired: 0, soon: 1, missing: 2, later: 3 } as const;
 
 /** Calendar day in Spain, as YYYY-MM-DD. The screen's date and its day counts both come from here, so they always agree. */
@@ -15,9 +17,9 @@ export const todayInSpain = () => new Intl.DateTimeFormat("en-CA", { timeZone: "
 export function buildAgenda(assets: AgendaAsset[], mandates: AgendaMandate[], today: string): AgendaItem[] {
   const items: AgendaItem[] = [];
   for (const a of assets) {
-    if (!FOR_SALE.has(a.status)) continue;
+    if (CLOSED.has(a.status)) continue;
     const own = mandates.filter((m) => m.asset_id === a.id);
-    if (own.length === 0) { items.push({ key: a.id, kind: "missing", assetId: a.id, asset: a.name }); continue; }
+    if (own.length === 0) { if (ON_MARKET.has(a.status)) items.push({ key: a.id, kind: "missing", assetId: a.id, asset: a.name }); continue; }
     // The mandate that lasts longest decides: an old one that was renewed is not a problem. No end date means it does not expire.
     if (own.some((m) => !m.end_date)) continue;
     const last = own.reduce((x, y) => (y.end_date! > x.end_date! ? y : x));

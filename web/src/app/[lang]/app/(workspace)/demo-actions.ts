@@ -83,6 +83,18 @@ export async function loadDemoData(l: string, _p: DemoState): Promise<DemoState>
   })));
   if (conf.error) return { error: "generic" };
 
+  // One blind sheet left as a draft that mentions the town, so the check has something to say in a meeting.
+  // Its failure is ignored: before migration 0008 the table does not exist and the rest of the data still loads.
+  await supabase.from("blind_sheets").insert({
+    org_id: org.id, asset_id: idOf(ASSETS[0].ref), lang, contact: lang === "es" ? "Laura Ejemplo" : "Laura Sample",
+    summary: lang === "es"
+      ? "Hotel vacacional de cuatro estrellas a pie de playa, abierto todo el año y con gestión propia. Se vende el inmueble con el negocio en marcha. Buena conexión con el aeropuerto de Málaga."
+      : "Four-star beachfront holiday hotel, open all year and run by its owner. The property is sold with the business running. Good connection to Málaga airport.",
+    highlights: lang === "es"
+      ? ["Terraza y piscina renovadas en los últimos años", "Margen de mejora en restauración y eventos", "Venta libre de contrato de gestión"]
+      : ["Terrace and pool renovated in recent years", "Room to improve food and events", "Sold free of any management contract"],
+  });
+
   const ends = [20, 45, 150, 210];
   const mand = await supabase.from("mandates").insert(ASSETS.slice(0, 4).map((a, i) => ({
     org_id: org.id, asset_id: idOf(a.ref), reference: `DEMO-M0${i + 1}`,

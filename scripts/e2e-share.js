@@ -68,7 +68,7 @@ const leaks = (s) => [...SECRET.filter((x) => s.includes(x)), ...(s.match(FIGURE
     // Everything that arrives from the click on, whatever it is
     const got = []; const pending = [];
     p.on('response', r => pending.push(r.body().then(x => got.push([r.url(), x.toString('utf8')]), () => {})));
-    await p.getByRole('link', { name: 'Compartible' }).click();
+    await p.getByRole('link', { name: 'Ficha ciega' }).click();
     await p.getByTestId('share-sheet').waitFor({ timeout: 15000 }); await p.waitForLoadState('networkidle');
     for (const l of await p.locator('a').all()) await l.hover();
     await p.waitForTimeout(500); await Promise.all(pending);
@@ -88,7 +88,7 @@ const leaks = (s) => [...SECRET.filter((x) => s.includes(x)), ...(s.match(FIGURE
   const step = await p.evaluate(() => new Promise((done) => {
     const root = document.querySelector('[data-internal-view]'), secrets = [...document.querySelectorAll('[data-secret]')];
     const filled = secrets.filter(e => e.textContent.trim().length > 1).length;
-    [...document.querySelectorAll('a')].find(a => a.textContent === 'Compartible').click();
+    [...document.querySelectorAll('a')].find(a => a.textContent === 'Ficha ciega').click();
     const layer = document.querySelector('[data-layer]'), cs = getComputedStyle(layer);
     const first = { filled, left: secrets.map(e => e.textContent).join(''), layer: layer.textContent, opacity: cs.opacity, ms: cs.animationDuration };
     setTimeout(() => done({ ...first, mid: getComputedStyle(layer).transform, still: root.childElementCount }), 120);
@@ -105,7 +105,7 @@ const leaks = (s) => [...SECRET.filter((x) => s.includes(x)), ...(s.match(FIGURE
   const anon = await (await b.newContext()).request.get(share, { maxRedirects: 0 });
   check('without a session it goes to sign-in', (anon.headers().location || '').includes('/login'), String(anon.status()));
   await p.emulateMedia({ reducedMotion: 'reduce' }); await p.goto(internal); await p.waitForLoadState('networkidle');
-  await p.getByRole('link', { name: 'Compartible' }).click(); await p.waitForURL(share);
+  await p.getByRole('link', { name: 'Ficha ciega' }).click(); await p.waitForURL(share);
   check('works with reduced motion', await p.getByTestId('share-sheet').waitFor({ timeout: 10000 }).then(() => true, () => false));
   if (OUT) await p.screenshot({ path: `${OUT}/sh02-share.png`, fullPage: true });
   await p.goto(`${APP}/en/app/assets/${id}/share`); await p.getByTestId('share-sheet').waitFor();

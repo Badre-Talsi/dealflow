@@ -76,7 +76,7 @@ async function Detail({ params }: { params: Promise<{ lang: string; id: string }
         { label: t.assets.f.yield, value: pct(a.yield_pct, lang) },
         { label: t.assets.f.occupancy, value: pct(a.occupancy_pct, lang) },
         { label: t.assets.f.units, value: a.units ?? "—" },
-        { label: t.assets.f.surface, value: a.surface_sqm ? Number(a.surface_sqm).toLocaleString(lang) : "—" },
+        { label: t.assets.f.surface, value: a.surface_sqm ? Number(a.surface_sqm).toLocaleString(lang, { useGrouping: "always" }) : "—" },
       ]} />
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="grid min-w-0 gap-4">
