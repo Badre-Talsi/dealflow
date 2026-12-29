@@ -15,7 +15,7 @@ export function StillMap({ label, relief, assets, region, outside }: { label: st
           return (
             <g key={a.id}>
               <rect x={x - 6} y={y - a.debt} width="12" height={a.debt} fill="#8ea6cf" /><rect x={x - 6} y={y - a.value} width="12" height={Math.max(0, a.value - a.debt)} fill={a.color} />
-              <text x={x} y={y + 17} fontSize="14" fontWeight="600" textAnchor="middle" fill="#0f1b30" stroke="#fff" strokeWidth="3" paintOrder="stroke">{a.place}</text>
+              <text x={x} y={y} dy="1.2em" fontSize="14" fontWeight="600" textAnchor="middle" fill="#0f1b30" stroke="#fff" strokeWidth="3" paintOrder="stroke">{a.place}</text>
             </g>
           );
         })}
