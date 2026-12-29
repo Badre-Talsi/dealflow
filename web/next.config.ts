@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
     { source: "/(.*)", headers: securityHeaders },
     { source: "/media/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
   ],
+  // The demo is one static page with fictional data: /es/demo opens public/demo.html without an account.
+  rewrites: async () => [{ source: "/:lang(es|en)/demo", destination: "/demo.html" }],
   turbopack: {
     rules: {
       "*.css": {
