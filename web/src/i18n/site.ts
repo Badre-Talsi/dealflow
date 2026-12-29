@@ -1,141 +1,24 @@
 import type { Locale } from "./config";
 
 /**
- * Copy for the public site. Every statement about the product must be true today or carry its
- * "in development" label: institutional buyers verify these pages during due diligence.
+ * Copy for the inner pages of the public site, its menu and its footer. The home page is in home.ts.
+ * Every statement about the product must be true today or carry its "in development" label:
+ * institutional buyers verify these pages during due diligence.
  */
+/** "blind" depends on whether the database already has the blind sheets; see lib/features.ts. */
 type Status = "live" | "dev" | "none";
 
 const es = {
-  meta: {
-    title: "Lacrion · Operaciones inmobiliarias fuera de mercado, bajo control",
-    description: "Espacio de trabajo confidencial para vender hoteles e inmobiliario comercial fuera de mercado: activos, mandatos, inversores y operaciones, con la identidad del propietario separada.",
-  },
-  nav: { product: "Producto", process: "Proceso", passport: "Pasaporte", matching: "Cruce", security: "Seguridad", pricing: "Precios", company: "Empresa", signIn: "Acceder", demo: "Solicitar demo", menu: "Menú", close: "Cerrar", skip: "Ir al contenido" },
-  stage: {
-    title: "Vende fuera de mercado sin desvelar quién vende.",
-    sub: "Lacrion guarda tus activos, mandatos, inversores y operaciones en un solo expediente, con la identidad del propietario bajo sello. Para grupos hoteleros, family offices, boutiques de inversión y brokers.",
-    demo: "Solicitar demo",
-    open: "Ver la aplicación",
-    hidden: "Dato oculto", sealClosed: "Sello de lacre cerrado", sealOpen: "Sello de lacre abierto",
-    levelsLabel: "Quién mira el expediente",
-    levels: [
-      { name: "Mercado", body: "El mercado sabe que hay un hotel en venta en la zona. Nada que permita identificarlo." },
-      { name: "Inversor cualificado", body: "Quien demuestra encaje ve el tamaño y las cifras orientativas del activo." },
-      { name: "NDA firmado", body: "Con la confidencialidad firmada se abren el precio y la dirección exacta." },
-      { name: "Due diligence", body: "Se rompe el sello: solo la parte que compra llega al propietario y a la documentación completa." },
-    ],
-    file: {
-      title: "Expediente H-09", fictional: "Ejemplo ficticio",
-      rows: [
-        { k: "Tipología", v: "Hotel 4 estrellas", level: 1 },
-        { k: "Zona", v: "Costa del Sol", level: 1 },
-        { k: "Habitaciones", v: "112", level: 2 },
-        { k: "Ingresos 2025", v: "9,4 M€", level: 2 },
-        { k: "Precio", v: "38 M€", level: 3 },
-        { k: "Dirección", v: "Calle Ficticia 14, Málaga", level: 3 },
-        { k: "Propietario", v: "Inversiones Ejemplo, S.L.", level: 4 },
-      ],
-    },
-    note: "Hoy: capa confidencial y control de quién la ve en tu equipo. El acceso de inversores por niveles está en desarrollo.",
-    noteLink: "Estado de cada función",
-  },
-  problem: {
-    title: "Una venta de treinta millones no debería depender de un Excel y un hilo de WhatsApp.",
-    quotes: [
-      { q: "¿Qué versión del cuaderno le mandamos a Lisboa?", a: "Los documentos viven en la ficha del activo, con su autor, su fecha y una huella que permite comprobar que nadie los ha cambiado." },
-      { q: "El mandato venció el viernes. Nadie lo vio.", a: "Los vencimientos son lo primero que ves al entrar, con los días que quedan." },
-      { q: "Había un comprador perfecto y no nos acordamos de él.", a: "Cada activo se compara con los criterios de todos tus inversores, no con los que te vienen a la cabeza." },
-    ],
-    note: "Situaciones habituales del sector, no citas de clientes.",
-  },
-  questions: {
-    title: "Tres preguntas antes de vender.", soon: "En preparación",
-    items: [
-      { q: "¿Qué tienes?", a: "El Pasaporte reunirá los papeles de cada activo y señalará lo que falta, lo que caduca y lo que no cuadra.", soon: true, link: "Ver un ejemplo", href: "#pasaporte" },
-      { q: "¿Cuánto vale?", a: "El Plan de Valor dará un rango orientativo a partir de ingresos, gastos y deuda, con la cuenta a la vista. No será una tasación.", soon: true, link: "", href: "" },
-      { q: "¿A quién llamas?", a: "El Cruce encuentra a los inversores que encajan y explica por qué, sin descubrir a quien vende.", soon: false, link: "Ver un ejemplo", href: "#cruce" },
-    ],
-  },
-  passport: {
-    soon: "En preparación",
-    title: "Que nadie encuentre un problema antes que tú.",
-    body: "Nos darás lo que tengas: un Excel, unas direcciones o una carpeta de PDF. Identificaremos el activo, ordenaremos los papeles y te diremos qué falla antes de que lo pregunte el comprador.",
-    points: ["Lo revisará una persona, no solo un programa.", "Te avisará antes de que caduque un documento.", "Guardará cada cambio con su fecha.", "Lo entregarás en PDF, sin el nombre del propietario."],
-    sample: {
-      kicker: "Pasaporte Lacrion, ejemplo ficticio", name: "Hotel Ejemplo Costa del Sol", progress: "5 de 8 documentos revisados. El sello se pone cuando no queda nada pendiente.", sealLabel: "Sello pendiente",
-      facts: [["Ref. catastral", "EJEMPLO-0001"], ["Uso", "Hotel"], ["Superficie en Catastro", "8.150 m²"], ["Ubicación", "Málaga"], ["Propietario", "Bajo sello"]] as [string, string][],
-      docsTitle: "Documentos",
-      docs: [["Licencia de actividad", "Falta. No está en la carpeta recibida", true], ["Seguro", "Caduca en 22 días", true], ["Planos", "No coincide. Planos: 8.400 m². Catastro: 8.150 m²", true], ["Escritura, nota simple, certificado energético, contratos e IBI", "Revisados", false]] as [string, string, boolean][],
-      scope: "Comprobará que cada documento esté, siga vigente y coincida con los demás. No será un informe jurídico ni técnico, ni una tasación.",
-    },
-  },
-  cross: {
-    title: "Sabe a quién llamar y por qué.",
-    body: "Elige un activo. Lacrion lo compara con lo que cada inversor te ha dicho que busca y escribe el motivo de cada punto. Si algo no encaja, también lo dice.",
-    pick: "Activo", of100: "de 100", near: "Casi encaja", fits: "Encaja", fails: "No encaja",
-    note: "Datos ficticios, puntuados con las mismas reglas que la aplicación. Encajar no significa haber mostrado interés: la llamada la decides tú.",
-  },
-  product: {
-    title: "Esta es la aplicación, tal y como funciona hoy.",
-    body: "Capturas reales con datos de demostración. Puedes cargar los mismos datos en tu cuenta de prueba.",
-    screens: [
-      { id: "panel", name: "Hoy", body: "Lo que vence, lo que falta y el valor en curso.", alt: "Pantalla Hoy de Lacrion con los mandatos que vencen y las operaciones por fase" },
-      { id: "cruce", name: "Cruce de inversores", body: "Quién encaja con cada activo y por qué.", alt: "Cruce de inversores con la puntuación y los motivos de cada encaje" },
-      { id: "operaciones", name: "Operaciones", body: "Cada venta en su fase, con honorarios previstos.", alt: "Tablero de operaciones por fase" },
-      { id: "activo", name: "Ficha del activo", body: "Datos comerciales y capa confidencial separada.", alt: "Ficha de un activo con su capa confidencial" },
-    ],
-    alsoTitle: "También incluye",
-    also: ["Mandatos con aviso de vencimiento", "Documentos PDF con huella e historial", "Mapa del cruce de inversores", "Ficha ciega en PDF, con revisión de datos y aprobación", "Importación de inversores desde Excel", "Equipo con cuatro roles", "Español e inglés"],
-    devTitle: "En desarrollo",
-    dev: ["Pasaporte del activo", "Plan de Valor", "Fichas ciegas redactadas con IA", "Salas de datos para inversores"],
-  },
-  audience: {
-    title: "Para quienes responden de la discreción de otros.",
-    items: [
-      { t: "Propietarios y grupos hoteleros", d: "Ten cada activo con sus documentos y su mandato en un solo sitio, y decide qué persona de tu equipo ve cada dato." },
-      { t: "Brokers hoteleros y comerciales", d: "Sondea el mercado con operadores e inversores sin exponer al propietario ni la ubicación exacta." },
-      { t: "Boutiques de inversión", d: "Todo el equipo trabaja sobre el mismo expediente. Los correos reenviados dejan de ser la fuente." },
-      { t: "Family offices y sus asesores", d: "Registra los criterios de cada familia con su origen y su fecha, y comprueba el encaje antes de llamar." },
-    ],
-  },
-  trust: {
-    title: "Lo que un comité pregunta antes de firmar.",
-    rows: [
-      { q: "¿Dónde están los datos?", a: "Base de datos y documentos en Irlanda, dentro de la Unión Europea." },
-      { q: "¿Quién ve al propietario?", a: "Los administradores y las personas asignadas al activo. El resto del equipo trabaja sin ese dato." },
-      { q: "¿Qué queda registrado?", a: "Cada alta, cambio y baja, con autor y hora. El registro no se puede editar desde la aplicación. Todavía no anota lecturas ni descargas." },
-      { q: "¿Decide la IA qué se comparte?", a: "No. El cruce de inversores usa reglas que puedes leer. La ficha ciega la escribe tu equipo, Lacrion avisa si se cuela un dato reservado y un administrador la aprueba." },
-      { q: "¿Cobráis comisión por operación?", a: "No. Lacrion cobra una suscripción. No intermedia, no compra y no contacta con tus inversores." },
-      { q: "¿Tenéis ISO 27001 o SOC 2?", a: "Todavía no. La página de seguridad dice qué funciona, qué está en desarrollo y qué falta." },
-    ],
-    cta: "Leer la página de seguridad completa",
-  },
-  pricing: {
-    title: "Una suscripción por firma, sin comisión por operación.",
-    sub: "14 días de prueba. Con pago anual, dos meses gratis. Precios de acceso anticipado, sin IVA; los primeros clientes los mantienen 24 meses.",
-    plans: [{ name: "Starter", desc: "Intermediario independiente" }, { name: "Professional", desc: "Equipo de intermediación" }, { name: "Agency", desc: "Boutique consolidada" }],
-    price: ["Al mes", "79 €", "199 €", "449 €"],
-    rows: [["Usuarios", "1", "3", "10"], ["Activos", "15", "75", "300"], ["Inversores", "300", "2.000", "10.000"]],
-    laterTitle: "Incluido cuando se publique",
-    later: [["Salas de datos", "2", "10", "50"], ["Créditos de IA al mes", "30", "150", "600"]],
-    note: "El Pasaporte y el Plan de Valor están en preparación y todavía no tienen precio.",
-    institutional: { title: "¿Grupo, fondo o family office?", price: "A medida", points: ["Límites según el tamaño de tu cartera", "Contrato y encargo de tratamiento de datos que puedes revisar", "Te acompañamos en el alta y la carga de datos"], cta: "Hablar con nosotros" },
-  },
-  origin: {
-    title: "El nombre viene del lacre.",
-    lead: "Un sello de lacre decía dos cosas: quién respondía de una carta y que nadie la había abierto antes de tiempo. Hacemos ese mismo trabajo con tus operaciones.",
-    body: "No intermediamos, no compramos activos y no cobramos comisión. Tu cartera y tus inversores son tuyos.", link: "Conocer la empresa",
-  },
-  demo: { title: "Trae un mandato. Te enseñamos cómo quedaría.", body: "Treinta minutos de trabajo sobre tu forma de operar, sin diapositivas. Puedes venir con un caso ficticio: no necesitamos datos reales.", points: ["Respuesta en un día laborable", "Sin compromiso ni tarjeta", "En español o en inglés"] },
-  footer: { tagline: "Operaciones privadas, bajo control.", product: "Producto", company: "Empresa", legal: "Legal", rights: "Todos los derechos reservados.", hosting: "Datos alojados en la Unión Europea" },
+  nav: { papers: "Papeles", who: "Quién ve qué", sale: "Venta privada", services: "Servicios", pricing: "Precio", security: "Seguridad", company: "Empresa", signIn: "Acceder", demo: "Abrir la demo", meet: "Pedir una reunión", main: "Principal", menu: "Menú", close: "Cerrar", skip: "Ir al contenido" },
+  seal: { open: "Sello de lacre abierto", closed: "Sello de lacre cerrado" },
+  footer: { tagline: "El orden de lo que has levantado.", product: "Producto", company: "Empresa", legal: "Legal", rights: "Todos los derechos reservados.", hosting: "Datos alojados en la Unión Europea", credits: "Relieve de la portada: Mapzen y AWS Terrain Tiles, con datos de Copernicus (EU-DEM, financiado por la Unión Europea), USGS y NOAA. Fronteras: Natural Earth." },
 
   security: {
     metaTitle: "Seguridad y confianza · Lacrion",
     metaDescription: "Dónde se alojan los datos, quién puede leerlos, qué se registra y qué funciones de Lacrion están disponibles hoy.",
     title: "Seguridad que puedes comprobar.",
     intro: "Esta página describe cómo protege Lacrion la información de una operación. Incluye lo que ya funciona y lo que todavía no, para que tu equipo de cumplimiento no tenga que preguntarlo.",
-    updated: "Actualizada el 28 de diciembre de 2026",
+    updated: "Actualizada el 29 de diciembre de 2026",
     sections: [
       { h: "Aislamiento entre clientes", p: "Cada registro pertenece a una organización. La propia base de datos comprueba esa pertenencia en cada lectura y escritura mediante seguridad a nivel de fila (RLS), de modo que un fallo en la pantalla no abre datos ajenos. Lo verificamos con pruebas automáticas que intentan cruzar esa frontera." },
       { h: "Capa confidencial del activo", p: "El propietario, la dirección exacta y las notas reservadas se guardan en una tabla distinta de la ficha comercial. Solo la leen los administradores y las personas asignadas a ese activo." },
@@ -148,9 +31,9 @@ const es = {
     statusHead: ["Función", "Estado"],
     status: [
       ["Aislamiento por organización en base de datos", "live"], ["Capa confidencial con acceso por persona", "live"], ["Almacén privado de documentos con huella SHA-256", "live"],
-      ["Registro de altas, cambios y bajas", "live"], ["Cuatro roles de equipo", "live"], ["Fichas ciegas con aprobación de un administrador", "live"], ["Registro de lecturas y descargas", "none"], ["Salas de datos por nivel de divulgación", "dev"],
+      ["Registro de altas, cambios y bajas", "live"], ["Cuatro roles de equipo", "live"], ["Fichas ciegas con aprobación de un administrador", "blind"], ["Registro de lecturas y descargas", "none"], ["Salas de datos por nivel de divulgación", "dev"],
       ["Doble factor de autenticación (MFA)", "none"], ["Inicio de sesión corporativo (SSO)", "none"], ["Certificación propia ISO 27001 o SOC 2", "none"],
-    ] as [string, Status][],
+    ] as [string, Status | "blind"][],
     statusLabels: { live: "Disponible", dev: "En desarrollo", none: "Todavía no" } as Record<Status, string>,
     providersTitle: "Proveedores que tratan datos",
     providersHead: ["Proveedor", "Para qué", "Dónde"],
@@ -174,137 +57,21 @@ const es = {
     stage: "El producto está en funcionamiento y abrimos ahora el acceso a los primeros clientes en España y Portugal. Trabajamos con un grupo reducido para que cada firma tenga trato directo con quien construye la herramienta.",
     entityTitle: "Datos de la sociedad",
     entity: { name: "Denominación", cif: "NIF", address: "Domicilio", registry: "Registro" },
-    cta: "Hablemos de tu cartera", ctaLink: "Solicitar demo",
+    cta: "Hablemos de tu cartera", ctaLink: "Pedir una reunión",
   },
 };
 export type SiteCopy = typeof es;
 
 const en: SiteCopy = {
-  meta: {
-    title: "Lacrion · Off-market real estate deals, under control",
-    description: "The confidential workspace for selling hotels and commercial real estate off-market: assets, mandates, investors and deals, with the owner's identity kept separate.",
-  },
-  nav: { product: "Product", process: "Process", passport: "Passport", matching: "Matching", security: "Security", pricing: "Pricing", company: "Company", signIn: "Sign in", demo: "Request a demo", menu: "Menu", close: "Close", skip: "Skip to content" },
-  stage: {
-    title: "Sell off-market without revealing who is selling.",
-    sub: "Lacrion keeps your assets, mandates, investors and deals in a single file, with the owner's identity under seal. For hotel groups, family offices, investment boutiques and brokers.",
-    demo: "Request a demo",
-    open: "See the application",
-    hidden: "Hidden", sealClosed: "Closed wax seal", sealOpen: "Broken wax seal",
-    levelsLabel: "Who is looking at the file",
-    levels: [
-      { name: "Market", body: "The market knows there is a hotel for sale in the area. Nothing that could identify it." },
-      { name: "Qualified investor", body: "Investors who show a fit see the size and the indicative figures." },
-      { name: "Signed NDA", body: "Once confidentiality is signed, the price and the exact address open up." },
-      { name: "Due diligence", body: "The seal breaks: only the buying party reaches the owner and the complete documentation." },
-    ],
-    file: {
-      title: "File H-09", fictional: "Fictional example",
-      rows: [
-        { k: "Type", v: "4-star hotel", level: 1 }, { k: "Area", v: "Costa del Sol", level: 1 },
-        { k: "Keys", v: "112", level: 2 }, { k: "2025 revenue", v: "€9.4M", level: 2 },
-        { k: "Price", v: "€38M", level: 3 }, { k: "Address", v: "Calle Ficticia 14, Málaga", level: 3 },
-        { k: "Owner", v: "Inversiones Ejemplo, S.L.", level: 4 },
-      ],
-    },
-    note: "Today: a confidential layer and control over who on your team sees it. Investor access by level is in development.",
-    noteLink: "Status of every feature",
-  },
-  problem: {
-    title: "A thirty-million sale should not depend on a spreadsheet and a WhatsApp thread.",
-    quotes: [
-      { q: "Which version of the memorandum did we send to Lisbon?", a: "Documents live in the asset's file, with their author, date and a fingerprint that lets you check nobody has changed them." },
-      { q: "The mandate expired on Friday. Nobody noticed.", a: "Expiries are the first thing you see when you sign in, with the days left." },
-      { q: "We had a perfect buyer and forgot about them.", a: "Each asset is compared with the criteria of all your investors, not just the ones who come to mind." },
-    ],
-    note: "Common situations in the sector, not client quotes.",
-  },
-  questions: {
-    title: "Three questions before you sell.", soon: "Being prepared",
-    items: [
-      { q: "What do you have?", a: "The Passport will gather each asset's papers and flag what is missing, what is about to expire and what does not add up.", soon: true, link: "See an example", href: "#pasaporte" },
-      { q: "What is it worth?", a: "The Value Plan will give an indicative range from income, costs and debt, with the sums in plain sight. It will not be an appraisal.", soon: true, link: "", href: "" },
-      { q: "Who do you call?", a: "Matching finds the investors who fit and explains why, without revealing who is selling.", soon: false, link: "See an example", href: "#cruce" },
-    ],
-  },
-  passport: {
-    soon: "Being prepared",
-    title: "Let nobody find a problem before you do.",
-    body: "You will give us what you have: a spreadsheet, some addresses or a folder of PDFs. We will identify the asset, put the papers in order and tell you what is wrong before the buyer asks.",
-    points: ["A person will review it, not only a program.", "It will warn you before a document expires.", "It will keep every change with its date.", "You will hand it over as a PDF, without the owner's name."],
-    sample: {
-      kicker: "Lacrion Passport, fictional example", name: "Sample Hotel Costa del Sol", progress: "5 of 8 documents reviewed. The seal is set when nothing is pending.", sealLabel: "Seal pending",
-      facts: [["Cadastral ref.", "SAMPLE-0001"], ["Use", "Hotel"], ["Cadastral area", "8,150 m²"], ["Location", "Málaga"], ["Owner", "Under seal"]],
-      docsTitle: "Documents",
-      docs: [["Operating licence", "Missing. Not in the folder received", true], ["Insurance", "Expires in 22 days", true], ["Plans", "Mismatch. Plans: 8,400 m². Cadastre: 8,150 m²", true], ["Title deed, registry extract, energy certificate, contracts and property tax", "Reviewed", false]],
-      scope: "It will check that each document is there, is still valid and agrees with the others. It will not be a legal or technical report, nor an appraisal.",
-    },
-  },
-  cross: {
-    title: "Know who to call and why.",
-    body: "Pick an asset. Lacrion compares it with what each investor has told you they want and writes down the reason for every point. If something does not fit, it says so too.",
-    pick: "Asset", of100: "out of 100", near: "Near match", fits: "Fits", fails: "Does not fit",
-    note: "Fictional data, scored with the same rules as the application. A fit does not mean interest has been shown: you decide whether to call.",
-  },
-  product: {
-    title: "This is the application, exactly as it works today.",
-    body: "Real screens with demo data, shown in Spanish. You can load the same data into your trial account.",
-    screens: [
-      { id: "panel", name: "Today", body: "What expires, what is missing and live value.", alt: "Lacrion Today screen with expiring mandates and deals by stage" },
-      { id: "cruce", name: "Investor matching", body: "Who fits each asset, and why.", alt: "Investor matching with scores and the reasons for each fit" },
-      { id: "operaciones", name: "Deals", body: "Every sale at its stage, with expected fees.", alt: "Deal board by stage" },
-      { id: "activo", name: "Asset file", body: "Commercial data and a separate confidential layer.", alt: "Asset file with its confidential layer" },
-    ],
-    alsoTitle: "Also included",
-    also: ["Mandates with expiry alerts", "PDF documents with fingerprint and history", "Investor matching map", "Blind sheet in PDF, with data check and approval", "Investor import from Excel", "Team access with four roles", "Spanish and English"],
-    devTitle: "In development",
-    dev: ["Asset Passport", "Value Plan", "Blind sheets drafted with AI", "Data rooms for investors"],
-  },
-  audience: {
-    title: "For those who answer for other people's discretion.",
-    items: [
-      { t: "Owners and hotel groups", d: "Keep every asset with its documents and its mandate in one place, and decide who on your team sees each detail." },
-      { t: "Hotel and commercial brokers", d: "Sound out operators and investors without exposing the owner or the exact location." },
-      { t: "Investment boutiques", d: "The whole team works on the same file. Forwarded emails stop being the source." },
-      { t: "Family offices and their advisors", d: "Record each family's criteria with their origin and date, and check the fit before you call." },
-    ],
-  },
-  trust: {
-    title: "What a committee asks before signing.",
-    rows: [
-      { q: "Where is the data?", a: "Database and documents in Ireland, inside the European Union." },
-      { q: "Who can see the owner?", a: "Administrators and the people assigned to the asset. The rest of the team works without it." },
-      { q: "What is recorded?", a: "Every creation, change and deletion, with author and time. The log cannot be edited from the application. It does not record reads or downloads yet." },
-      { q: "Does AI decide what is shared?", a: "No. Investor matching uses rules you can read. Your team writes the blind sheet, Lacrion warns if reserved data slips in and an administrator approves it." },
-      { q: "Do you charge a success fee?", a: "No. Lacrion charges a subscription. It does not broker, buy or contact your investors." },
-      { q: "Do you hold ISO 27001 or SOC 2?", a: "Not yet. The security page says what works, what is in development and what is missing." },
-    ],
-    cta: "Read the full security page",
-  },
-  pricing: {
-    title: "One subscription per firm, no success fee.",
-    sub: "14-day trial. Two months free when paid yearly. Early-access pricing, excluding VAT; the first clients keep it for 24 months.",
-    plans: [{ name: "Starter", desc: "Independent intermediary" }, { name: "Professional", desc: "Brokerage team" }, { name: "Agency", desc: "Established boutique" }],
-    price: ["Per month", "€79", "€199", "€449"],
-    rows: [["Users", "1", "3", "10"], ["Assets", "15", "75", "300"], ["Investors", "300", "2,000", "10,000"]],
-    laterTitle: "Included once released",
-    later: [["Data rooms", "2", "10", "50"], ["AI credits a month", "30", "150", "600"]],
-    note: "The Passport and the Value Plan are being prepared and have no price yet.",
-    institutional: { title: "Group, fund or family office?", price: "Custom", points: ["Limits to match the size of your portfolio", "Contract and data processing agreement open to your review", "We help you set up and load your data"], cta: "Talk to us" },
-  },
-  origin: {
-    title: "The name comes from sealing wax.",
-    lead: "A wax seal, lacre in Spanish, said two things: who answered for a letter, and that nobody had opened it early. We do the same job for your deals.",
-    body: "We do not broker, buy assets or charge a success fee. Your portfolio and your investors are yours.", link: "About the company",
-  },
-  demo: { title: "Bring a mandate. We will show you how it would look.", body: "Thirty working minutes on how you operate, no slides. You can bring a fictional case: we do not need real data.", points: ["Reply within one working day", "No commitment, no card", "In English or Spanish"] },
-  footer: { tagline: "Private deals, under control.", product: "Product", company: "Company", legal: "Legal", rights: "All rights reserved.", hosting: "Data hosted in the European Union" },
+  nav: { papers: "Papers", who: "Who sees what", sale: "Private sale", services: "Services", pricing: "Pricing", security: "Security", company: "Company", signIn: "Sign in", demo: "Open the demo", meet: "Book a meeting", main: "Main", menu: "Menu", close: "Close", skip: "Skip to content" },
+  seal: { open: "Open wax seal", closed: "Closed wax seal" },
+  footer: { tagline: "What you have built, in order.", product: "Product", company: "Company", legal: "Legal", rights: "All rights reserved.", hosting: "Data hosted in the European Union", credits: "Relief on the home page: Mapzen and AWS Terrain Tiles, produced using Copernicus data (EU-DEM, funded by the European Union), USGS and NOAA. Borders: Natural Earth." },
   security: {
     metaTitle: "Security and trust · Lacrion",
     metaDescription: "Where data is hosted, who can read it, what is recorded and which Lacrion features are available today.",
     title: "Security you can check.",
     intro: "This page describes how Lacrion protects the information in a deal. It covers what already works and what does not yet, so your compliance team does not have to ask.",
-    updated: "Updated 28 December 2026",
+    updated: "Updated 29 December 2026",
     sections: [
       { h: "Isolation between clients", p: "Every record belongs to one organisation. The database itself checks that on every read and write through row-level security (RLS), so a fault on screen does not open someone else's data. We verify it with automated tests that try to cross that boundary." },
       { h: "Confidential asset layer", p: "The owner, the exact address and reserved notes are stored in a separate table from the commercial file. Only administrators and the people assigned to that asset can read it." },
@@ -317,7 +84,7 @@ const en: SiteCopy = {
     statusHead: ["Feature", "Status"],
     status: [
       ["Per-organisation isolation in the database", "live"], ["Confidential layer with access per person", "live"], ["Private document storage with SHA-256 fingerprint", "live"],
-      ["Log of creations, changes and deletions", "live"], ["Four team roles", "live"], ["Blind sheets approved by an administrator", "live"], ["Log of reads and downloads", "none"], ["Data rooms by disclosure level", "dev"],
+      ["Log of creations, changes and deletions", "live"], ["Four team roles", "live"], ["Blind sheets approved by an administrator", "blind"], ["Log of reads and downloads", "none"], ["Data rooms by disclosure level", "dev"],
       ["Two-factor authentication (MFA)", "none"], ["Corporate sign-in (SSO)", "none"], ["Own ISO 27001 or SOC 2 certification", "none"],
     ],
     statusLabels: { live: "Available", dev: "In development", none: "Not yet" },
@@ -343,7 +110,7 @@ const en: SiteCopy = {
     stage: "The product is live and we are now opening access to the first clients in Spain and Portugal. We work with a small group so that each firm deals directly with the people building the tool.",
     entityTitle: "Company details",
     entity: { name: "Name", cif: "Tax ID", address: "Registered address", registry: "Registry" },
-    cta: "Let us talk about your portfolio", ctaLink: "Request a demo",
+    cta: "Let us talk about your portfolio", ctaLink: "Book a meeting",
   },
 };
 

@@ -1,5 +1,5 @@
 // Usage: same setup as e2e-auth.js (local Supabase in Docker + app on :3100), then: node scripts/e2e-home.js [screenshot-dir]
-// Public home page (levels, matching, languages, phone, demo form) and the Today screen, including a read-only member.
+// Public home page (3D stops, calculator, who sees what, demo links, languages, widths, form) and the Today screen, including a read-only member.
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
 const APP = 'http://localhost:3100', MAIL = 'http://127.0.0.1:54324', OUT = process.argv[2], DB = process.env.DB_CONTAINER || 'supabase_db_dealflow';
@@ -9,29 +9,46 @@ const iso = (n) => new Date(Date.parse(new Intl.DateTimeFormat('en-CA', { timeZo
 
 async function home(b) {
   const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-  await p.goto(`${APP}/es`);
-  const sheet = p.locator('.sheet'), level = (n) => sheet.getByRole('button', { name: n }).click();
-  check('owner hidden at first, and not present in the text', !(await sheet.innerText()).includes('Inversiones Ejemplo'));
-  await level('NDA firmado'); check('price opens with the NDA', (await sheet.innerText()).includes('38 M€') && !(await sheet.innerText()).includes('Inversiones Ejemplo'));
-  await level('Due diligence'); check('seal breaks and owner appears', await p.getByRole('img', { name: 'Sello de lacre abierto' }).count() === 1 && (await sheet.innerText()).includes('Inversiones Ejemplo'));
-  await level('Mercado'); check('going back hides everything again', !(await sheet.innerText()).includes('38 M€') && !(await sheet.innerText()).includes('112'));
-  const m = p.getByTestId('sample-match'); check('matching explains a failed criterion', /Casi encaja/.test((await m.allInnerTexts()).join()) );
-  const before = await m.first().innerText(); await p.getByRole('button', { name: /Castellana/ }).click(); check('another asset, other investors', await m.first().innerText() !== before);
+  await p.goto(`${APP}/es`); await p.waitForSelector('.world:is([data-state=live], [data-state=still])', { timeout: 40000 });
+  check('the 3D map starts', await p.locator('.world[data-state=live] canvas').count() === 1);
+  for (const [stop, title] of [['Papeles', 'El hotel con el que empezó todo'], ['Venta', 'Vender sin que se entere nadie'], ['Cartera', 'Todo lo que tu familia ha levantado']]) {
+    await p.locator('.route').getByRole('button', { name: stop }).click();
+    check(`stop «${stop}» brings its text`, await p.locator('.scene[data-on=true]').getByRole('heading', { name: title }).waitFor({ timeout: 8000 }).then(() => true, () => false));
+  }
+  const bad1 = p.locator('#mal-momento'), rent = bad1.getByLabel(/Los hoteles ingresan menos/), was = await bad1.locator('.figures').innerText();
+  await rent.focus(); await rent.press('End'); check('a worse year changes the figures and the verdict', await bad1.locator('.figures').innerText() !== was && /Hotel Ejemplo/.test(await bad1.locator('.verdict').innerText()));
+  const file = p.locator('.file'), who = (n) => p.locator('#quien').getByRole('button', { name: n, exact: true }).click(), hidden = () => file.getByRole('img', { name: 'Dato oculto' }).count();
+  check('a buyer sees ranges only, and the closed seal', await hidden() === 4 && await file.getByRole('img', { name: 'Sello de lacre cerrado' }).count() === 1);
+  await who('Tú'); check('the owner sees everything, and the seal is open', await hidden() === 0 && await file.getByRole('img', { name: 'Sello de lacre abierto' }).count() === 1);
+  await who('Un comprador'); check('going back hides everything again', await hidden() === 4);
+  check('matching gives a reason for every criterion', await p.getByTestId('sample-match').locator('li').evaluateAll((l) => l.length === 6 && l.every((e) => e.textContent.length > 25)));
+  const soon = await p.locator('.services a').evaluateAll((l) => l.map((e) => [e.querySelector('b').textContent, e.querySelector('span').dataset.live]));
+  check('services not built yet are labelled so', ['Pasaporte', 'Plan de valor', 'Sociedades', '¿Y si…?'].every((n) => soon.some(([a, on]) => a === n && on === 'false')), JSON.stringify(soon));
   await p.getByRole('tab', { name: /Operaciones/ }).click(); check('screens change with the tab', await p.getByRole('tabpanel').getByRole('img').getAttribute('alt') === 'Tablero de operaciones por fase');
-  check('each plan and the box for groups lead to the form', await p.locator('.prices a[href="#demo"]').count() === 3 && /A medida/.test(await p.getByTestId('institutional').innerText()));
-  const ids = await p.evaluate(() => [...document.querySelectorAll('a[href*="#"]')].map((a) => a.getAttribute('href').split('#')[1]).filter((id) => !document.getElementById(id)));
+  const ids = await p.evaluate(() => [...document.querySelectorAll('a[href*="#"]')].map((a) => a.getAttribute('href')).filter((h) => !h.includes('/demo#app')).map((h) => h.split('#')[1]).filter((id) => !document.getElementById(id)));
   check('every section link has its section', ids.length === 0, ids.join());
   await p.route('**/api/demo', (r) => { p.lead = r.request().postDataJSON(); r.fulfill({ json: { ok: true } }); });
-  await p.fill('[name=name]', 'Ana Prueba'); await p.fill('[name=email]', 'ana@example.test'); await p.fill('[name=company]', 'Hoteles Ejemplo'); await p.selectOption('[name=role]', 'Grupo de inversión');
-  await p.locator('#demo button').click(); await p.getByText('Gracias. Te responderemos').waitFor(); check('demo form sends the new profile', p.lead.role === 'Grupo de inversión');
-  await p.goto(`${APP}/en`); const en = await p.locator('main').innerText(); check('English has no Spanish left', !/En preparación|Encaja|Expediente|Propietario u/.test(en));
+  await p.fill('[name=name]', 'Ana Prueba'); await p.fill('[name=email]', 'ana@example.test'); await p.fill('[name=company]', 'Hoteles Ejemplo'); await p.selectOption('[name=role]', 'Grupo u operador hotelero');
+  await p.locator('#demo button').click(); await p.getByText('Gracias. Te responderemos').waitFor(); check('demo form sends the new profile', p.lead.role === 'Grupo u operador hotelero');
+  const doors = [...new Set(await p.locator('a[href*="/demo#app"]').evaluateAll((l) => l.map((a) => a.getAttribute('href'))))], d = await p.context().newPage(), lost = [];
+  for (const h of doors) { await d.goto('about:blank'); await d.goto(APP + h); await d.locator('.app h1, .app h2').first().waitFor({ timeout: 10000 }).catch(() => lost.push(h)); if ((await d.evaluate(() => location.hash)) !== h.slice(h.indexOf('#'))) lost.push(`${h} -> ${await d.evaluate(() => location.hash)}`); }
+  check(`the ${doors.length} links to the demo open their screen`, doors.length > 10 && lost.length === 0, lost.join(' | ')); await d.close();
+  await p.goto(`${APP}/en`); const en = await p.locator('main').innerText(); check('English has no Spanish left', !/En preparación|Funciona hoy|Encaja|Expediente|Propietari|Papeles|Ejemplo Costa/.test(en), en.match(/.{20}(En preparación|Funciona hoy|Encaja|Expediente|Propietari|Papeles|Ejemplo Costa).{20}/)?.[0]);
   check('no errors in the page', errs.length === 0, errs.join());
-  for (const [w, l] of [[320, 'es'], [390, 'es'], [390, 'en'], [820, 'es']]) {
+}
+
+/** Narrow and wide screens, phone menu, and the page without 3D or without movement. */
+async function widths(b) {
+  const p = await (await b.newContext({ reducedMotion: 'reduce' })).newPage();
+  for (const [w, l] of [[320, 'es'], [320, 'en'], [390, 'es'], [820, 'es'], [1024, 'en'], [1280, 'es'], [1920, 'es']]) {
     await p.setViewportSize({ width: w, height: 844 }); await p.goto(`${APP}/${l}`);
-    const cut = await p.evaluate(() => [...document.querySelectorAll('main :is(h1,h2,h3,p,li,dd,td,button,input,select,.sheet,article)')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && !e.closest('.deck-tabs'); }).map((e) => e.textContent.slice(0, 40)));
+    const cut = await p.evaluate(() => [...document.querySelectorAll(':is(header, main, footer) :is(h1,h2,h3,p,li,dd,td,a,button,input,select,article)')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1) && !e.closest('.deck-tabs') && !e.closest('.route') && getComputedStyle(e).visibility === 'visible'; }).map((e) => e.textContent.slice(0, 40)));
     check(`nothing is cut at ${w} px (${l})`, cut.length === 0, cut.join(' | '));
   }
+  await p.setViewportSize({ width: 390, height: 844 }); await p.goto(`${APP}/es`);
   await p.getByRole('button', { name: 'Menú' }).click(); check('phone menu has sign-in and language', await p.locator('.site-menu').getByText('Acceder').isVisible() && await p.locator('.site-menu').getByText('English').isVisible());
+  await p.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; }); await p.goto(`${APP}/es`);
+  check('without 3D there is a still map with the same text', await p.locator('.world[data-state=still] svg').waitFor({ timeout: 15000 }).then(() => true, () => false) && await p.locator('.scene[data-on=true] h1').isVisible());
 }
 
 async function mailLink(to) {
@@ -86,7 +103,7 @@ async function today(b) {
 }
 
 (async () => {
-  const b = await chromium.launch();
-  for (const r of await Promise.allSettled([home(b), today(b)])) if (r.status === 'rejected') check('test run', false, String(r.reason).slice(0, 400));
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  for (const r of await Promise.allSettled([home(b), widths(b), today(b)])) if (r.status === 'rejected') check('test run', false, String(r.reason).slice(0, 400));
   await b.close(); process.exitCode = bad ? 1 : 0;
 })();

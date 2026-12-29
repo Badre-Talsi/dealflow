@@ -5,13 +5,13 @@ import activo from "@/assets/app-activo.webp";
 import cruce from "@/assets/app-cruce.webp";
 import operaciones from "@/assets/app-operaciones.webp";
 import panel from "@/assets/app-panel.webp";
-import type { SiteCopy } from "@/i18n/site";
+import type { HomeCopy } from "@/i18n/home";
 
 // Imported, not linked by name: the address changes with the picture, so nobody keeps seeing an old screenshot.
 const SHOTS: Record<string, typeof panel> = { panel, cruce, operaciones, activo };
 
 /** Real screens of the application, with demo data. One tab per screen. */
-export function ProductDeck({ t }: { t: SiteCopy["product"] }) {
+export function ProductDeck({ t }: { t: HomeCopy["app"] }) {
   const [on, setOn] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const n = t.screens.length;
@@ -24,7 +24,7 @@ export function ProductDeck({ t }: { t: SiteCopy["product"] }) {
   };
   return (
     <div>
-      <div role="tablist" aria-label={t.title} onKeyDown={key} className="deck-tabs">
+      <div role="tablist" aria-label={t.h} onKeyDown={key} className="deck-tabs">
         {t.screens.map((s, i) => (
           <button key={s.id} ref={(el) => { tabs.current[i] = el; }} role="tab" id={`tab-${s.id}`} aria-controls={`panel-${s.id}`} aria-selected={i === on} tabIndex={i === on ? 0 : -1} onClick={() => setOn(i)}>
             <span className="block text-[17px] font-semibold">{s.name}</span><span className="deck-tab-body">{s.body}</span>

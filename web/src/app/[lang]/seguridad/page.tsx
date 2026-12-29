@@ -5,6 +5,7 @@ import { SiteLink } from "@/components/marketing/SiteLink";
 import { SiteNav } from "@/components/marketing/SiteNav";
 import { hasLocale } from "@/i18n/config";
 import { getSite } from "@/i18n/site";
+import { blindSheetsReady } from "@/lib/features";
 import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/seguridad">): Promise<Metadata> {
@@ -19,7 +20,7 @@ const dot = { live: "bg-verified", dev: "bg-ink-600", none: "border border-muted
 export default async function Page({ params }: PageProps<"/[lang]/seguridad">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const site = getSite(lang), t = site.security;
+  const site = getSite(lang), t = site.security, blind = (await blindSheetsReady()) ? "live" : "dev";
   return (
     <>
       <SiteNav lang={lang} t={site.nav} path="seguridad" />
@@ -52,12 +53,15 @@ export default async function Page({ params }: PageProps<"/[lang]/seguridad">) {
               <table className="mt-8 w-full text-left text-[16px]">
                 <thead className="text-[14px] text-muted"><tr>{t.statusHead.map((h) => <th key={h} className="border-b border-ink-900 pb-3 font-normal last:w-[9.5em]">{h}</th>)}</tr></thead>
                 <tbody>
-                  {t.status.map(([f, st]) => (
-                    <tr key={f} className="border-b border-ink-900/10 align-baseline">
-                      <td className="py-3.5 pr-5">{f}</td>
-                      <td className="whitespace-nowrap py-3.5"><span className={`mr-2.5 inline-block h-2 w-2 rounded-full ${dot[st]}`} aria-hidden="true" />{t.statusLabels[st]}</td>
-                    </tr>
-                  ))}
+                  {t.status.map(([f, x]) => {
+                    const st = x === "blind" ? blind : x;
+                    return (
+                      <tr key={f} className="border-b border-line align-baseline">
+                        <td className="py-3.5 pr-5">{f}</td>
+                        <td className="whitespace-nowrap py-3.5"><span className={`mr-2.5 inline-block h-2 w-2 rounded-full ${dot[st]}`} aria-hidden="true" />{t.statusLabels[st]}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
